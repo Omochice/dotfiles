@@ -235,16 +235,6 @@ repo = "https://github.com/mattn/vim-maketable"
 on_cmd = "MakeTable"
 
 [[plugins]]
-repo = "https://github.com/Omochice/previm"
-rev = "update-assets"
-on_cmd = "PrevimOpen"
-hook_add = """
-const g:previm_wsl_mode = has('wsl')
-const g:previm_show_header = v:false
-"""
-depends = ["open-browser.vim"]
-
-[[plugins]]
 repo = "https://github.com/tyru/open-browser.vim"
 hook_add = """
 nnoremap gx <Plug>(openbrowser-open)
