@@ -14,7 +14,7 @@ let
       runLocal = false;
       derivationArgs = env;
     };
-  deps =
+  sources =
     "${neovim-src}/cmake.deps/deps.txt"
     |> builtins.readFile
     |> lib.strings.splitString "\n"
@@ -26,7 +26,9 @@ let
         "${lib.toLower (builtins.elemAt m 1)}" = builtins.elemAt m 2;
       };
     })
-    |> builtins.foldl' lib.recursiveUpdate { }
+    |> builtins.foldl' lib.recursiveUpdate { };
+  deps =
+    sources
     |> lib.mapAttrs' (
       name: value: {
         name = "${name}/${baseNameOf value.url}";
