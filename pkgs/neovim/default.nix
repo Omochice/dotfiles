@@ -4,7 +4,15 @@
   pkgs,
 }:
 let
-  deps = pkgs.callPackage ./deps.nix { neovim-src = source.src; };
+  # callPackage would add override attributes that linkFarm then takes as dependencies.
+  sources = import ./deps-txt.nix {
+    inherit (pkgs) lib;
+    neovim-src = source.src;
+  };
+  deps = pkgs.callPackage ./deps.nix {
+    neovim-src = source.src;
+    inherit sources;
+  };
   env =
     if pkgs.stdenv.hostPlatform.isDarwin then pkgs.clangStdenv else pkgs.useMoldLinker pkgs.clangStdenv;
   treesitter-parsers = pkgs.runCommand "treesitter-parsers" { } ''

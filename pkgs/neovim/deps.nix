@@ -1,6 +1,7 @@
 {
   lib,
   neovim-src,
+  sources,
   pkgs,
 }:
 let
@@ -14,19 +15,6 @@ let
       runLocal = false;
       derivationArgs = env;
     };
-  sources =
-    "${neovim-src}/cmake.deps/deps.txt"
-    |> builtins.readFile
-    |> lib.strings.splitString "\n"
-    |> builtins.filter builtins.isString
-    |> map (builtins.match "([0-9A-Z_]+)_(URL|SHA256) (.+)")
-    |> builtins.filter builtins.isList
-    |> map (m: {
-      "${lib.toLower (builtins.elemAt m 0)}" = {
-        "${lib.toLower (builtins.elemAt m 1)}" = builtins.elemAt m 2;
-      };
-    })
-    |> builtins.foldl' lib.recursiveUpdate { };
   deps =
     sources
     |> lib.mapAttrs' (
