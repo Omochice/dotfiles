@@ -13,6 +13,7 @@ let
     neovim-src = source.src;
     inherit sources;
   };
+  libghostty-vt = pkgs.callPackage ./libghostty-vt.nix { source = sources.ghostty; };
   env =
     if pkgs.stdenv.hostPlatform.isDarwin then pkgs.clangStdenv else pkgs.useMoldLinker pkgs.clangStdenv;
   treesitter-parsers = pkgs.runCommand "treesitter-parsers" { } ''
@@ -38,6 +39,7 @@ env.mkDerivation {
   buildInputs = with pkgs; [
     cmake
     gettext
+    libghostty-vt
   ];
   patches = [
     ./patches/delete-rg-executable.patch

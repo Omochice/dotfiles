@@ -41,16 +41,12 @@ moldRC "neovim-deps"
   {
     buildInputs = [
       pkgs.cmake
-      pkgs.zig
-    ]
-    # zig archives libghostty-vt with Apple's libtool on darwin.
-    ++ lib.optional stdenv.hostPlatform.isDarwin pkgs.cctools;
+    ];
   }
   ''
-    export ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig-cache
     cp -a ${buildpath}/* .
     mkdir -p .deps/build
     cp -a ${deps} .deps/build/downloads
-    make -j$NIX_BUILD_CORES deps
+    make -j$NIX_BUILD_CORES deps DEPS_CMAKE_FLAGS=-DUSE_BUNDLED_GHOSTTY=OFF
     cp -a .deps $out
   ''
