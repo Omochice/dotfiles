@@ -20,15 +20,16 @@ if has('nvim') && !empty($SSH_TTY)
   }
 EOF
 elseif has('mac')
+  let s:utf8 = ['env', 'LANG=en_US.UTF-8', 'LC_ALL=en_US.UTF-8']
   let g:clipboard = #{
     \   name: 'pbcopy',
     \   copy: {
-    \     '+': ['pbcopy'],
-    \     '*': ['pbcopy'],
+    \     '+': s:utf8 + ['pbcopy'],
+    \     '*': s:utf8 + ['pbcopy'],
     \   },
     \   paste: {
-    \     '+': ['pbpaste'],
-    \     '*': ['pbpaste'],
+    \     '+': s:utf8 + ['pbpaste'],
+    \     '*': s:utf8 + ['pbpaste'],
     \   },
     \   cache_enabled: v:false,
     \ }
