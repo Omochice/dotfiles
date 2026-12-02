@@ -1,16 +1,11 @@
 /**
- * Verify that config/omniwm/action-ids.json still lists every hotkey action of
- * the packaged OmniWM.
+ * Verify that config/omniwm/action-ids.json still lists every hotkey action of the packaged OmniWM.
  *
- * OmniWM refuses a settings file whose `hotkeys` array omits an action it knows
- * about: it moves the file to settings.toml.corrupt and falls back to its own
- * defaults, silently discarding the configured bindings. Because renovate bumps
- * nixpkgs unattended, that would first be noticed as keyboard shortcuts having
- * stopped working. Failing here instead keeps the breakage inside the update.
+ * OmniWM refuses a settings file whose `hotkeys` array omits an action it knows about: it moves the file to settings.toml.corrupt and falls back to its own defaults, silently discarding the configured bindings.
+ * Because renovate bumps nixpkgs unattended, that would first be noticed as keyboard shortcuts having stopped working.
+ * Failing here instead keeps the breakage inside the update.
  *
- * The ids are re-derived from OmniWM's own sources at the packaged tag rather
- * than from a copy, so a newly added action is detected even when it is
- * generated inside a loop.
+ * The ids are re-derived from OmniWM's own sources at the packaged tag rather than from a copy, so a newly added action is detected even when it is generated inside a loop.
  */
 import { Command } from "jsr:@cliffy/command@1.3.1";
 
@@ -74,7 +69,6 @@ function resolveTemplates(
 
 type Range = { readonly start: number; readonly end: number };
 
-/** Resolve the named or literal ranges a `for` header can carry. */
 function parseRange(
   expression: string,
   declarations: string,
