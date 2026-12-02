@@ -18,7 +18,6 @@ const CATALOG_DIRECTORY = "Sources/OmniWM/Core/Input";
 
 // `ScratchpadIndex.range` forwards to ScratchpadSlots.swift, so the numeric
 // bounds of the scratchpad loop are only resolvable once it is read as well.
-// IPCModels.swift declares the enums whose raw values complete some action ids.
 const DECLARATION_PATHS = [
   "Sources/OmniWMIPC/ScratchpadSlots.swift",
   "Sources/OmniWMIPC/IPCModels.swift",
@@ -29,7 +28,6 @@ const DECLARATION_PATHS = [
 const ID_DECLARATION =
   /\bid(?::|\s*=)\s*(?:"([^"]+)"(?:\s*\+\s*(\w+))?|([A-Za-z_]\w*)\s*,)/;
 
-/** Raw values of a `String`-backed enum declared in `declarations`. */
 function enumRawValues(
   name: string,
   declarations: string,
