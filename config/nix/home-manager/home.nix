@@ -45,7 +45,6 @@
     ../../power/default.nix
     ../../ptpython/default.nix
     ../../rumdl/default.nix
-    ../../sketchybar/default.nix
     ../../starship/default.nix
     ../../wezterm/default.nix
     ../../yazi/default.nix

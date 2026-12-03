@@ -15,7 +15,7 @@ I'm using several OSs.
     - OS: Mac (Apple Silicon)
     - WM: [OmniWM](https://github.com/BarutSRB/OmniWM)
     - hotkeys: [karabiner-element](https://github.com/pqrs-org/Karabiner-Elements)
-    - Bar: OmniWM's workspace bar / [SketchyBar](https://github.com/FelixKratz/SketchyBar)
+    - Bar: OmniWM's OmniShell
 
 ## Apps
 

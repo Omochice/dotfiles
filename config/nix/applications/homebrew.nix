@@ -11,17 +11,12 @@
         name = "arto-app/tap";
         trusted = true;
       }
-      {
-        name = "felixkratz/formulae";
-        trusted = true;
-      }
     ];
     brews = [
       # keep-sorted start
       "aqua"
       "cmake"
       "colima"
-      "felixkratz/formulae/sketchybar"
       "gettext"
       "libtool"
       "ninja"

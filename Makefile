@@ -1,12 +1,9 @@
 BASE_DIR:=$(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
-.PHONY: mac wsl enable-service enable-catppuccin-theme
+.PHONY: mac wsl enable-catppuccin-theme
 
-mac: enable-service nix-darwin
+mac: nix-darwin
 wsl: home-manager
-
-enable-service: nix-environment
-	/opt/homebrew/bin/brew services start sketchybar
 
 enable-catppuccin-theme:
 	fish -c 'fish_config theme save "Catppuccin Mocha"'

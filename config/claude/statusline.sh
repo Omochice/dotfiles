@@ -38,8 +38,8 @@ if [ "${week%.*}" != "-1" ]; then
 fi
 printf '%s' "$line"
 
-if sketchybar=$(command -v sketchybar 2>/dev/null); then
+if omniwmctl=$(command -v omniwmctl 2>/dev/null); then
   if [ "${h5%.*}" != "-1" ] || [ "${week%.*}" != "-1" ]; then
-    "$sketchybar" --trigger claude_usage FIVE_HOUR_LEFT="$h5" FIVE_HOUR_RESETS_AT="$h5reset" SEVEN_DAY_LEFT="$week" SEVEN_DAY_RESETS_AT="$weekreset" >/dev/null 2>&1 || true
+    "$omniwmctl" shell trigger claude-usage update "five_hour_left=$h5,five_hour_resets_at=$h5reset,seven_day_left=$week,seven_day_resets_at=$weekreset" >/dev/null 2>&1 || true
   fi
 fi
