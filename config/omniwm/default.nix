@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -287,14 +288,20 @@ let
     monitorNiriOverrides = [ ];
     monitorOrientationOverrides = [ ];
   };
+  settingsFile = (pkgs.formats.toml { }).generate "omniwm-settings.toml" settings;
 in
 {
   config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     home.packages = [ gather ];
 
-    programs.omniwm = {
-      enable = true;
-      inherit settings;
-    };
+    # programs.omniwm.settings is left unset because the module links it into the store, and OmniWM 0.8 writes through that link and fails.
+    # A regular copy keeps OmniWM writable while each switch still restores the declared settings.
+    programs.omniwm.enable = true;
+    home.activation.omniwmSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      target=${lib.escapeShellArg "${config.xdg.configHome}/omniwm/settings.toml"}
+      run mkdir -p "$(dirname "$target")"
+      run rm -f "$target"
+      run install -m 0644 ${settingsFile} "$target"
+    '';
   };
 }
