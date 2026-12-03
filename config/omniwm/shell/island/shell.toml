@@ -1,0 +1,21 @@
+theme = "island"
+leading = ["apple-menu", "app-menu", "omniwm", "workspaces", "scratchpads"]
+center = []
+trailing = ["claude-usage", "battery", "clock"]
+
+[workspaceBar]
+position = "overlappingMenuBar"
+height = 32
+fullWidth = true
+reserveLayoutSpace = true
+transparentBackground = true
+backgroundOpacity = 0
+showItemBackgrounds = true
+showAccentHighlights = true
+solidBlackBackground = false
+showLabels = true
+# settings.toml still carries the offset tuned for the old floating bar, which would push a full-width bar sideways.
+xOffset = 0
+yOffset = 0
+# The app-level switch re-adds system-stats to the trailing lane whenever it is on.
+systemStatsButton = false

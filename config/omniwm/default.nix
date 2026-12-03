@@ -126,7 +126,7 @@ let
         bottom = 12.0;
         left = 12.0;
         right = 12.0;
-        top = workspaceBarHeight + 12.0;
+        top = 12.0;
       };
     };
 
@@ -237,7 +237,7 @@ let
     };
 
     hiddenBar = {
-      enabled = false;
+      enabled = true;
       hiddenBundleIDs = [ ];
       rehideIntervalSeconds = 5.0;
     };
@@ -293,6 +293,13 @@ in
 {
   config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     home.packages = [ gather ];
+
+    xdg.configFile = {
+      "omniwm/shell/island".source = ./shell/island;
+      # OmniShell resolves `font` only from shell/fonts or a profile's fonts, not from installed system fonts.
+      "omniwm/shell/fonts/Firge35NerdConsole-Regular.ttf".source =
+        "${pkgs.nur.firge-nerd}/share/fonts/FirgeNerd/Firge35NerdConsole-Regular.ttf";
+    };
 
     # programs.omniwm.settings is left unset because the module links it into the store, and OmniWM 0.8 writes through that link and fails.
     # A regular copy keeps OmniWM writable while each switch still restores the declared settings.
