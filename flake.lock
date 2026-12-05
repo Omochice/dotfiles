@@ -360,11 +360,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1795140285,
-        "narHash": "sha256-g1M7P3+xXU9jxYvJi92XN9OTczYAQb0G7xgK4p4EvL8=",
+        "lastModified": 1796441159,
+        "narHash": "sha256-7/hxnVPy/Ia7g3VSADo+CkY5zfk5AKK2ReE4PlqNFNU=",
         "owner": "eval-exec",
         "repo": "neomacs",
-        "rev": "c8598d48e5d1d34018738364f83e03d62fef9d5d",
+        "rev": "264bacc8361da79df95dd92d057053d52edba3c4",
         "type": "github"
       },
       "original": {
