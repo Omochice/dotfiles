@@ -59,11 +59,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1794986606,
-        "narHash": "sha256-iGJvN7iISypeztKpCUBK14rKUzVMw+Y2Z9oiSC4Tdrg=",
+        "lastModified": 1796444203,
+        "narHash": "sha256-+EK/QHQQmYkDxT03DCxmJKecJporprsRYn8SVUygniI=",
         "owner": "lambdalisue",
         "repo": "cclens",
-        "rev": "83c74d83d17fc1f96cbc10ac1e4775d43d891ab8",
+        "rev": "3ac25302050ca7c7ad76081e6f573aa7a95239fa",
         "type": "github"
       },
       "original": {
