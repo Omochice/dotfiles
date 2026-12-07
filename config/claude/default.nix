@@ -118,11 +118,6 @@ let
     }
     {
       matcher = "Read|Write|Edit";
-      regex = ".config/glab-cli/config\\.yml$";
-      message = "Do not read glab config file. If failed to access gitlab, ask user to resolve it.";
-    }
-    {
-      matcher = "Read|Write|Edit";
       regex = "\\.envrc\\.local$";
       message = "Do not read credential config file. If failed to access some endpoints, ask user to resolve it.";
     }
@@ -220,7 +215,6 @@ in
         "Read(~/.ssh/**)"
         "Edit(~/.ssh/**)"
         "Read(~/.config/gh/hosts.yml)"
-        "Read(~/.config/glab-cli/config.yml)"
         "Read(~/.moon/credentials.json)"
       ];
       plansDirectory = "./.momomo/ai/plans";
