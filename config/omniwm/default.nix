@@ -126,7 +126,7 @@ let
         bottom = 12.0;
         left = 12.0;
         right = 12.0;
-        top = 12.0;
+        top = 12.0 + workspaceBarHeight;
       };
     };
 
