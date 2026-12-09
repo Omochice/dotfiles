@@ -102,7 +102,7 @@
             ];
             settings.formatter.rumdl-format.options = [
               "--config"
-              (toString ./config/rumdl/rumdl.toml)
+              "${./config/rumdl/rumdl.toml}"
             ];
             programs = {
               # keep-sorted start block=yes
