@@ -124,6 +124,10 @@
               shfmt.enable = true;
               stylua = {
                 enable = true;
+                includes = [
+                  "*.lua"
+                  "*.luau"
+                ];
                 settings = ./config/stylua/stylua.toml |> builtins.readFile |> fromTOML;
               };
               taplo = {
