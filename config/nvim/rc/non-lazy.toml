@@ -100,3 +100,6 @@ nnoremap <C-;> <Plug>(dmacro-play-macro)
 
 [[plugins]]
 repo = "https://github.com/lambdalisue/vim-mr"
+
+[[plugins]]
+repo = "https://github.com/lambdalisue/vim-guise"

@@ -35,6 +35,7 @@ set showmatch
 set signcolumn=yes
 set smartindent
 set swapfile
+set tabclose=uselast
 set tabstop=2
 set virtualedit=onemore
 set wildmenu
