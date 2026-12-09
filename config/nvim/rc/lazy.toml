@@ -417,6 +417,8 @@ dockerfile = "nnoremap <buffer><Space>f <Cmd>FiletypeFormat<CR>"
 [[plugins]]
 repo = "https://github.com/voldikss/vim-floaterm"
 hook_add = """
+let g:floaterm_width = 0.75
+let g:floaterm_height = 0.75
 command! Lazygit FloatermNew --autoclose=2 --autohide=0 --opener=tabedit --height=1.0 --width=1.0 --title=lazygit lazygit
 command! Fkill FloatermKill
 nnoremap <Space>t <Cmd>FloatermNew<CR>
