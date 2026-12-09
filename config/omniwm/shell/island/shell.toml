@@ -1,5 +1,5 @@
 theme = "island"
-leading = ["apple-menu", "app-menu", "omniwm", "workspaces", "scratchpads"]
+leading = ["omniwm", "workspaces", "scratchpads"]
 center = []
 trailing = ["claude-usage", "battery", "clock"]
 

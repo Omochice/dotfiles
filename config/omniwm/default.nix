@@ -294,12 +294,23 @@ in
   config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     home.packages = [ gather ];
 
-    xdg.configFile = {
-      "omniwm/shell/island".source = ./shell/island;
-      # OmniShell resolves `font` only from shell/fonts or a profile's fonts, not from installed system fonts.
-      "omniwm/shell/fonts/Firge35NerdConsole-Regular.ttf".source =
-        "${pkgs.nur.firge-nerd}/share/fonts/FirgeNerd/Firge35NerdConsole-Regular.ttf";
-    };
+    xdg.configFile."omniwm/shell/island".source = ./shell/island;
+
+    home.activation.omniwmShellFonts =
+      let
+        fonts = [
+          "${pkgs.nur.firge-nerd}/share/fonts/FirgeNerd/Firge35NerdConsole-Regular.ttf"
+          "${pkgs.nerd-fonts.symbols-only}/share/fonts/truetype/NerdFonts/Symbols/SymbolsNerdFontMono-Regular.ttf"
+        ];
+      in
+      lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        dir=${lib.escapeShellArg "${config.xdg.configHome}/omniwm/shell/fonts"}
+        run mkdir -p "$dir"
+        for font in ${lib.escapeShellArgs fonts}; do
+          run rm -f "$dir/$(basename "$font")"
+          run install -m 0644 "$font" "$dir/"
+        done
+      '';
 
     # programs.omniwm.settings is left unset because the module links it into the store, and OmniWM 0.8 writes through that link and fails.
     # A regular copy keeps OmniWM writable while each switch still restores the declared settings.
