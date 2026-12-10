@@ -34,6 +34,8 @@ in
           email = "mochice.mls.ntl@gmail.com";
         };
       }
+      # write some config like gh or glab configuration
+      { path = "~/.config/git/local"; }
     ];
     lfs.enable = true;
     package = pkgs.gitFull.override {
