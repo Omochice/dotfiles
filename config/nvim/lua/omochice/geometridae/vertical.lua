@@ -2,14 +2,15 @@
 ---@param vcol integer
 ---@return omochice.geometridae.Cell?
 local function cell_at(lnum, vcol)
-  if vim.fn.virtcol({ lnum, "$" }) <= vcol then
+  local line = vim.fn.getline(lnum)
+  if line == "" then
     return nil
   end
-  local byte = vim.fn.virtcol2col(0, lnum, vcol)
-  if byte <= 0 then
-    return nil
-  end
-  return { lnum = lnum, col = byte - 1, text = vim.fn.strpart(vim.fn.getline(lnum), byte - 1, 1, true) }
+  -- A line of only blanks has no first non-blank, yet it is still a line to stop at, so its first blank stands in.
+  local head = (line:find("%S") or 1) - 1
+  local byte = vim.fn.virtcol({ lnum, "$" }) > vcol and vim.fn.virtcol2col(0, lnum, vcol) or 0
+  local col = math.max(byte - 1, head)
+  return { lnum = lnum, col = col, text = vim.fn.strpart(line, col, 1, true) }
 end
 
 ---@param from integer
