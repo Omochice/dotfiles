@@ -426,7 +426,14 @@ nnoremap <Space>t <Cmd>FloatermNew<CR>
 """
 on_cmd = ["FloatermNew"]
 [plugins.ftplugin]
-floaterm = "tnoremap <buffer> <ESC> <ESC>"
+floaterm = """
+tnoremap <buffer> <ESC> <ESC>
+" Terminal mode carries over when the window underneath is also a terminal, such as an aibo console.
+augroup omochice-floaterm-leave-insert
+  autocmd! * <buffer>
+  autocmd WinLeave <buffer> stopinsert
+augroup END
+"""
 
 [[plugins]]
 repo = "https://github.com/vim-jp/vital.vim"

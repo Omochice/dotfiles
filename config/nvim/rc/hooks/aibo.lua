@@ -3,12 +3,24 @@ vim.keymap.set("ca", "aibo", "Aibo")
 -- }}}
 
 -- lua_source {{{
+local leave_insert_group = vim.api.nvim_create_augroup("omochice.aibo.leave-insert", { clear = true })
+
+---@param bufnr integer
+local function stop_insert_on_leave(bufnr)
+  vim.api.nvim_clear_autocmds({ group = leave_insert_group, buffer = bufnr })
+  vim.api.nvim_create_autocmd("WinLeave", { group = leave_insert_group, buffer = bufnr, command = "stopinsert" })
+end
+
 require("aibo").setup({
   prompt_blend_insert = 0,
   prompt_blend_normal = 0,
+  console = {
+    on_attach = stop_insert_on_leave,
+  },
   prompt = {
     no_default_mappings = true,
     on_attach = function(bufnr)
+      stop_insert_on_leave(bufnr)
       local opts = { buffer = bufnr, nowait = true, silent = true }
       vim.keymap.set({ "n", "i" }, "<C-g><C-o>", "<Plug>(aibo-send)", { buffer = bufnr, nowait = true })
       vim.keymap.set("n", "<CR>", "<Plug>(aibo-submit)", opts)
