@@ -101,6 +101,7 @@ let
     focus = {
       crossesMonitorAtEdge = true;
       moveCrossesMonitorAtEdge = true;
+      edgeNavigationEnabled = false;
       followsMouse = false;
       followsWindowToMonitor = false;
       lockModifier = "off";
