@@ -11,10 +11,13 @@ import { Command } from "jsr:@cliffy/command@1.3.1";
 
 const CATALOG_DIRECTORY = "Sources/OmniWM/Core/Input";
 
-// `ScratchpadIndex.range` forwards to ScratchpadSlots.swift, so the numeric
-// bounds of the scratchpad loop are only resolvable once it is read as well.
+// Loop bounds such as `ScratchpadIndex.range` live outside the catalog, and
+// ScratchpadIndex forwards its range to IPCScratchpadSlots, so every type on
+// that chain has to be read for the bounds to resolve.
 const DECLARATION_PATHS = [
+  "Sources/OmniWM/Core/Workspace/ScratchpadIndex.swift",
   "Sources/OmniWMAutomation/ScratchpadSlots.swift",
+  "Sources/OmniWMAutomation/IPCVisibleContainerCounts.swift",
   "Sources/OmniWMAutomation/IPCCommandValues.swift",
   "Sources/OmniWMIPC/IPCModels.swift",
 ];
@@ -89,10 +92,26 @@ function parseRange(
       .length;
     return { start: 0, end: count - 1 };
   }
-  const named = expression.replace(/^[A-Za-z]+\./, "");
-  if (!/^\w+$/.test(named)) return undefined;
+  // Several types declare a member named `range`, so a qualified name is
+  // looked up inside its own type rather than by the member name alone.
+  const qualified = expression.match(/^(\w+)\.(\w+)$/);
+  if (qualified) {
+    const [, type, member] = qualified;
+    const body = declarations.match(
+      new RegExp(
+        `\\b(?:enum|struct)\\s+${type}\\b[^{]*\\{([\\s\\S]*?)\\n\\}`,
+      ),
+    );
+    const value = body?.[1].match(
+      new RegExp(`\\bstatic\\s+let\\s+${member}\\s*=\\s*(.+)`),
+    );
+    return value ? parseRange(value[1].trim(), declarations) : undefined;
+  }
+  if (!/^\w+$/.test(expression)) return undefined;
   const declaration = declarations.match(
-    new RegExp(`\\b${named}\\s*=\\s*(\\d+)\\s*(\\.\\.\\.|\\.\\.<)\\s*(\\d+)`),
+    new RegExp(
+      `\\b${expression}\\s*=\\s*(\\d+)\\s*(\\.\\.\\.|\\.\\.<)\\s*(\\d+)`,
+    ),
   );
   if (declaration) {
     const last = Number(declaration[3]);
