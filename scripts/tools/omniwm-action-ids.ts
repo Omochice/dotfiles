@@ -14,7 +14,8 @@ const CATALOG_DIRECTORY = "Sources/OmniWM/Core/Input";
 // `ScratchpadIndex.range` forwards to ScratchpadSlots.swift, so the numeric
 // bounds of the scratchpad loop are only resolvable once it is read as well.
 const DECLARATION_PATHS = [
-  "Sources/OmniWMIPC/ScratchpadSlots.swift",
+  "Sources/OmniWMAutomation/ScratchpadSlots.swift",
+  "Sources/OmniWMAutomation/IPCCommandValues.swift",
   "Sources/OmniWMIPC/IPCModels.swift",
 ];
 
