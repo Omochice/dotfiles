@@ -29,6 +29,8 @@ vimx.create_autocmd("User", {
       lowercaseMap = { ["+"] = ";" },
     })
     vimx.fn.skkeleton.register_kanatable("azik", require("vimrc/azik").overrides)
+    vim.g["skkeleton#mapped_keys"] = vim.list_extend(vim.g["skkeleton#mapped_keys"], { "<C-z>" })
+    vimx.fn.skkeleton.register_keymap("input", "<C-z>", "kakuteiUndo")
   end,
   group = augroup,
 })
