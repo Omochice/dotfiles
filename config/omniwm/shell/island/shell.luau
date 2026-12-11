@@ -1,8 +1,8 @@
 return {
   theme = "island",
-  leading = { "omniwm", "workspaces", "scratchpads" },
+  leading = { "edge-leading", "omniwm", "workspaces", "scratchpads" },
   center = {},
-  trailing = { "claude-usage", "battery", "clock" },
+  trailing = { "claude-usage", "battery", "clock", "edge-trailing" },
   workspaceBar = {
     position = "belowMenuBar",
     windowLevel = "normal",

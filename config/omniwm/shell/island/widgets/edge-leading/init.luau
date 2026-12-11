@@ -1,0 +1,1 @@
+render = require("../lib/edge")
