@@ -85,7 +85,7 @@
     },
     "claude-skill-lacolaco": {
         "cargoLock": null,
-        "date": "2026-08-26",
+        "date": "2026-12-11",
         "extract": null,
         "name": "claude-skill-lacolaco",
         "passthru": null,
@@ -97,12 +97,12 @@
             "name": null,
             "owner": "lacolaco",
             "repo": "claude-plugins",
-            "rev": "a9a9ca0fcc2d56550b912bf0f34f7285b076d47b",
-            "sha256": "sha256-AMHGnu8Tv7tE7hfu3FlTRXB7Jas6UopFdkBo9wHXxlE=",
+            "rev": "893b95a28fd6cb556d5392b8602349600119ccc2",
+            "sha256": "sha256-WcR3dXyyDuglKHd+PUDGdN81IiJ06FNNolvUYh36y/g=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "a9a9ca0fcc2d56550b912bf0f34f7285b076d47b"
+        "version": "893b95a28fd6cb556d5392b8602349600119ccc2"
     },
     "claude-skill-mattpocock": {
         "cargoLock": null,
