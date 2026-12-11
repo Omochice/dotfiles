@@ -1,6 +1,7 @@
 local look = require("../lib/look")
 local pill = require("../lib/pill")
 local glyphs = require("../lib/glyphs")
+local battery = require("../lib/battery")
 
 local function band(level: number): number
   if level >= 100 then
@@ -24,7 +25,12 @@ function render(ctx: Context)
   local onAcPower = ctx.select("power", "source") == "ac"
   local plugged = ctx.data.charging or onAcPower
   return pill.bar(look, ctx, "yellow", {
+    onClick = ui.popout,
     pill.icon(look, ctx, glyph(level, plugged)),
     pill.text(look, ctx, string.format("%3d%%", math.floor(level)), { reserve = "100%" }),
   })
+end
+
+function popout(ctx: Context)
+  return battery.popout(ctx)
 end
