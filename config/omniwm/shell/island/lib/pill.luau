@@ -4,8 +4,14 @@ local INK = "accentForeground"
 
 local pill = {}
 
+local HOVER_OPACITY = 0.85
+
 function pill.hoverKeepingFill(fill: string): string
-  return fill .. "/0.85"
+  local color, opacity = string.match(fill, "^(.-)/([%d.]+)$")
+  if not color then
+    return fill .. "/" .. HOVER_OPACITY
+  end
+  return color .. "/" .. tonumber(opacity) * HOVER_OPACITY
 end
 
 function pill.text(look, ctx: Context?, text: string, props: { [any]: any }?)
