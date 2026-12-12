@@ -241,8 +241,13 @@ require("fyler.extensions").register({
     end,
   },
 })
--- }}}
 
--- lua_fyler_finder {{{
-require("artemis").fn.glyph_palette.apply()
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("vimrc.fyler.finder", { clear = true }),
+  -- dpp splits ftplugin keys on "_"
+  pattern = "fyler_finder",
+  callback = function()
+    require("artemis").fn.glyph_palette.apply()
+  end,
+})
 -- }}}
