@@ -20,7 +20,6 @@
     ../../devbox/default.nix
     ../../direnv/default.nix
     ../../emacs/default.nix
-    ../../felis/default.nix
     ../../fish/default.nix
     ../../gh-triage/default.nix
     ../../gh/default.nix
@@ -32,7 +31,6 @@
     ../../lazygit/default.nix
     ../../lsd/default.nix
     ../../moon/default.nix
-    ../../neru/default.nix
     ../../nix/default.nix
     ../../npm/default.nix
     ../../nushell/default.nix

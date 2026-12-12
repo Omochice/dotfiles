@@ -273,6 +273,9 @@
               };
               modules = [
                 ./config/nix/home-manager/home.nix
+              ]
+              ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+                ./config/nix/home-manager/darwin.nix
               ];
             };
           };
