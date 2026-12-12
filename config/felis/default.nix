@@ -37,7 +37,7 @@ in
 {
   imports = [ inputs.felis.homeManagerModules.felis ];
 
-  targets.darwin.defaults."com.natsukium.felis" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+  targets.darwin.defaults."com.natsukium.felis" = {
     AppleFontSmoothing = 0;
   };
 

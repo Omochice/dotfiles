@@ -1,13 +1,12 @@
 {
   pkgs,
-  lib,
   inputs,
   ...
 }:
 {
   imports = [ inputs.neru.homeManagerModules.default ];
 
-  services.neru = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+  services.neru = {
     enable = true;
     package = inputs.neru.packages.${pkgs.stdenv.hostPlatform.system}.default;
     settings = {
