@@ -21,7 +21,9 @@ in
 
     xdg.configFile."omniwm/shell/island".source = ./shell/island;
 
-    # The Settings window writes through this link, so changes made there land in the repository instead of being overwritten by the next switch.
+    xdg.configFile."omniwm/shell/shell.luau".source =
+      "${config.my.dotfilesDir}/config/omniwm/shell/shell.luau" |> config.lib.file.mkOutOfStoreSymlink;
+
     xdg.configFile."omniwm/settings.luau".source =
       "${config.my.dotfilesDir}/config/omniwm/settings.luau" |> config.lib.file.mkOutOfStoreSymlink;
 
