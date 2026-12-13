@@ -536,11 +536,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796566962,
-        "narHash": "sha256-dm5dHnzL4enDG1wQzhG5AZUX+Ft5FkPApLx6h3FYUfY=",
+        "lastModified": 1797128980,
+        "narHash": "sha256-rgjhLnmy8KWy5rUNQkK6gX2cgbV2r9Ao3d5kJa8ljl4=",
         "owner": "Omochice",
         "repo": "nur-packages",
-        "rev": "2bb22a93484c5aba938a6b66861187c4a1f02430",
+        "rev": "405ac50ec68ad7d7e9db4ddc37c1832a3c8661a2",
         "type": "github"
       },
       "original": {
