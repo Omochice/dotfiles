@@ -344,11 +344,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796572507,
-        "narHash": "sha256-wO9GiBhkXlJs6yod7zpNURC+5yjRgst6QTLRj1iHgkM=",
+        "lastModified": 1797176242,
+        "narHash": "sha256-uxi3y3anr6F/w0MlADXUxQ72o6gVRW/d4feDm8CwMh4=",
         "owner": "y3owk1n",
         "repo": "neru",
-        "rev": "10be5af1abb1c4fb93e2eff087ea6ef0eb3e9987",
+        "rev": "a8d3926b1c44e3b965b7c45b7c809809b3c13dbc",
         "type": "github"
       },
       "original": {
