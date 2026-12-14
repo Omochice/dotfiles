@@ -607,28 +607,6 @@ require("copilot").setup({
 if = "!exists('$COPILOT_DISABLE')"
 
 [[plugins]]
-repo = "https://github.com/CopilotC-Nvim/CopilotChat.nvim"
-lua_source = """
-require("CopilotChat").setup({
-  help = false,
-})
-"""
-depends = ["copilot.lua", "plenary.nvim"]
-on_cmd = [
-  "CopilotChat",
-  "CopilotChatBuffer",
-  "CopilotChatExplain",
-  "CopilotChatTests",
-  "CopilotChatVisual",
-  "CopilotChatInPlace",
-]
-if = "!exists('$COPILOT_DISABLE')"
-
-[[plugins]]
-repo = "https://github.com/nvim-lua/plenary.nvim"
-if = "has('nvim')"
-
-[[plugins]]
 repo = "https://github.com/Shougo/cmdline.vim"
 on_func = "cmdline"
 
