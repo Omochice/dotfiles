@@ -2,8 +2,8 @@
 local vimx = require("artemis")
 vimx.g.searchx = {
   auto_accept = true,
-  scrollof = vimx.go.scrolloff,
-  scrolltile = 0,
+  scrolloff = vimx.go.scrolloff,
+  scrolltime = 0,
   markers = vimx.fn.split("ABCDEFGHIJKLMNOPQRSTUVWXYZ", [[.\zs]]),
 }
 
