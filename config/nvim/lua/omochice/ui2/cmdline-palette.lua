@@ -5,12 +5,26 @@ local M = {}
 local MIN_WIDTH = 60
 local ROW = 3
 local BORDER_WIDTH = 2
+local MAX_COUNT = 999
 local TITLES = {
   [":"] = " Cmdline ",
   ["="] = " Expression ",
   ["/"] = " Search ",
   ["?"] = " Search ",
 }
+
+local function search_count()
+  -- kensaku patterns are slow to match in large files.
+  local ok, count = pcall(vim.fn.searchcount, { maxcount = MAX_COUNT, timeout = 50 })
+  local is_timeout = ok and count.incomplete == 1
+  if not ok or vim.tbl_isempty(count) or is_timeout then
+    return ""
+  end
+  local function format(n)
+    return n > MAX_COUNT and ">" .. MAX_COUNT or tostring(n)
+  end
+  return ("[%s/%s] "):format(format(count.current), format(count.total))
+end
 
 ---@param title string
 ---@param text string
@@ -73,6 +87,11 @@ function M.setup()
       return
     end
     local title = TITLES[firstc] or (is_text_prompt(cmdtype) and (TITLES[prompt] or " Input "))
+    -- searchx reads its pattern with `input("/")`.
+    local is_searchx = cmdtype == "@" and (prompt == "/" or prompt == "?")
+    if is_searchx and #content > 0 then
+      title = title .. search_count()
+    end
     local config = title and palette_config(title, firstc .. prompt .. (" "):rep(indent) .. to_text(content))
       or bottom_config()
     vim.api.nvim_win_set_config(ui.wins.cmd, config)
