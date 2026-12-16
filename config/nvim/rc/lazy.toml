@@ -555,17 +555,6 @@ nnoremap <buffer><nowait> i <Cmd>Qfreplace<CR>
 repo = "https://github.com/rcarriga/nvim-notify"
 hooks_file = "$VIMRC_RC_DIR/hooks/nvim-notify.lua"
 if = "has('nvim')"
-
-[[plugins]]
-repo = "https://github.com/MunifTanjim/nui.nvim"
-if = "has('nvim')"
-
-[[plugins]]
-repo = "https://github.com/folke/noice.nvim"
-hooks_file = "$VIMRC_RC_DIR/hooks/noice.lua"
-depends = ["nui.nvim", "nvim-notify"]
-if = "has('nvim')"
-on_event = ["BufRead", "BufNewFile", "InsertEnter", "CmdlineEnter"]
 on_lua = "notify"
 
 [[plugins]]

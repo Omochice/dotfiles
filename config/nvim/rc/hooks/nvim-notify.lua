@@ -1,8 +1,52 @@
+-- lua_add {{{
+local builtin_notify = vim.notify
+
+vim.notify = vim.schedule_wrap(function(...)
+  local is_headless = #vim.api.nvim_list_uis() == 0
+  local notify = is_headless and builtin_notify or require("notify")
+  notify(...)
+end)
+-- }}}
+
 -- lua_source {{{
 local stages_util = require("notify.stages.util")
+
+---@param line string
+---@param max_width integer
+---@return string[]
+local function wrap(line, max_width)
+  local rows = { "" }
+  local width = 0
+  for _, char in ipairs(vim.fn.split(line, [[\zs]])) do
+    local char_width = vim.fn.strdisplaywidth(char, width)
+    if width > 0 and width + char_width > max_width then
+      table.insert(rows, "")
+      width = 0
+    end
+    -- nvim-notify counts a tab as one cell.
+    rows[#rows] = rows[#rows] .. (char == "\t" and (" "):rep(char_width) or char)
+    width = width + char_width
+  end
+  return rows
+end
+
+-- nvim-notify's own "wrapped-compact" splits multibyte characters.
+local function render_wrapped_compact(bufnr, notif, ...)
+  local border_and_prefix_width = 8 + vim.fn.strdisplaywidth(notif.title[1] or "")
+  local max_width = math.max(vim.o.columns - border_and_prefix_width, 1)
+  local message = vim
+    .iter(notif.message)
+    :map(function(line)
+      return wrap(line, max_width)
+    end)
+    :flatten()
+    :totable()
+  require("notify.render").compact(bufnr, vim.tbl_extend("force", notif, { message = message }), ...)
+end
+
 require("notify").setup({
   background_colour = "#000000",
-  render = "compact",
+  render = render_wrapped_compact,
   stages = {
     function(state)
       -- border: 2
@@ -16,22 +60,24 @@ require("notify").setup({
         anchor = "NE",
         width = state.message.width,
         height = state.message.height,
-        col = vim.opt.columns:get(),
+        col = vim.o.columns,
         row = next_row,
         border = "rounded",
         style = "minimal",
+        -- Below 200, Neovim moves the window up while the command line is open.
+        zindex = 200,
         opacity = 0,
       }
     end,
     function()
       return {
         opacity = { 100 },
-        col = { vim.opt.columns:get() },
+        col = { vim.o.columns },
       }
     end,
     function()
       return {
-        col = { vim.opt.columns:get() },
+        col = { vim.o.columns },
         time = true,
       }
     end,
@@ -52,7 +98,7 @@ require("notify").setup({
             return cur_opacity <= 4
           end,
         },
-        col = { vim.opt.columns:get() },
+        col = { vim.o.columns },
       }
     end,
   },
@@ -62,7 +108,7 @@ vim.api.nvim_create_autocmd("User", {
   group = "vimrc.core.autocmd",
   pattern = "EscEsc",
   callback = function()
-    require("notify").dismiss({ silent = true, pending = true })
+    require("omochice.ui2.message-notify").dismiss()
   end,
 })
 -- }}}
