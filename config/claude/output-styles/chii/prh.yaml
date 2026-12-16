@@ -39,7 +39,7 @@ rules:
   - pattern: /併合/
     expected: マージ
     prh: over-translation of merge, say 「マージ」
-  - pattern: /(?:^|[^A-Za-z0-9+ ァ-ヶー出年新式])版/
+  - pattern: /(?:^(?:\s*(?:[-*+]|[0-9]+\.)\s+)?|[のいたるなうくむはがをにもでとてや、。（(])版(?:[^数]|$)/
     expected: バージョン
     prh: over-translation of version, say 「バージョン」
   - pattern: /(?:^|[^いきしちにひみりぎじぢびぴ一-龯々])直し(?:[をがはのもでにと、。]|$)/
