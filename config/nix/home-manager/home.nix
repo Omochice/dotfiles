@@ -43,6 +43,7 @@
     ../../ptpython/default.nix
     ../../rumdl/default.nix
     ../../starship/default.nix
+    ../../stylua/default.nix
     ../../wezterm/default.nix
     ../../yazi/default.nix
     # ../../zathura/default.nix
