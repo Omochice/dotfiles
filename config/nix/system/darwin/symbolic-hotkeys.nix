@@ -58,9 +58,9 @@
       type = "standard";
     };
   };
-  # Show spotlight on Mod-r
+  # Release Mod-r for Vicinae
   "64" = {
-    enabled = true;
+    enabled = false;
     value = {
       parameters = [
         114
