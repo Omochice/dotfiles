@@ -83,11 +83,6 @@ export class Config extends BaseConfig {
           mark: "[LSP]",
           forceCompletionPattern: String.raw`\.\w*|:\w*|->\w*`,
         },
-        "vim-lsp": {
-          mark: "[LSP]",
-          isVolatile: true,
-          forceCompletionPattern: String.raw`\..?|:|->|\w+/`,
-        },
         cc_command: {
           mark: "[C.C]",
           forceCompletionPattern: String.raw`/\S*`,

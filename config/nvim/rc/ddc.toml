@@ -14,12 +14,6 @@ on_source = "ddc.vim"
 depends = ["pum.vim"]
 
 [[plugins]]
-repo = "https://github.com/shun/ddc-vim-lsp"
-depends = ["vim-lsp"]
-on_source = "ddc.vim"
-if = "!has('nvim')"
-
-[[plugins]]
 repo = "https://github.com/Shougo/ddc-source-lsp"
 on_source = "ddc.vim"
 depends = ["nvim-lspconfig"]
@@ -90,14 +84,6 @@ on_source = "ddc.vim"
 [[plugins]]
 repo = "https://github.com/Shougo/ddc-source-rg"
 on_source = "ddc.vim"
-
-[[plugins]]
-repo = "https://github.com/matsui54/denops-popup-preview.vim"
-hook_source = """
-call popup_preview#enable()
-"""
-on_source = "ddc.vim"
-if = "!has('nvim')"
 
 [[plugins]]
 repo = "https://github.com/matsui54/denops-signature_help"

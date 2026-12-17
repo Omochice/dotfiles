@@ -110,22 +110,6 @@ on_event = "InsertEnter"
 # """
 
 [[plugins]]
-repo = "https://github.com/prabirshrestha/vim-lsp"
-hooks_file = [
-  "$VIMRC_RC_DIR/hooks/vim-lsp.lua",
-  "$VIMRC_RC_DIR/hooks/vim-lsp.vim",
-]
-on_event = ["BufRead", "BufNewFile"]
-if = "!has('nvim')"
-
-[[plugins]]
-repo = "https://github.com/mattn/vim-lsp-settings"
-hook_add = """
-const g:lsp_settings_enable_suggestions = v:false
-"""
-on_source = "vim-lsp"
-
-[[plugins]]
 repo = "https://github.com/neovim/nvim-lspconfig"
 on_lua = "lspconfig"
 hooks_file = "$VIMRC_RC_DIR/hooks/lspconfig.lua"
@@ -156,25 +140,8 @@ x = ["<Plug>", "<Plug>(textobj-sandwich"]
 o = "<Plug>(textobj-sandwich"
 
 [[plugins]]
-repo = "https://github.com/uga-rosa/contextment.vim"
-hooks_file = "$VIMRC_RC_DIR/hooks/contextment.lua"
-depends = ["context_filetype.vim"]
-on_map = { nxo = "<Plug>" }
-if = "!has('nvim')"
-
-[[plugins]]
 repo = "https://github.com/markonm/traces.vim"
 on_event = "CmdlineEnter"
-
-[[plugins]]
-repo = "https://github.com/liuchengxu/vista.vim"
-depends = ["vim-lsp"]
-on_cmd = "Vista"
-hook_add = """
-let g:vista_default_executive = 'vim_lsp'
-let g:vista_echo_cursor = v:false
-"""
-if = "!has('nvim')"
 
 [[plugins]]
 repo = "https://github.com/stevearc/aerial.nvim"
@@ -356,11 +323,6 @@ xnoremap R <Plug>(operator-replace)
 """
 
 [[plugins]]
-repo = "https://github.com/mattn/vim-treesitter"
-build = "cd server && go build"
-if = "!has('nvim')"
-
-[[plugins]]
 repo = "https://github.com/machakann/vim-vimhelplint"
 on_cmd = ["VimhelpLint"]
 [plugins.ftplugin]
@@ -508,17 +470,6 @@ on_cmd = "YankRemoteURL"
 [[plugins]]
 repo = "https://github.com/tweekmonster/helpful.vim"
 on_cmd = "HelpfulVersion"
-
-[[plugins]]
-repo = "https://github.com/rhysd/git-messenger.vim"
-lua_add = """
-local vimx = require('artemis')
-vimx.g.git_messenger_no_default_mappings = false
-vimx.g.git_messenger_floating_win_opts = { border = 'single' }
-vimx.keymap.set('n', '<Space>gm', '<Plug>(git-messenger)')
-"""
-on_map = { n = "<Plug>" }
-if = "!has('nvim')"
 
 [[plugins]]
 repo = "https://github.com/tyru/capture.vim"
