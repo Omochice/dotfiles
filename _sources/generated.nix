@@ -44,15 +44,15 @@
   };
   claude-skill-claude-plugins-official = {
     pname = "claude-skill-claude-plugins-official";
-    version = "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938";
+    version = "03ee161f621d745fa84a4b88e935cebdbf446fd3";
     src = fetchFromGitHub {
       owner = "anthropics";
       repo = "claude-plugins-official";
-      rev = "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938";
+      rev = "03ee161f621d745fa84a4b88e935cebdbf446fd3";
       fetchSubmodules = false;
-      sha256 = "sha256-2mU+Av0ksSiB/Gb9RC6Lu9dQVgCH8XUupCrab7+B7NI=";
+      sha256 = "sha256-IYhim1zZ51UyX1V6xh3IO+0Sb1Tnh3kYG3VgPkxyTWY=";
     };
-    date = "2026-11-30";
+    date = "2026-12-16";
   };
   claude-skill-lacolaco = {
     pname = "claude-skill-lacolaco";
