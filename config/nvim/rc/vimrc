@@ -65,9 +65,3 @@ filetype indent plugin on
 if has('syntax')
   syntax on
 endif
-
-if has('wsl')
-  call myvimrc#zenhan#enable()
-elseif !has('mac')
-  call myvimrc#fcitx#enable()
-endif
