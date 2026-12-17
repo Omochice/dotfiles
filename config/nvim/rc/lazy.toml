@@ -113,7 +113,6 @@ on_event = "InsertEnter"
 repo = "https://github.com/neovim/nvim-lspconfig"
 on_lua = "lspconfig"
 hooks_file = "$VIMRC_RC_DIR/hooks/lspconfig.lua"
-if = "has('nvim')"
 on_event = ["FileType"]
 
 [[plugins]]
@@ -154,7 +153,6 @@ on_cmd = [
 ]
 on_lua = "aerial"
 hooks_file = "$VIMRC_RC_DIR/hooks/aerial.lua"
-if = "has('nvim')"
 
 [[plugins]]
 repo = "https://github.com/simeji/winresizer"
@@ -254,7 +252,6 @@ vimx.g["context_filetype#ignore_patterns"] = {
 
 [[plugins]]
 repo = "https://github.com/nvim-treesitter/nvim-treesitter"
-if = "has('nvim')"
 on_event = ["BufRead", "BufNewFile"]
 hooks_file = "$VIMRC_RC_DIR/hooks/treesitter.lua"
 
@@ -479,13 +476,11 @@ on_cmd = "Capture"
 [[plugins]]
 repo = "https://github.com/lewis6991/gitsigns.nvim"
 hooks_file = "$VIMRC_RC_DIR/hooks/gitsigns.lua"
-if = "has('nvim')"
 on_event = ["BufRead", "BufNewFile"]
 
 [[plugins]]
 repo = "https://github.com/dlyongemallo/diffview-plus.nvim"
 hooks_file = "$VIMRC_RC_DIR/hooks/diffview.lua"
-if = "has('nvim')"
 on_cmd = [
   "DiffviewOpen",
   "DiffviewFileHistory",
@@ -505,20 +500,17 @@ nnoremap <buffer><nowait> i <Cmd>Qfreplace<CR>
 [[plugins]]
 repo = "https://github.com/rcarriga/nvim-notify"
 hooks_file = "$VIMRC_RC_DIR/hooks/nvim-notify.lua"
-if = "has('nvim')"
 on_lua = "notify"
 
 [[plugins]]
 repo = "https://github.com/uga-rosa/ccc.nvim"
 hooks_file = "$VIMRC_RC_DIR/hooks/ccc.lua"
 on_event = ["BufRead", "BufNewFile"]
-if = "has('nvim')"
 
 [[plugins]]
 repo = "https://github.com/shellRaining/hlchunk.nvim"
 hooks_file = "$VIMRC_RC_DIR/hooks/hlchunk.lua"
 on_event = ["BufRead", "BufNewFile"]
-if = "has('nvim')"
 
 [[plugins]]
 repo = "https://github.com/zbirenbaum/copilot.lua"

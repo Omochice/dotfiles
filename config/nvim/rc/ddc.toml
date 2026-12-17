@@ -17,7 +17,6 @@ depends = ["pum.vim"]
 repo = "https://github.com/Shougo/ddc-source-lsp"
 on_source = "ddc.vim"
 depends = ["nvim-lspconfig"]
-if = "has('nvim')"
 
 [[plugins]]
 repo = "https://github.com/uga-rosa/ddc-source-vsnip"
