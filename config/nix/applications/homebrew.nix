@@ -25,8 +25,8 @@
     ];
     casks = [
       # keep-sorted start block=yes
-      "alt-tab"
       "android-studio"
+      "bettercmdtab"
       "crystalfetch"
       "discord"
       "google-chrome"
