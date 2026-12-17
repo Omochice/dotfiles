@@ -6,7 +6,7 @@ let g:loaded_omochice_clipboard = v:true
 let s:save_cpo = &cpo
 set cpo&vim
 
-if has('nvim') && !empty($SSH_TTY)
+if has('nvim') && (!empty($SSH_TTY) || has('wsl'))
   " Terminals commonly refuse OSC 52 reads.
   lua << EOF
   local osc52 = require("vim.ui.clipboard.osc52")
@@ -30,19 +30,6 @@ elseif has('mac')
     \   paste: {
     \     '+': s:utf8 + ['pbpaste'],
     \     '*': s:utf8 + ['pbpaste'],
-    \   },
-    \   cache_enabled: v:false,
-    \ }
-elseif has('linux') && has('wsl')
-  let g:clipboard = #{
-    \   name: 'win32yank',
-    \   copy: {
-    \     '+': ['win32yank.exe', '-i', '--crlf'],
-    \     '*': ['win32yank.exe', '-i', '--crlf'],
-    \   },
-    \   paste: {
-    \     '+': ['win32yank.exe', '-o', '--lf'],
-    \     '*': ['win32yank.exe', '-o', '--lf'],
     \   },
     \   cache_enabled: v:false,
     \ }
