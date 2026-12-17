@@ -190,8 +190,26 @@ local function commit_body(view, comment, lines)
   refresh_quickfix()
 end
 
+---@param code string[]
+---@return string[]
+local function suggestion_block(code)
+  local longest = 2
+  for _, line in ipairs(code) do
+    for run in line:gmatch("`+") do
+      longest = math.max(longest, #run)
+    end
+  end
+  -- A fence longer than any backtick run in the code keeps a markdown snippet's own fences from closing the block.
+  local fence = string.rep("`", longest + 1)
+  local lines = { fence .. "suggestion" }
+  vim.list_extend(lines, code)
+  table.insert(lines, fence)
+  return lines
+end
+
 ---Add a comment on the cursor line, or on the visual selection when called from visual mode.
-function M.comment()
+---@param opts? { suggest?: boolean } `suggest` starts the body with a suggestion block holding the commented lines.
+function M.comment(opts)
   local ctx = current_context()
   if ctx == nil then
     return
@@ -218,9 +236,14 @@ function M.comment()
     fillers = {},
   }
   local view = ctx.view
-  input.open(string.format("comment/%d", id), {}, function(lines)
+  local suggest = opts ~= nil and opts.suggest
+  local initial = suggest and suggestion_block(comment.snapshot) or {}
+  input.open(string.format("comment/%d", id), initial, function(lines)
     commit_body(view, comment, lines)
   end)
+  if suggest then
+    vim.api.nvim_win_set_cursor(0, { 2, 0 })
+  end
 end
 
 ---Edit the comment covering the cursor line. Writing an empty body deletes it.

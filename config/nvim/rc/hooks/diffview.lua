@@ -7,6 +7,9 @@ local actions = require("diffview.actions")
 local function comment()
   require("omochice.review").comment()
 end
+local function suggest()
+  require("omochice.review").comment({ suggest = true })
+end
 local panel_keys = {
   { "n", "<Space>b", actions.toggle_files, { desc = "Toggle the file panel" } },
   { "n", "<Space>e", actions.focus_files, { desc = "Focus the file panel" } },
@@ -31,6 +34,7 @@ require("diffview").setup({
       { { "n", "x" }, "i", comment, { desc = "Add a review comment" } },
       { { "n", "x" }, "a", comment, { desc = "Add a review comment" } },
       { { "n", "x" }, "o", comment, { desc = "Add a review comment" } },
+      { { "n", "x" }, "I", suggest, { desc = "Add a review comment with a suggestion" } },
     }, panel_keys),
     file_panel = panel_keys,
   },
