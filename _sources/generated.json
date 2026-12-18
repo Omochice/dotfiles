@@ -106,7 +106,7 @@
     },
     "claude-skill-mattpocock": {
         "cargoLock": null,
-        "date": "2026-10-08",
+        "date": "2026-12-18",
         "extract": null,
         "name": "claude-skill-mattpocock",
         "passthru": null,
@@ -118,12 +118,12 @@
             "name": null,
             "owner": "mattpocock",
             "repo": "skills",
-            "rev": "b0618bc436ad893b3c5e84e55fba86586d34a404",
-            "sha256": "sha256-1QwFBwG+gORvDvW4HM0LrZlHZKmKtWr7pUHU0MAXF2Y=",
+            "rev": "349eb107553f051004ac8fb48323ba4e0e804193",
+            "sha256": "sha256-AdSZJFKVA7LC1TxjZKWIi0aZ9W40ix2ASPqNGZmC5XM=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "b0618bc436ad893b3c5e84e55fba86586d34a404"
+        "version": "349eb107553f051004ac8fb48323ba4e0e804193"
     },
     "claude-skill-tani": {
         "cargoLock": null,
