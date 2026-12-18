@@ -70,4 +70,16 @@
       type = "standard";
     };
   };
+  # Disable the Finder search window on Opt-Mod-Space, since Spotlight indexing is off
+  "65" = {
+    enabled = false;
+    value = {
+      parameters = [
+        32
+        49
+        1572864
+      ];
+      type = "standard";
+    };
+  };
 }

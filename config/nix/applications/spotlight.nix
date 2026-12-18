@@ -1,6 +1,9 @@
 { ... }:
 {
   system = {
+    activationScripts.postActivation.text = ''
+      mdutil -a -i off >/dev/null
+    '';
     defaults = {
       CustomUserPreferences = {
         "com.apple.Spotlight" = {
