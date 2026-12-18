@@ -22,7 +22,7 @@
     },
     "claude-skill-anthropics": {
         "cargoLock": null,
-        "date": "2026-10-05",
+        "date": "2026-12-04",
         "extract": null,
         "name": "claude-skill-anthropics",
         "passthru": null,
@@ -34,12 +34,12 @@
             "name": null,
             "owner": "anthropics",
             "repo": "skills",
-            "rev": "683bc88e56f3e09ba94f7055977f3d3aa499f202",
-            "sha256": "sha256-APw+xMKqRvkLnuQxttiyyIeylrIMSxZovQnw3xEl1C4=",
+            "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+            "sha256": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "683bc88e56f3e09ba94f7055977f3d3aa499f202"
+        "version": "c82f95bc9d46711013adb11f692bcd915f559ce0"
     },
     "claude-skill-ast-grep": {
         "cargoLock": null,
