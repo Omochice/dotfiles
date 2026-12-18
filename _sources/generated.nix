@@ -190,15 +190,15 @@
   };
   neovim = {
     pname = "neovim";
-    version = "f6ee388daee1c62c023de6107b1886764b5942e4";
+    version = "feaccca8797199199ce4297a538e967578acbe91";
     src = fetchFromGitHub {
       owner = "neovim";
       repo = "neovim";
-      rev = "f6ee388daee1c62c023de6107b1886764b5942e4";
+      rev = "feaccca8797199199ce4297a538e967578acbe91";
       fetchSubmodules = false;
-      sha256 = "sha256-En2SYbhRfW+lmyTzVYgNPx6OPSnZwBcVytTqqgvDOjc=";
+      sha256 = "sha256-jIMbx5GlXFAkZm6VZxHkPf6cpVbL3x6/THc99NPd2hs=";
     };
-    date = "2026-12-14";
+    date = "2026-12-18";
   };
   nskk = {
     pname = "nskk";
