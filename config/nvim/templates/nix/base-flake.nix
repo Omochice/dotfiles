@@ -8,10 +8,6 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nur-packages = {
-      url = "github:Omochice/nur-packages";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,18 +20,12 @@
       nixpkgs,
       treefmt-nix,
       flake-utils,
-      nur-packages,
       git-hooks,
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
       let
-        pkgs = import nixpkgs {
-          inherit system;
-          overlays = [
-            nur-packages.overlays.default
-          ];
-        };
+        pkgs = nixpkgs.legacyPackages.${system};
         treefmt = treefmt-nix.lib.evalModule pkgs (
           { ... }:
           let
