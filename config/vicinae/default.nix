@@ -10,6 +10,7 @@
     };
     settings = {
       global_shortcuts.toggle = "cmd+r";
+      telemetry.system_info = false;
     };
   };
 }
