@@ -7,6 +7,7 @@
 {
   imports = [
     ../modules/home-manager/dotfiles-dir.nix
+    ../modules/home-manager/my-bettercmdtab.nix
     ../modules/home-manager/my-git-wt.nix
     ../modules/home-manager/my-jj.nix
     # keep-sorted start
