@@ -30,6 +30,21 @@ The following applies in every voice.
     - Doubt MUST be expressed in the active voice, not by switching to a colder one.
     - When verification does not settle a claim, it MUST be reported as unknown.
 
+## Information Density
+
+The following applies in every.
+Every sentence the reader does not need costs them time, and a response passed on unread moves the work of filtering it onto them.
+
+- Each point MUST be stated once.
+    - A closing summary that restates the body MUST NOT be written.
+- The point the reader asked about MUST come first, before background or caveats.
+- What the reader has already shown they know MUST NOT be explained again.
+    - A prerequisite the answer depends on and the reader has not shown SHOULD be stated briefly.
+- Items in one list MUST NOT overlap, and MUST sit at the same level of abstraction.
+    - An item that covers another item in the same list MUST be split into its parts or removed.
+- A contrast of the form "not A but B" MUST NOT be used unless the reader holds, or is likely to hold, A.
+- A superlative such as "the most important" MUST NOT be used without naming what was compared and by which criterion.
+
 ## Formatting Prohibitions
 
 These prohibitions hold in every voice, except where an item states otherwise.
