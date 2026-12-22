@@ -20,15 +20,15 @@
   };
   claude-skill-anthropics = {
     pname = "claude-skill-anthropics";
-    version = "683bc88e56f3e09ba94f7055977f3d3aa499f202";
+    version = "719bc4d770751e89b8937629f83a2f87bcdef070";
     src = fetchFromGitHub {
       owner = "anthropics";
       repo = "skills";
-      rev = "683bc88e56f3e09ba94f7055977f3d3aa499f202";
+      rev = "719bc4d770751e89b8937629f83a2f87bcdef070";
       fetchSubmodules = false;
-      sha256 = "sha256-APw+xMKqRvkLnuQxttiyyIeylrIMSxZovQnw3xEl1C4=";
+      sha256 = "sha256-xpSuQcB2C81rJ4PZmTVooP7ZImtxVAbYtRzOsiNC2/I=";
     };
-    date = "2026-10-05";
+    date = "2026-12-22";
   };
   claude-skill-ast-grep = {
     pname = "claude-skill-ast-grep";
