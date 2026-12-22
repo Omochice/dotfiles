@@ -32,15 +32,15 @@
   };
   claude-skill-ast-grep = {
     pname = "claude-skill-ast-grep";
-    version = "6b668aa526afdc623c1a9ed1d6ae920e04a717ad";
+    version = "eeaf83b410a230308f611dccdb8c701c1c667e20";
     src = fetchFromGitHub {
       owner = "ast-grep";
       repo = "claude-skill";
-      rev = "6b668aa526afdc623c1a9ed1d6ae920e04a717ad";
+      rev = "eeaf83b410a230308f611dccdb8c701c1c667e20";
       fetchSubmodules = false;
-      sha256 = "sha256-esxl6g4U2+0KPkcDAq0HsIYkZaHM3iYy0rqylM83/bk=";
+      sha256 = "sha256-ShhAUE04pn/Rj1L2B0z31fg6cO7V3vAzrYV8ub90QU4=";
     };
-    date = "2026-08-21";
+    date = "2026-12-10";
   };
   claude-skill-claude-plugins-official = {
     pname = "claude-skill-claude-plugins-official";
