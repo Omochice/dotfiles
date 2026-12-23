@@ -214,15 +214,15 @@
   };
   tree-sitter-moonbit = {
     pname = "tree-sitter-moonbit";
-    version = "98afc8aa436f1dba3eb7f8bcd8a77322a5af7d33";
+    version = "6cf40c415f7627c118c5f3735175d00aa2fb59aa";
     src = fetchFromGitHub {
       owner = "moonbitlang";
       repo = "tree-sitter-moonbit";
-      rev = "98afc8aa436f1dba3eb7f8bcd8a77322a5af7d33";
+      rev = "6cf40c415f7627c118c5f3735175d00aa2fb59aa";
       fetchSubmodules = false;
-      sha256 = "sha256-S/LH81f+fcVzWmk0BWL+DVZHt6E26odZsbdBp5HMHN0=";
+      sha256 = "sha256-e/+1qwYBJqms23Vt8VDQKRT3iHbaCueMqMa+LpTQ2uo=";
     };
-    date = "2026-12-21";
+    date = "2026-12-23";
   };
   yazi-theme-catppuccin = {
     pname = "yazi-theme-catppuccin";
