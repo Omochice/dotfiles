@@ -18,15 +18,16 @@ return {
   data = {
     event = "FuncUndefined toy_postfix#*",
     beforeAll = function()
+      vimx.keymap.set("i", "<C-x><C-j>", function()
+        return "<C-g>u" .. expand_snippets()
+      end, { expr = true })
+    end,
+    before = function()
       vimx.g["toy_postfix#rule_dir"] = vim.g.config_dir .. "/postfix"
       vimx.g["toy_postfix#extends"] = {
         typescript = "javascript",
         vue = { "typescript", "javascript" },
       }
-
-      vimx.keymap.set("i", "<C-x><C-j>", function()
-        return "<C-g>u" .. expand_snippets()
-      end, { expr = true })
     end,
   },
 }

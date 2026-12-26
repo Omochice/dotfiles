@@ -11,6 +11,8 @@ return {
       beforeAll = function()
         vimx.cmd("cnoreabbrev qr QuickRun")
         vimx.keymap.set("n", "<Space>q", "<Plug>(quickrun)")
+      end,
+      before = function()
         vimx.g.quickrun_config = {
           _ = {
             ["outputter/buffer/close_on_empty"] = true,

@@ -33,7 +33,7 @@ return {
       dep_of = "vim-operator-partedit",
       cmd = "Partedit",
       event = "FuncUndefined partedit#*",
-      beforeAll = function()
+      before = function()
         vim.g["partedit#opener"] = "vsplit"
       end,
     },

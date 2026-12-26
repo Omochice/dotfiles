@@ -6,7 +6,7 @@ return {
       dep_of = "ddc-source-lsp",
       event = "FileType",
       on_require = "lspconfig",
-      beforeAll = function()
+      before = function()
         vim.lsp.inlay_hint.enable(true)
         require("vimrc/lsp-helper").on_attach(nil, function()
           local opts = { buffer = true }
@@ -91,7 +91,7 @@ return {
     src = "https://github.com/lewis6991/hover.nvim",
     data = {
       on_plugin = "nvim-lspconfig",
-      beforeAll = function()
+      before = function()
         require("vimrc/lsp-helper").on_attach(nil, function()
           local opts = { buffer = true }
           vim.keymap.set("n", "K", function()

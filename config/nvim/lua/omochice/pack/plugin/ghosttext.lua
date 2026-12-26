@@ -6,6 +6,12 @@ return {
   data = {
     cmd = "GhostStart",
     beforeAll = function()
+      vimx.create_command("GhostTextStart", function()
+        vimx.cmd("tabedit")
+        vimx.cmd("GhostStart")
+      end, {})
+    end,
+    before = function()
       vimx.g["dps_ghosttext#ftmap"] = {
         ["biz.quest.signate.jp"] = "python",
         ["play.golang.org"] = "go",
@@ -13,11 +19,6 @@ return {
         ["redmine"] = "markdown",
       }
       -- redmine.~~.~~ とかだとうまくいかないので要調査
-
-      vimx.create_command("GhostTextStart", function()
-        vimx.cmd("tabedit")
-        vimx.cmd("GhostStart")
-      end, {})
     end,
   },
 }

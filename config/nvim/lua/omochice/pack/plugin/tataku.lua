@@ -71,6 +71,25 @@ return {
       event = "FuncUndefined tataku#*",
       keys = { { lhs = "<Plug>(operator-tataku", mode = { "n", "x" } } },
       beforeAll = function()
+        vimx.keymap.set({ "n", "x" }, "tr", "<Plug>(operator-tataku-translate_en_to_ja)")
+        vimx.keymap.set({ "n", "x" }, "tR", "<Plug>(operator-tataku-translate_ja_to_en)")
+        vimx.keymap.set("n", "trr", function()
+          vimx.fn.tataku.call_recipe("translate_en_to_ja")
+        end)
+        vimx.keymap.set("n", "tRR", function()
+          vimx.fn.tataku.call_recipe("translate_ja_to_en")
+        end)
+
+        vim.api.nvim_create_user_command("Hey", start_chat, {
+          range = true,
+          nargs = "?",
+          complete = function()
+            return vim.tbl_keys(providers)
+          end,
+        })
+        vim.cmd("cnoreabbrev hey Hey")
+      end,
+      before = function()
         local function reset()
           vimx.g.tataku_recipes = {
             translate_en_to_ja = {
@@ -178,23 +197,6 @@ return {
         })
 
         vimx.g.tataku_enable_operator = true
-        vimx.keymap.set({ "n", "x" }, "tr", "<Plug>(operator-tataku-translate_en_to_ja)")
-        vimx.keymap.set({ "n", "x" }, "tR", "<Plug>(operator-tataku-translate_ja_to_en)")
-        vimx.keymap.set("n", "trr", function()
-          vimx.fn.tataku.call_recipe("translate_en_to_ja")
-        end)
-        vimx.keymap.set("n", "tRR", function()
-          vimx.fn.tataku.call_recipe("translate_ja_to_en")
-        end)
-
-        vim.api.nvim_create_user_command("Hey", start_chat, {
-          range = true,
-          nargs = "?",
-          complete = function()
-            return vim.tbl_keys(providers)
-          end,
-        })
-        vim.cmd("cnoreabbrev hey Hey")
       end,
       ftplugin = {
         chat = function()

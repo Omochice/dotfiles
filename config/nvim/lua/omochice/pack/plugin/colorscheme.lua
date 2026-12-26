@@ -11,7 +11,7 @@ return {
     src = "https://github.com/ayu-theme/ayu-vim",
     data = {
       colorscheme = "ayu",
-      beforeAll = function()
+      before = function()
         vim.g.ayucolor = "dark"
       end,
     },

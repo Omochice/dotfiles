@@ -71,8 +71,10 @@ return {
     data = {
       keys = textobj_keys("codeblock"),
       beforeAll = function()
-        vim.g.textobj_codeblock_fence = { toml = '"""' }
         map_textobj("c", "codeblock")
+      end,
+      before = function()
+        vim.g.textobj_codeblock_fence = { toml = '"""' }
       end,
     },
   },

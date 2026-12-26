@@ -9,7 +9,6 @@ return {
       { lhs = "<Plug>(textobj-sandwich", mode = { "x", "o" } },
     },
     beforeAll = function()
-      vimx.g.sandwich_no_default_key_mappings = true
       vimx.keymap.set("n", "s", [[<nop>]])
       vimx.keymap.set("n", "sa", [[<Plug>(sandwich-add)]], { remap = true })
       vimx.keymap.set("x", "S", [[<Plug>(sandwich-add)]], { remap = true })
@@ -22,6 +21,9 @@ return {
       vimx.keymap.set({ "o", "x" }, "ab", [[<Plug>(textobj-sandwich-auto-a)]], { remap = true })
       vimx.keymap.set({ "o", "x" }, "is", [[<Plug>(textobj-sandwich-query-i)]], { remap = true })
       vimx.keymap.set({ "o", "x" }, "as", [[<Plug>(textobj-sandwich-query-a)]], { remap = true })
+    end,
+    before = function()
+      vimx.g.sandwich_no_default_key_mappings = true
     end,
     after = function()
       -- FileType of the current buffer fired before its after/ftplugin was on 'runtimepath'.

@@ -8,7 +8,7 @@ return {
     cmd = { "VsnipOpen", "VsnipOpenEdit", "VsnipOpenSplit", "VsnipOpenVsplit", "VsnipYank" },
     event = { "InsertEnter", "FuncUndefined vsnip#*" },
     keys = { { lhs = "<Plug>(vsnip", mode = "x" } },
-    beforeAll = function()
+    before = function()
       vimx.g.vsnip_snippet_dir = vim.g.config_dir .. "/snippets"
       vimx.g.vsnip_filetypes = {
         plaintex = { "tex" },

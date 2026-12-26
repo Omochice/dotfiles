@@ -12,7 +12,7 @@ return {
   data = {
     cmd = { "DebugFiletypeFormat", "FiletypeFormat", "LogFiletypeFormat" },
     ftplugin = ftplugin,
-    beforeAll = function()
+    before = function()
       vim.g.vim_filetype_formatter_commands = {
         ruby = "rufo -x",
         json = "jq .",

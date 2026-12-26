@@ -191,7 +191,7 @@ return {
     -- vim-vsnip maps <Tab> on top of the mappings that lexima.vim defines.
     dep_of = "vim-vsnip",
     event = { "InsertEnter", "FuncUndefined lexima#*" },
-    beforeAll = function()
+    before = function()
       vimx.g.lexima_map_escape = ""
       vimx.g.lexima_enable_endwise_rules = true
       vimx.g.lexima_enable_newline_rules = true

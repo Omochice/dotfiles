@@ -85,7 +85,7 @@ return {
     src = "https://github.com/matsui54/denops-signature_help",
     data = {
       on_plugin = "ddc.vim",
-      beforeAll = function()
+      before = function()
         vim.g.signature_help_config = {
           contentsStyle = "full",
           viewStyle = "floating",

@@ -16,11 +16,13 @@ return {
   data = {
     cmd = { "WinResizerStartFocus", "WinResizerStartMove", "WinResizerStartResize" },
     beforeAll = function()
-      vim.g.winresizer_vert_resize = 3
       vim.keymap.set("n", "<C-e>", "<Cmd>WinResizerStartResize<CR>")
       vim.keymap.set("n", "<C-w><C-w>", function()
         return number_of_non_float() > 2 and "<Cmd>WinResizerStartFocus<CR>" or "<C-w><C-w>"
       end, { expr = true })
+    end,
+    before = function()
+      vim.g.winresizer_vert_resize = 3
     end,
   },
 }

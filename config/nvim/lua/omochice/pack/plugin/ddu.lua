@@ -261,7 +261,7 @@ return {
     src = "https://github.com/Shougo/ddu-ui-ff",
     data = {
       dep_of = "ddu.vim",
-      beforeAll = function()
+      before = function()
         vim.api.nvim_create_autocmd("BufWinEnter", {
           group = vim.api.nvim_create_augroup("vimrc.ddu-ui-ff", { clear = true }),
           desc = "Prevent language servers from attaching to the preview buffer",

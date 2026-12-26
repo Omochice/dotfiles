@@ -4,7 +4,7 @@ return {
   data = {
     cmd = { "SudaRead", "SudaWrite" },
     event = "BufRead",
-    beforeAll = function()
+    before = function()
       vim.g.suda_smart_edit = true
     end,
   },
