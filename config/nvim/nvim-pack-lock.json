@@ -84,6 +84,86 @@
       "rev": "6b48eb98d3603de12ebcad990d5e2d10a35be6ce",
       "src": "https://github.com/Shougo/ddc.vim"
     },
+    "ddu-filter-converter_display_word": {
+      "rev": "1bf1459210b40017e9241af9d1582150dd1e1bd3",
+      "src": "https://github.com/Shougo/ddu-filter-converter_display_word"
+    },
+    "ddu-filter-fzf": {
+      "rev": "e968510d192260264cbd99431a2060fe9eb5f0ae",
+      "src": "https://github.com/yuki-yano/ddu-filter-fzf"
+    },
+    "ddu-filter-matcher_substring": {
+      "rev": "01eae40a1aedec5093d6b20f48441acc8bc4436c",
+      "src": "https://github.com/Shougo/ddu-filter-matcher_substring"
+    },
+    "ddu-kind-file": {
+      "rev": "0360d94a0fe63e92fcb5ea07d2398eb60686e703",
+      "src": "https://github.com/Shougo/ddu-kind-file"
+    },
+    "ddu-source-action": {
+      "rev": "7f27168fe2ae51f35374e0f2a70efc15fc09e578",
+      "src": "https://github.com/Shougo/ddu-source-action"
+    },
+    "ddu-source-anyjump": {
+      "rev": "5bc978edda1ca073bf7b1f106136742257eb5957",
+      "src": "https://github.com/Omochice/ddu-source-anyjump"
+    },
+    "ddu-source-buffer": {
+      "rev": "1238c09bccb1d4814f36d83ef864cbb2b2ca9895",
+      "src": "https://github.com/shun/ddu-source-buffer"
+    },
+    "ddu-source-custom-list": {
+      "rev": "68f7f61a010273ee05c79b626b2571dc1b6d0f89",
+      "src": "https://github.com/liquidz/ddu-source-custom-list"
+    },
+    "ddu-source-file_external": {
+      "rev": "fd32ecaba6203b7b514c2ae9e12b82e3db621945",
+      "src": "https://github.com/matsui54/ddu-source-file_external"
+    },
+    "ddu-source-file_rec": {
+      "rev": "e4cd38a167bebca453f7244d999267ce66814b1b",
+      "src": "https://github.com/Shougo/ddu-source-file_rec"
+    },
+    "ddu-source-git_diff": {
+      "rev": "a0a615adc7f9a90a015a43c6ab25da17d1a57e22",
+      "src": "https://github.com/kuuote/ddu-source-git_diff"
+    },
+    "ddu-source-git_log": {
+      "rev": "0caa4eba4b97459c74df31d394e090add4509b1b",
+      "src": "https://github.com/kyoh86/ddu-source-git_log"
+    },
+    "ddu-source-help": {
+      "rev": "0ee957cf105e4277d7b649fdbd6f83427ffe6710",
+      "src": "https://github.com/matsui54/ddu-source-help"
+    },
+    "ddu-source-line": {
+      "rev": "e13f2bf42f3343bea5e869199e6976fe7f82a9b0",
+      "src": "https://github.com/Shougo/ddu-source-line"
+    },
+    "ddu-source-lsp": {
+      "rev": "41fb60c11b35ee7c2548a1d78a70e5a070c159c4",
+      "src": "https://github.com/uga-rosa/ddu-source-lsp"
+    },
+    "ddu-source-mr": {
+      "rev": "554ff20119b85ac22f850106c2156e783aa77478",
+      "src": "https://github.com/kuuote/ddu-source-mr"
+    },
+    "ddu-source-redmine": {
+      "rev": "800faba95c6de3aaab51e105008ee59668567f0f",
+      "src": "https://github.com/Omochice/ddu-source-redmine"
+    },
+    "ddu-source-rg": {
+      "rev": "42b928ed4e921c71cf185db0bb6b3cb6c85d0399",
+      "src": "https://github.com/shun/ddu-source-rg"
+    },
+    "ddu-ui-ff": {
+      "rev": "40f4e67a45a9daa35c8df1c8f45a84bba5500124",
+      "src": "https://github.com/Shougo/ddu-ui-ff"
+    },
+    "ddu.vim": {
+      "rev": "11804f1d7ee709ebaf4d6aaa2a7ae06e7da5e592",
+      "src": "https://github.com/Shougo/ddu.vim"
+    },
     "denops-gitter.vim": {
       "rev": "b34794d2e4934b831e29069dbe7358686d0fb716",
       "src": "https://github.com/4513ECHO/denops-gitter.vim"
