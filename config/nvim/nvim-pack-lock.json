@@ -3,6 +3,10 @@
     "lze": {
       "rev": "73a70489adb82edbc617d42ce600e5b9ce717036",
       "src": "https://github.com/BirdeeHub/lze"
+    },
+    "vim-gin": {
+      "rev": "24cce091cfa32c013bc53cf4ff8f721d6690cf24",
+      "src": "https://github.com/lambdalisue/vim-gin"
     }
   }
 }
