@@ -1,0 +1,8 @@
+{
+  "plugins": {
+    "lze": {
+      "rev": "73a70489adb82edbc617d42ce600e5b9ce717036",
+      "src": "https://github.com/BirdeeHub/lze"
+    }
+  }
+}
