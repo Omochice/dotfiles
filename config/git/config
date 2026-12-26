@@ -45,7 +45,6 @@
   prune = true
 
 [ghq]
-  root = "~/.cache/dpp/repos"
   root = "~/ghq"
 
 [init]
