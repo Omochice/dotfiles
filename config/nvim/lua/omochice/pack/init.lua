@@ -18,21 +18,43 @@ local function read_specs()
   return specs
 end
 
----@param plugin { spec: omochice.pack.Spec, path: string }
-local function register(plugin)
-  local spec = vim.tbl_extend("error", { name = plugin.spec.name }, plugin.spec.data or {})
-  spec.load = function(name)
-    vim.cmd.packadd(name)
-    require("omochice.pack.denops").load(plugin.path)
+---@param path string
+---@return fun(name: string)
+local function loader(path)
+  return function(name)
+    local is_starting = vim.v.vim_did_init == 0
+    -- Neovim sources plugin/ of everything on 'runtimepath' after the config, so sourcing it here would run it twice.
+    vim.cmd.packadd({ name, bang = is_starting })
+    if not is_starting then
+      require("omochice.pack.denops").load(path)
+    end
   end
-  require("lze").load(spec)
+end
+
+---@param plugin { spec: omochice.pack.Spec, path: string }
+---@return lze.PluginSpec
+local function to_lze(plugin)
+  return vim.tbl_extend("error", { name = plugin.spec.name, load = loader(plugin.path) }, plugin.spec.data or {})
 end
 
 --- Install the plugins in `omochice.pack.plugin` with vim.pack and let lze decide when to load them.
 function M.setup()
-  vim.pack.add({ "https://github.com/BirdeeHub/lze" }, { confirm = false })
+  vim.pack.add({
+    "https://github.com/BirdeeHub/lze",
+    -- The specs themselves are written with it.
+    "https://github.com/tani/vim-artemis",
+  }, { confirm = false })
   require("lze").register_handlers(require("omochice.pack.ftplugin").handler)
-  vim.pack.add(read_specs(), { confirm = false, load = register })
+
+  local plugins = {}
+  vim.pack.add(read_specs(), {
+    confirm = false,
+    load = function(plugin)
+      table.insert(plugins, to_lze(plugin))
+    end,
+  })
+  -- lze resolves `dep_of` only among plugins it already knows, so they have to be passed together.
+  require("lze").load(plugins)
 end
 
 return M

@@ -28,6 +28,10 @@
       "rev": "e8bba265ec363ab59db0dc59c1d12c070dc7c809",
       "src": "https://github.com/delphinus/skkeleton_indicator.nvim"
     },
+    "vim-artemis": {
+      "rev": "ad7f79f77491b0af17d40d12a1a178d350d7d628",
+      "src": "https://github.com/tani/vim-artemis"
+    },
     "vim-gin": {
       "rev": "24cce091cfa32c013bc53cf4ff8f721d6690cf24",
       "src": "https://github.com/lambdalisue/vim-gin"
