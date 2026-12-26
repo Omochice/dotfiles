@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "SchemaStore.nvim": {
+      "rev": "eb6efc4aadfc276e3f0bcef5fec1f8ddacc91b4d",
+      "src": "https://github.com/b0o/SchemaStore.nvim"
+    },
     "ayu-vim": {
       "rev": "01faacb4cb76e8cf72ad9858c581d80876260ab3",
       "src": "https://github.com/ayu-theme/ayu-vim"
@@ -96,6 +100,10 @@
       "rev": "1818e7433bd2e2223d6d5093cb533e9e4dc128bc",
       "src": "https://github.com/gamoutatsumi/dps-ghosttext.vim"
     },
+    "hover.nvim": {
+      "rev": "e73c00da3a9c87a21d2a8ddf7ab4a39824bd5d56",
+      "src": "https://github.com/lewis6991/hover.nvim"
+    },
     "incline.nvim": {
       "rev": "debd628e9395f7a9da57bdc31ce75ca6b40a880b",
       "src": "https://github.com/b0o/incline.nvim"
@@ -127,6 +135,14 @@
     "nvim-aibo": {
       "rev": "2446927caa2356d92dc5697d8f97a643fa504d0c",
       "src": "https://github.com/lambdalisue/nvim-aibo"
+    },
+    "nvim-lspconfig": {
+      "rev": "6658acf2ccc5234cc779207df69e0c82abb6b5f4",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "nvim-navic": {
+      "rev": "455808fd0fae06e6d70fadfd61432275db8f34ce",
+      "src": "https://github.com/SmiteshP/nvim-navic"
     },
     "pum.vim": {
       "rev": "e6ed23026e4839a2f3fd0122cad97f4f32c627f9",

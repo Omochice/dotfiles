@@ -90,26 +90,6 @@ xnoremap * <Plug>(asterisk-z*)
 on_map = { n = "<Plug>" }
 
 [[plugins]]
-repo = "https://github.com/neovim/nvim-lspconfig"
-on_lua = "lspconfig"
-hooks_file = "$VIMRC_RC_DIR/hooks/lspconfig.lua"
-on_event = ["FileType"]
-
-[[plugins]]
-repo = "https://github.com/b0o/SchemaStore.nvim"
-on_lua = "schemastore"
-
-[[plugins]]
-repo = "https://github.com/SmiteshP/nvim-navic"
-on_source = "nvim-lspconfig"
-hooks_file = "$VIMRC_RC_DIR/hooks/nvim-navic.lua"
-
-[[plugins]]
-repo = "https://github.com/lewis6991/hover.nvim"
-on_source = "nvim-lspconfig"
-hooks_file = "$VIMRC_RC_DIR/hooks/hover.lua"
-
-[[plugins]]
 repo = "https://github.com/machakann/vim-sandwich"
 hooks_file = "$VIMRC_RC_DIR/hooks/sandwich.lua"
 depends = "vim-textobj-user"
