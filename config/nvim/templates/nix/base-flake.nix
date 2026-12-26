@@ -75,25 +75,7 @@
           src = ./.;
           package = pkgs.prek;
           hooks = {
-            # Claude Code sets CLAUDECODE; humans are covered by the pre-push hook
-            gitleaks-commit = {
-              enable = true;
-              name = "gitleaks (claude commit)";
-              entry = pkgs.lib.getExe (
-                pkgs.writeShellApplication {
-                  name = "gitleaks-when-claude";
-                  runtimeInputs = [ pkgs.gitleaks ];
-                  text = ''
-                    if [ -z "''${CLAUDECODE:-}" ]; then
-                      exit 0
-                    fi
-                    gitleaks git --pre-commit --staged --no-banner --redact
-                  '';
-                }
-              );
-              pass_filenames = false;
-              stages = [ "pre-commit" ];
-            };
+            gitleaks.enable = true;
             gitleaks-push = {
               enable = true;
               name = "gitleaks";
