@@ -7,11 +7,13 @@ local M = {}
 ---@class omochice.pack.Data: lze.PluginSpec
 ---@field ftplugin? table<string, fun()> buffer settings per filetype
 
+--- Every file returns either one spec or a list of them.
 ---@return omochice.pack.Spec[]
 local function read_specs()
   local specs = {}
   for file in vim.fs.dir(vim.fs.joinpath(vim.fn.stdpath("config"), "lua/omochice/pack/plugin")) do
-    table.insert(specs, require("omochice.pack.plugin." .. vim.fn.fnamemodify(file, ":r")))
+    local spec = require("omochice.pack.plugin." .. vim.fn.fnamemodify(file, ":r"))
+    vim.list_extend(specs, vim.islist(spec) and spec or { spec })
   end
   return specs
 end
