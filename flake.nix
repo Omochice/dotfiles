@@ -228,7 +228,7 @@
               {
                 nativeBuildInputs = with pkgs; [
                   actionlint
-                  nur.ghalint
+                  ghalint
                   zizmor
                 ];
                 src = self;
