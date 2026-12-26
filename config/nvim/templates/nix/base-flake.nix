@@ -129,7 +129,7 @@
           actions =
             pkgs.runCommand "check-actions"
               {
-                buildInputs = with pkgs; [
+                nativeBuildInputs = with pkgs; [
                   actionlint
                   ghalint
                   zizmor
@@ -148,7 +148,7 @@
           renovate =
             pkgs.runCommand "validate-renovate-config"
               {
-                buildInputs = with pkgs; [
+                nativeBuildInputs = with pkgs; [
                   renovate
                 ];
                 src = self;
@@ -162,9 +162,9 @@
         };
         devShells = pkgs.lib.pipe devPackages [
           (pkgs.lib.attrsets.mapAttrs (
-            name: buildInputs:
+            name: packages:
             pkgs.mkShell {
-              buildInputs = buildInputs ++ pre-commit-check.enabledPackages;
+              packages = packages ++ pre-commit-check.enabledPackages;
               inherit (pre-commit-check) shellHook;
             }
           ))
