@@ -1,0 +1,597 @@
+{
+  "plugins": {
+    "BackAndForward.vim": {
+      "rev": "09c067217d408b99e8b2b2ccc4170ac32daef934",
+      "src": "https://github.com/Bakudankun/BackAndForward.vim"
+    },
+    "SchemaStore.nvim": {
+      "rev": "eb6efc4aadfc276e3f0bcef5fec1f8ddacc91b4d",
+      "src": "https://github.com/b0o/SchemaStore.nvim"
+    },
+    "aerial.nvim": {
+      "rev": "2f9fb98946b915c327e6d918508af53d59d9952a",
+      "src": "https://github.com/stevearc/aerial.nvim"
+    },
+    "any-jump.vim": {
+      "rev": "f95674d9a4251ac02f452d5f1861e4422f4652c7",
+      "src": "https://github.com/pechorin/any-jump.vim"
+    },
+    "arto.vim": {
+      "rev": "5a00f0e977a035f8b098e0c4142e968a64f8efd2",
+      "src": "https://github.com/arto-app/arto.vim"
+    },
+    "ayu-vim": {
+      "rev": "01faacb4cb76e8cf72ad9858c581d80876260ab3",
+      "src": "https://github.com/ayu-theme/ayu-vim"
+    },
+    "capture.vim": {
+      "rev": "857ee11cfe1193948d3d45dcb8d511fded8533fb",
+      "src": "https://github.com/tyru/capture.vim"
+    },
+    "catppuccin": {
+      "rev": "5c988d5acb4759e020eef04b036f6eab8fbb3e3a",
+      "src": "https://github.com/catppuccin/vim"
+    },
+    "ccc.nvim": {
+      "rev": "9d1a256e006decc574789dfc7d628ca11644d4c2",
+      "src": "https://github.com/uga-rosa/ccc.nvim"
+    },
+    "cmdline.vim": {
+      "rev": "9fe32093692a3cfe39d9e6b02c0a822582b97abb",
+      "src": "https://github.com/Shougo/cmdline.vim"
+    },
+    "context_filetype.vim": {
+      "rev": "ffb1ec4b2b3b34d77dd1a1b3610f2533eb69506c",
+      "src": "https://github.com/Shougo/context_filetype.vim"
+    },
+    "copilot.lua": {
+      "rev": "7eb62241188f9145a7e39fe8d1624c8c68c5bcda",
+      "src": "https://github.com/zbirenbaum/copilot.lua"
+    },
+    "ddc-converter_remove_overlap": {
+      "rev": "685ab33137e50d2c3e7a0f0beb89fd1b2ae81168",
+      "src": "https://github.com/Shougo/ddc-converter_remove_overlap"
+    },
+    "ddc-filter-converter_truncate_abbr": {
+      "rev": "0dd6b50a675d2fb9beb18ba4cd35dbd23b3f58dd",
+      "src": "https://github.com/Shougo/ddc-filter-converter_truncate_abbr"
+    },
+    "ddc-fuzzy": {
+      "rev": "095bc2c1dd1fb9ee4d35a2dbd3094f7346ac9594",
+      "src": "https://github.com/tani/ddc-fuzzy"
+    },
+    "ddc-matcher_head": {
+      "rev": "7a52b2facb97a352fcd900baca1b4efa7b652176",
+      "src": "https://github.com/Shougo/ddc-matcher_head"
+    },
+    "ddc-sorter_rank": {
+      "rev": "0d58fe698528dfeaf895eb70791c1b5e8a1d2288",
+      "src": "https://github.com/Shougo/ddc-sorter_rank"
+    },
+    "ddc-source-around": {
+      "rev": "277b926fdb3b642572cc756d52a42f18ac7c6059",
+      "src": "https://github.com/Shougo/ddc-source-around"
+    },
+    "ddc-source-buffer": {
+      "rev": "bc2416de3629693f88e66870ca11090571f265ec",
+      "src": "https://github.com/matsui54/ddc-source-buffer"
+    },
+    "ddc-source-cc_command": {
+      "rev": "6756eefb2ed987507271b8ca7218a1ea37014253",
+      "src": "https://github.com/Omochice/ddc-source-cc_command"
+    },
+    "ddc-source-copilot": {
+      "rev": "c15cfc5c503ab411fe0a0ed4a2458597f230e500",
+      "src": "https://github.com/Shougo/ddc-source-copilot"
+    },
+    "ddc-source-file": {
+      "rev": "6a272050a64c53e9502e5910b0a02932bcf37ad4",
+      "src": "https://github.com/LumaKernel/ddc-source-file"
+    },
+    "ddc-source-line": {
+      "rev": "436750c3394eb93c9316fa7dba9f1b551f9bac93",
+      "src": "https://github.com/Shougo/ddc-source-line"
+    },
+    "ddc-source-lsp": {
+      "rev": "62bdfd30f190e830430a28f926afe7d9f1dc9846",
+      "src": "https://github.com/Shougo/ddc-source-lsp"
+    },
+    "ddc-source-rg": {
+      "rev": "de4f4db7fcb981683ef51c1e5816ba7411f4ec65",
+      "src": "https://github.com/Shougo/ddc-source-rg"
+    },
+    "ddc-source-vsnip": {
+      "rev": "81483f0d0e218193388e6bbc9b5ec6c3ceed1308",
+      "src": "https://github.com/uga-rosa/ddc-source-vsnip"
+    },
+    "ddc-ui-pum": {
+      "rev": "1f9f10cf1d26b7398ad7fa810954f79366969204",
+      "src": "https://github.com/Shougo/ddc-ui-pum"
+    },
+    "ddc.vim": {
+      "rev": "6b48eb98d3603de12ebcad990d5e2d10a35be6ce",
+      "src": "https://github.com/Shougo/ddc.vim"
+    },
+    "ddu-filter-converter_display_word": {
+      "rev": "1bf1459210b40017e9241af9d1582150dd1e1bd3",
+      "src": "https://github.com/Shougo/ddu-filter-converter_display_word"
+    },
+    "ddu-filter-fzf": {
+      "rev": "e968510d192260264cbd99431a2060fe9eb5f0ae",
+      "src": "https://github.com/yuki-yano/ddu-filter-fzf"
+    },
+    "ddu-filter-matcher_substring": {
+      "rev": "01eae40a1aedec5093d6b20f48441acc8bc4436c",
+      "src": "https://github.com/Shougo/ddu-filter-matcher_substring"
+    },
+    "ddu-kind-file": {
+      "rev": "0360d94a0fe63e92fcb5ea07d2398eb60686e703",
+      "src": "https://github.com/Shougo/ddu-kind-file"
+    },
+    "ddu-source-action": {
+      "rev": "7f27168fe2ae51f35374e0f2a70efc15fc09e578",
+      "src": "https://github.com/Shougo/ddu-source-action"
+    },
+    "ddu-source-anyjump": {
+      "rev": "5bc978edda1ca073bf7b1f106136742257eb5957",
+      "src": "https://github.com/Omochice/ddu-source-anyjump"
+    },
+    "ddu-source-buffer": {
+      "rev": "1238c09bccb1d4814f36d83ef864cbb2b2ca9895",
+      "src": "https://github.com/shun/ddu-source-buffer"
+    },
+    "ddu-source-custom-list": {
+      "rev": "68f7f61a010273ee05c79b626b2571dc1b6d0f89",
+      "src": "https://github.com/liquidz/ddu-source-custom-list"
+    },
+    "ddu-source-file_external": {
+      "rev": "fd32ecaba6203b7b514c2ae9e12b82e3db621945",
+      "src": "https://github.com/matsui54/ddu-source-file_external"
+    },
+    "ddu-source-file_rec": {
+      "rev": "e4cd38a167bebca453f7244d999267ce66814b1b",
+      "src": "https://github.com/Shougo/ddu-source-file_rec"
+    },
+    "ddu-source-git_diff": {
+      "rev": "a0a615adc7f9a90a015a43c6ab25da17d1a57e22",
+      "src": "https://github.com/kuuote/ddu-source-git_diff"
+    },
+    "ddu-source-git_log": {
+      "rev": "0caa4eba4b97459c74df31d394e090add4509b1b",
+      "src": "https://github.com/kyoh86/ddu-source-git_log"
+    },
+    "ddu-source-help": {
+      "rev": "0ee957cf105e4277d7b649fdbd6f83427ffe6710",
+      "src": "https://github.com/matsui54/ddu-source-help"
+    },
+    "ddu-source-line": {
+      "rev": "e13f2bf42f3343bea5e869199e6976fe7f82a9b0",
+      "src": "https://github.com/Shougo/ddu-source-line"
+    },
+    "ddu-source-lsp": {
+      "rev": "41fb60c11b35ee7c2548a1d78a70e5a070c159c4",
+      "src": "https://github.com/uga-rosa/ddu-source-lsp"
+    },
+    "ddu-source-mr": {
+      "rev": "554ff20119b85ac22f850106c2156e783aa77478",
+      "src": "https://github.com/kuuote/ddu-source-mr"
+    },
+    "ddu-source-redmine": {
+      "rev": "800faba95c6de3aaab51e105008ee59668567f0f",
+      "src": "https://github.com/Omochice/ddu-source-redmine"
+    },
+    "ddu-source-rg": {
+      "rev": "42b928ed4e921c71cf185db0bb6b3cb6c85d0399",
+      "src": "https://github.com/shun/ddu-source-rg"
+    },
+    "ddu-ui-ff": {
+      "rev": "40f4e67a45a9daa35c8df1c8f45a84bba5500124",
+      "src": "https://github.com/Shougo/ddu-ui-ff"
+    },
+    "ddu.vim": {
+      "rev": "11804f1d7ee709ebaf4d6aaa2a7ae06e7da5e592",
+      "src": "https://github.com/Shougo/ddu.vim"
+    },
+    "denops-gitter.vim": {
+      "rev": "b34794d2e4934b831e29069dbe7358686d0fb716",
+      "src": "https://github.com/4513ECHO/denops-gitter.vim"
+    },
+    "denops-signature_help": {
+      "rev": "f56884f3eed5af6c13cc414a092ce05ca9ad2612",
+      "src": "https://github.com/matsui54/denops-signature_help"
+    },
+    "denops.vim": {
+      "rev": "eda22805e56f5b0aceaf7c28d529124ac9df27dc",
+      "src": "https://github.com/vim-denops/denops.vim"
+    },
+    "dial.nvim": {
+      "rev": "f2634758455cfa52a8acea6f142dcd6271a1bf57",
+      "src": "https://github.com/monaqa/dial.nvim"
+    },
+    "diffview-plus.nvim": {
+      "rev": "1b6da475fb7dc37f3182b2f9491de0d2c49dcfc1",
+      "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
+    },
+    "dmacro.vim": {
+      "rev": "25ab1df31d216c4ff7554c262f92b5c0c6b743f0",
+      "src": "https://github.com/tani/dmacro.vim"
+    },
+    "dps-ghosttext.vim": {
+      "rev": "1818e7433bd2e2223d6d5093cb533e9e4dc128bc",
+      "src": "https://github.com/gamoutatsumi/dps-ghosttext.vim"
+    },
+    "emmet-vim": {
+      "rev": "66614158bd9125fb28cb6b6963d05efbba366c7c",
+      "src": "https://github.com/Dosx001/emmet-vim"
+    },
+    "fyler.nvim": {
+      "rev": "87f817cba80970bea5f75c6af119b8ecd748d4f2",
+      "src": "https://github.com/A7Lavinraj/fyler.nvim"
+    },
+    "gitsigns.nvim": {
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
+    "helpful.vim": {
+      "rev": "555649fc60a3df9c05bbd5e57b8a57e9f7d70306",
+      "src": "https://github.com/tweekmonster/helpful.vim"
+    },
+    "hlchunk.nvim": {
+      "rev": "4ddc056e4ca45f1c7dc6aa21935df710b263b1aa",
+      "src": "https://github.com/shellRaining/hlchunk.nvim"
+    },
+    "hover.nvim": {
+      "rev": "e73c00da3a9c87a21d2a8ddf7ab4a39824bd5d56",
+      "src": "https://github.com/lewis6991/hover.nvim"
+    },
+    "incline.nvim": {
+      "rev": "debd628e9395f7a9da57bdc31ce75ca6b40a880b",
+      "src": "https://github.com/b0o/incline.nvim"
+    },
+    "lexima.vim": {
+      "rev": "9f6942c5e1f0f6fe63bdcdac515f34c484b970f5",
+      "src": "https://github.com/cohama/lexima.vim"
+    },
+    "lze": {
+      "rev": "73a70489adb82edbc617d42ce600e5b9ce717036",
+      "src": "https://github.com/BirdeeHub/lze"
+    },
+    "neco-vim": {
+      "rev": "7b722cd13a44645e4ed9b1e4fe6ff8ad64f947f6",
+      "src": "https://github.com/Shougo/neco-vim"
+    },
+    "night-owl.vim": {
+      "rev": "783a41a27f7fe55ed91d1ec0f0351d06ae17fbc7",
+      "src": "https://github.com/haishanh/night-owl.vim"
+    },
+    "nightfox.nvim": {
+      "rev": "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a",
+      "src": "https://github.com/EdenEast/nightfox.nvim"
+    },
+    "nushell-syntax-vim": {
+      "rev": "f737f3c52753abe18472c2883bc354bbf6bb88cf",
+      "src": "https://github.com/elkasztano/nushell-syntax-vim"
+    },
+    "nvim-aibo": {
+      "rev": "2446927caa2356d92dc5697d8f97a643fa504d0c",
+      "src": "https://github.com/lambdalisue/nvim-aibo"
+    },
+    "nvim-bqf": {
+      "rev": "fe83fafb9ed0d2144285aa2586a2674ec340aef9",
+      "src": "https://github.com/kevinhwang91/nvim-bqf"
+    },
+    "nvim-lspconfig": {
+      "rev": "6658acf2ccc5234cc779207df69e0c82abb6b5f4",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "nvim-navic": {
+      "rev": "455808fd0fae06e6d70fadfd61432275db8f34ce",
+      "src": "https://github.com/SmiteshP/nvim-navic"
+    },
+    "nvim-notify": {
+      "rev": "8701bece920b38ea289b457f902e2ad184131a5d",
+      "src": "https://github.com/rcarriga/nvim-notify"
+    },
+    "nvim-tree-docs": {
+      "rev": "52d1f72185b58bfe3767240e6dc085f3ee8d7c47",
+      "src": "https://github.com/Omochice/nvim-tree-docs"
+    },
+    "nvim-treesitter": {
+      "rev": "feafc7bc77acdd9b9cb27b1c9a5f511940957130",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "nvim-treesitter-context": {
+      "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
+    },
+    "nvim-treesitter-textobjects": {
+      "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
+      "version": "'main'"
+    },
+    "nvim_context_vt": {
+      "rev": "74c5ec8786426c5458e1a9f6b8b2fd6977ba01ab",
+      "src": "https://github.com/andersevenrud/nvim_context_vt"
+    },
+    "open-browser.vim": {
+      "rev": "7d4c1d8198e889d513a030b5a83faa07606bac27",
+      "src": "https://github.com/tyru/open-browser.vim"
+    },
+    "pum.vim": {
+      "rev": "e6ed23026e4839a2f3fd0122cad97f4f32c627f9",
+      "src": "https://github.com/Shougo/pum.vim"
+    },
+    "shirotelin": {
+      "rev": "c486f6f1c88acb585859b8d96dd68eafeb14bbd3",
+      "src": "https://github.com/yasukotelin/shirotelin"
+    },
+    "skkeleton": {
+      "rev": "b2f300fe35883a2c723cc791708dd29375ed77db",
+      "src": "https://github.com/vim-skk/skkeleton"
+    },
+    "skkeleton-azik-kanatable": {
+      "rev": "e73e49b147163d204b41aff9a65d34e2c5a75190",
+      "src": "https://github.com/kei-s16/skkeleton-azik-kanatable"
+    },
+    "skkeleton_indicator.nvim": {
+      "rev": "e8bba265ec363ab59db0dc59c1d12c070dc7c809",
+      "src": "https://github.com/delphinus/skkeleton_indicator.nvim"
+    },
+    "sonokai": {
+      "rev": "87b181cdf2041bf996d74eb392307bd1b631cdbf",
+      "src": "https://github.com/sainnhe/sonokai"
+    },
+    "tataku-collector-buffer": {
+      "rev": "52d59ecb24ea0b74c7c2da377eed2e7fd5f15d9e",
+      "src": "https://github.com/Omochice/tataku-collector-buffer"
+    },
+    "tataku-collector-current_line": {
+      "rev": "421ba2ee9f629500b59d8f168cd17df61f1c6909",
+      "src": "https://github.com/Omochice/tataku-collector-current_line"
+    },
+    "tataku-emitter-buffer": {
+      "rev": "c8a969981f5d5fa1a4a0de7be521918f5fc60ad2",
+      "src": "https://github.com/Omochice/tataku-emitter-buffer"
+    },
+    "tataku-emitter-echo": {
+      "rev": "253ddf0ef7f0086dbc40b83b7e99c845806f7964",
+      "src": "https://github.com/Omochice/tataku-emitter-echo"
+    },
+    "tataku-emitter-nvim_floatwin": {
+      "rev": "55918373f2a819601cd0854c2885b4c5e92d932d",
+      "src": "https://github.com/Omochice/tataku-emitter-nvim_floatwin"
+    },
+    "tataku-emitter-window": {
+      "rev": "1ee6f025fbc278e6e9a1fedf96147342d7d9385a",
+      "src": "https://github.com/Omochice/tataku-emitter-window"
+    },
+    "tataku-processor-bedrock": {
+      "rev": "751ba77f01c960cea9dcbb68c121dfccacd0d621",
+      "src": "https://github.com/Omochice/tataku-processor-bedrock"
+    },
+    "tataku-processor-eta": {
+      "rev": "3b939a42748ee8b4a6cf3ffdf26cb3246fbee994",
+      "src": "https://github.com/Omochice/tataku-processor-eta"
+    },
+    "tataku-processor-google_translate": {
+      "rev": "4ae9aaf29eec6fb6455946e07b078618b928056f",
+      "src": "https://github.com/Omochice/tataku-processor-google_translate"
+    },
+    "tataku-processor-intl_segmenter": {
+      "rev": "e6143fa3c5edf8fca592bb754760b582d9b338e0",
+      "src": "https://github.com/Omochice/tataku-processor-intl_segmenter"
+    },
+    "tataku-processor-markdown_section": {
+      "rev": "542a7dd4a366ef66222f28c580f4d855b259578a",
+      "src": "https://github.com/Omochice/tataku-processor-markdown_section"
+    },
+    "tataku-processor-ollama": {
+      "rev": "a6e8e34cf8e9fe86048c890648b9f55eea16feac",
+      "src": "https://github.com/Omochice/tataku-processor-ollama"
+    },
+    "tataku-processor-padding": {
+      "rev": "6b66f0f25bac0210957422b71c1970d58002c753",
+      "src": "https://github.com/Omochice/tataku-processor-padding"
+    },
+    "tataku-processor-split_by_displaywidth": {
+      "rev": "367c2b97ac6fd1a671aa01047e97ee93ed00697d",
+      "src": "https://github.com/Omochice/tataku-processor-split_by_displaywidth"
+    },
+    "tataku.vim": {
+      "rev": "0f96aa527724036f52b04d76df401ada0dd35ae8",
+      "src": "https://github.com/Omochice/tataku.vim"
+    },
+    "toy-postfix.vim": {
+      "rev": "1de9a28f47c6852a3fe3ab82a7af3ad6b284d1f4",
+      "src": "https://github.com/Omochice/toy-postfix.vim"
+    },
+    "traces.vim": {
+      "rev": "261602a6ee8d40d13522242ec5671456a230c17e",
+      "src": "https://github.com/markonm/traces.vim"
+    },
+    "treesitter-cyclomatic-complexity": {
+      "rev": "b77991513446bcca1c8630eae312e5e1b1a6f3cf",
+      "src": "https://github.com/Omochice/treesitter-cyclomatic-complexity"
+    },
+    "typst-preview.nvim": {
+      "rev": "b231e0e318378782b210ab57aaf7d81d3b0eea12",
+      "src": "https://github.com/chomosuke/typst-preview.nvim"
+    },
+    "uwu.vim": {
+      "rev": "7900e45c24b59ad8b0a0e1b1204f260d6909bc56",
+      "src": "https://github.com/Mangeshrex/uwu.vim"
+    },
+    "vim-artemis": {
+      "rev": "ad7f79f77491b0af17d40d12a1a178d350d7d628",
+      "src": "https://github.com/tani/vim-artemis"
+    },
+    "vim-asterisk": {
+      "rev": "77e97061d6691637a034258cc415d98670698459",
+      "src": "https://github.com/haya14busa/vim-asterisk"
+    },
+    "vim-better-whitespace": {
+      "rev": "de99b55a6fe8c96a69f9376f16b1d5d627a56e81",
+      "src": "https://github.com/ntpeters/vim-better-whitespace"
+    },
+    "vim-filetype-formatter": {
+      "rev": "d40740afbe31d4b599d957585f3a80656bc0ed72",
+      "src": "https://github.com/pappasam/vim-filetype-formatter"
+    },
+    "vim-findroot": {
+      "rev": "3b21a022efa10c476024cf51be06b459a9cff4a4",
+      "src": "https://github.com/mattn/vim-findroot"
+    },
+    "vim-floaterm": {
+      "rev": "a5eceb4b74284853c9ca6845e83cd81b7c441d06",
+      "src": "https://github.com/voldikss/vim-floaterm"
+    },
+    "vim-gin": {
+      "rev": "24cce091cfa32c013bc53cf4ff8f721d6690cf24",
+      "src": "https://github.com/lambdalisue/vim-gin"
+    },
+    "vim-gitbranch": {
+      "rev": "1a8ba866f3eaf0194783b9f8573339d6ede8f1ed",
+      "src": "https://github.com/itchyny/vim-gitbranch"
+    },
+    "vim-glyph-palette": {
+      "rev": "675f0ad64e2c4b823bffc1907d469deefaf6e3bd",
+      "src": "https://github.com/lambdalisue/vim-glyph-palette"
+    },
+    "vim-guise": {
+      "rev": "103aba9f9b24376ef97d1861432ab88d841ad103",
+      "src": "https://github.com/lambdalisue/vim-guise"
+    },
+    "vim-kensaku": {
+      "rev": "67727c8cc81f45b3c3abc600ecfef6fba620eb88",
+      "src": "https://github.com/lambdalisue/vim-kensaku"
+    },
+    "vim-maketable": {
+      "rev": "d72e73f333c64110524197ec637897bd1464830f",
+      "src": "https://github.com/mattn/vim-maketable"
+    },
+    "vim-mr": {
+      "rev": "2602c0bea2066afbc6cc5cc27ea99f2f51c66893",
+      "src": "https://github.com/lambdalisue/vim-mr"
+    },
+    "vim-nerdfont": {
+      "rev": "3a28b3f061a8b6de751175cc3f91f072d4bfc811",
+      "src": "https://github.com/lambdalisue/vim-nerdfont"
+    },
+    "vim-operator-partedit": {
+      "rev": "e645b588d0ab20f60546d12d89a4fdb788eb0e6c",
+      "src": "https://github.com/Omochice/vim-operator-partedit"
+    },
+    "vim-operator-replace": {
+      "rev": "c82c0646bce5c06a449c2e3c29271966bd1a4d05",
+      "src": "https://github.com/yuki-yano/vim-operator-replace"
+    },
+    "vim-operator-user": {
+      "rev": "c3dfd41c1ed516b4b901c97562e644de62c367aa",
+      "src": "https://github.com/kana/vim-operator-user"
+    },
+    "vim-partedit": {
+      "rev": "a4ed06ff7759343d205b4a5be08a5bb49ee878c3",
+      "src": "https://github.com/thinca/vim-partedit"
+    },
+    "vim-qfreplace": {
+      "rev": "707a895f9f86eeed106f64da0bd9fa07b3cd9cee",
+      "src": "https://github.com/thinca/vim-qfreplace"
+    },
+    "vim-quickrun": {
+      "rev": "77b4d6ea9972a206f02c736882c2398c36d2983c",
+      "src": "https://github.com/thinca/vim-quickrun"
+    },
+    "vim-quickrun-neovim-job": {
+      "rev": "955c8b2f923f9355d4cda1395c2853dc763e4c4d",
+      "src": "https://github.com/lambdalisue/vim-quickrun-neovim-job"
+    },
+    "vim-reading-vimrc": {
+      "rev": "00d17b0dd8392c84cbe39d3e9ae7b9b2fd9e4f4b",
+      "src": "https://github.com/y0za/vim-reading-vimrc"
+    },
+    "vim-repeat": {
+      "rev": "6dd787884b4df5c9193073325775b22c3a800225",
+      "src": "https://github.com/kana/vim-repeat"
+    },
+    "vim-sandwich": {
+      "rev": "74cf93d58ccc567d8e2310a69860f1b93af19403",
+      "src": "https://github.com/machakann/vim-sandwich"
+    },
+    "vim-searchx": {
+      "rev": "4e22e05cb2d487d9191d3d6480342f02cb9a37e8",
+      "src": "https://github.com/hrsh7th/vim-searchx"
+    },
+    "vim-seethrough": {
+      "rev": "9d1b3714a94420f669f733bcc82241c039f0b69a",
+      "src": "https://github.com/lambdalisue/vim-seethrough"
+    },
+    "vim-sonictemplate": {
+      "rev": "050450414ca69885df7c26936821d74678ff4904",
+      "src": "https://github.com/mattn/vim-sonictemplate"
+    },
+    "vim-suda": {
+      "rev": "c492741b4679b3cdd4d9e34138209784e061d916",
+      "src": "https://github.com/lambdalisue/vim-suda"
+    },
+    "vim-textobj-bettertag": {
+      "rev": "bf51ada711ecaa330b16acb6515a6f9c61947b83",
+      "src": "https://github.com/Omochice/vim-textobj-bettertag"
+    },
+    "vim-textobj-between": {
+      "rev": "fa7723c08b1f2d55e1a30ba720d2fd4db27cb1e8",
+      "src": "https://github.com/thinca/vim-textobj-between"
+    },
+    "vim-textobj-codeblock": {
+      "rev": "b3aeb17382e654db93e9b1f4c720ad943498f9ca",
+      "src": "https://github.com/Omochice/vim-textobj-codeblock"
+    },
+    "vim-textobj-entire": {
+      "rev": "64a856c9dff3425ed8a863b9ec0a21dbaee6fb3a",
+      "src": "https://github.com/kana/vim-textobj-entire"
+    },
+    "vim-textobj-fold": {
+      "rev": "78bfa22163133b0ca6cda63b5b5015ed4409b2ee",
+      "src": "https://github.com/kana/vim-textobj-fold"
+    },
+    "vim-textobj-indent": {
+      "rev": "deb76867c302f933c8f21753806cbf2d8461b548",
+      "src": "https://github.com/kana/vim-textobj-indent"
+    },
+    "vim-textobj-line": {
+      "rev": "2ea468d38702bfb7f9cacc5cdd787bb406ba7aec",
+      "src": "https://github.com/kana/vim-textobj-line"
+    },
+    "vim-textobj-user": {
+      "rev": "41a675ddbeefd6a93664a4dc52f302fe3086a933",
+      "src": "https://github.com/kana/vim-textobj-user"
+    },
+    "vim-vimhelplint": {
+      "rev": "db8ac6f35c5b2495608f6dc75274fcefdcb0b142",
+      "src": "https://github.com/machakann/vim-vimhelplint"
+    },
+    "vim-vsnip": {
+      "rev": "9bcfabea653abdcdac584283b5097c3f8760abaa",
+      "src": "https://github.com/hrsh7th/vim-vsnip"
+    },
+    "vimdoc-ja": {
+      "rev": "ce6b8e31b06ece5d372e54829a70fd53500af6a0",
+      "src": "https://github.com/vim-jp/vimdoc-ja"
+    },
+    "vital.vim": {
+      "rev": "0b0127e497ef7c9474c7f1575884fe5c2cab7e9f",
+      "src": "https://github.com/vim-jp/vital.vim"
+    },
+    "winresizer": {
+      "rev": "299076f7f79e2e2f7706b2dfacbb3c074ce53257",
+      "src": "https://github.com/simeji/winresizer"
+    },
+    "yank-remote-url.vim": {
+      "rev": "6b6d604ae7bf974d0733340f4d4338491dacab0d",
+      "src": "https://github.com/Omochice/yank-remote-url.vim"
+    },
+    "zen-mode.nvim": {
+      "rev": "8564ce6d29ec7554eb9df578efa882d33b3c23a7",
+      "src": "https://github.com/folke/zen-mode.nvim"
+    }
+  }
+}

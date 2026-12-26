@@ -62,9 +62,6 @@ env.mkDerivation {
     rm -f $out/share/nvim/runtime/plugin/tutor.vim
     rm -f $out/share/nvim/runtime/plugin/zipPlugin.vim
 
-    # Remove ftplugin.vim if exists
-    rm -f $out/share/nvim/runtime/ftplugin.vim
-
     # Install pre-compiled Tree-sitter parsers
     for parser in ${treesitter-parsers}/*.so; do
       ln -sf "$parser" "$out/lib/nvim/parser/$(basename "$parser")"

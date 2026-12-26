@@ -30,9 +30,6 @@ if [ -d "${install_to}/share/nvim/runtime/plugin" ]; then
   [ -f "${install_to}/share/nvim/runtime/plugin/tutor.vim" ] && rm "${install_to}/share/nvim/runtime/plugin/tutor.vim"
   [ -f "${install_to}/share/nvim/runtime/plugin/zipPlugin.vim" ] && rm "${install_to}/share/nvim/runtime/plugin/zipPlugin.vim"
 fi
-if [ -f "${install_to}/share/nvim/runtime/ftplugin.vim" ]; then
-  rm "${install_to}/share/nvim/runtime/ftplugin.vim"
-fi
 if [ -d /usr/share/vim/vimfiles/plugin ]; then
   rm -Rf /usr/share/vim/vimfiles/plugin
 fi
