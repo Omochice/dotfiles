@@ -1,20 +1,52 @@
 {
   "plugins": {
+    "ayu-vim": {
+      "rev": "01faacb4cb76e8cf72ad9858c581d80876260ab3",
+      "src": "https://github.com/ayu-theme/ayu-vim"
+    },
+    "catppuccin": {
+      "rev": "5c988d5acb4759e020eef04b036f6eab8fbb3e3a",
+      "src": "https://github.com/catppuccin/vim"
+    },
     "denops-gitter.vim": {
       "rev": "b34794d2e4934b831e29069dbe7358686d0fb716",
       "src": "https://github.com/4513ECHO/denops-gitter.vim"
+    },
+    "dmacro.vim": {
+      "rev": "25ab1df31d216c4ff7554c262f92b5c0c6b743f0",
+      "src": "https://github.com/tani/dmacro.vim"
     },
     "dps-ghosttext.vim": {
       "rev": "1818e7433bd2e2223d6d5093cb533e9e4dc128bc",
       "src": "https://github.com/gamoutatsumi/dps-ghosttext.vim"
     },
+    "incline.nvim": {
+      "rev": "debd628e9395f7a9da57bdc31ce75ca6b40a880b",
+      "src": "https://github.com/b0o/incline.nvim"
+    },
     "lze": {
       "rev": "73a70489adb82edbc617d42ce600e5b9ce717036",
       "src": "https://github.com/BirdeeHub/lze"
     },
+    "night-owl.vim": {
+      "rev": "783a41a27f7fe55ed91d1ec0f0351d06ae17fbc7",
+      "src": "https://github.com/haishanh/night-owl.vim"
+    },
+    "nightfox.nvim": {
+      "rev": "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a",
+      "src": "https://github.com/EdenEast/nightfox.nvim"
+    },
+    "nushell-syntax-vim": {
+      "rev": "f737f3c52753abe18472c2883bc354bbf6bb88cf",
+      "src": "https://github.com/elkasztano/nushell-syntax-vim"
+    },
     "nvim-aibo": {
       "rev": "2446927caa2356d92dc5697d8f97a643fa504d0c",
       "src": "https://github.com/lambdalisue/nvim-aibo"
+    },
+    "shirotelin": {
+      "rev": "c486f6f1c88acb585859b8d96dd68eafeb14bbd3",
+      "src": "https://github.com/yasukotelin/shirotelin"
     },
     "skkeleton": {
       "rev": "b2f300fe35883a2c723cc791708dd29375ed77db",
@@ -28,17 +60,57 @@
       "rev": "e8bba265ec363ab59db0dc59c1d12c070dc7c809",
       "src": "https://github.com/delphinus/skkeleton_indicator.nvim"
     },
+    "sonokai": {
+      "rev": "87b181cdf2041bf996d74eb392307bd1b631cdbf",
+      "src": "https://github.com/sainnhe/sonokai"
+    },
+    "uwu.vim": {
+      "rev": "7900e45c24b59ad8b0a0e1b1204f260d6909bc56",
+      "src": "https://github.com/Mangeshrex/uwu.vim"
+    },
     "vim-artemis": {
       "rev": "ad7f79f77491b0af17d40d12a1a178d350d7d628",
       "src": "https://github.com/tani/vim-artemis"
+    },
+    "vim-findroot": {
+      "rev": "3b21a022efa10c476024cf51be06b459a9cff4a4",
+      "src": "https://github.com/mattn/vim-findroot"
     },
     "vim-gin": {
       "rev": "24cce091cfa32c013bc53cf4ff8f721d6690cf24",
       "src": "https://github.com/lambdalisue/vim-gin"
     },
+    "vim-gitbranch": {
+      "rev": "1a8ba866f3eaf0194783b9f8573339d6ede8f1ed",
+      "src": "https://github.com/itchyny/vim-gitbranch"
+    },
+    "vim-glyph-palette": {
+      "rev": "675f0ad64e2c4b823bffc1907d469deefaf6e3bd",
+      "src": "https://github.com/lambdalisue/vim-glyph-palette"
+    },
+    "vim-guise": {
+      "rev": "103aba9f9b24376ef97d1861432ab88d841ad103",
+      "src": "https://github.com/lambdalisue/vim-guise"
+    },
     "vim-kensaku": {
       "rev": "67727c8cc81f45b3c3abc600ecfef6fba620eb88",
       "src": "https://github.com/lambdalisue/vim-kensaku"
+    },
+    "vim-mr": {
+      "rev": "2602c0bea2066afbc6cc5cc27ea99f2f51c66893",
+      "src": "https://github.com/lambdalisue/vim-mr"
+    },
+    "vim-nerdfont": {
+      "rev": "3a28b3f061a8b6de751175cc3f91f072d4bfc811",
+      "src": "https://github.com/lambdalisue/vim-nerdfont"
+    },
+    "vim-seethrough": {
+      "rev": "9d1b3714a94420f669f733bcc82241c039f0b69a",
+      "src": "https://github.com/lambdalisue/vim-seethrough"
+    },
+    "vimdoc-ja": {
+      "rev": "ce6b8e31b06ece5d372e54829a70fd53500af6a0",
+      "src": "https://github.com/vim-jp/vimdoc-ja"
     }
   }
 }

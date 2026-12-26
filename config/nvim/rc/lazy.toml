@@ -420,10 +420,6 @@ xnoremap <buffer> qe <Plug>(operator-partedit-codeblock)
 """
 
 [[plugins]]
-repo = "https://github.com/lambdalisue/vim-glyph-palette"
-on_func = "glyph_palette#apply"
-
-[[plugins]]
 # TODO: when merge PR, change repo to original one
 # repo = "https://github.com/mattn/emmet-vim"
 repo = "https://github.com/Dosx001/emmet-vim"
