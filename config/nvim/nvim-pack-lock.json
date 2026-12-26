@@ -31,6 +31,10 @@
     "vim-gin": {
       "rev": "24cce091cfa32c013bc53cf4ff8f721d6690cf24",
       "src": "https://github.com/lambdalisue/vim-gin"
+    },
+    "vim-kensaku": {
+      "rev": "67727c8cc81f45b3c3abc600ecfef6fba620eb88",
+      "src": "https://github.com/lambdalisue/vim-kensaku"
     }
   }
 }

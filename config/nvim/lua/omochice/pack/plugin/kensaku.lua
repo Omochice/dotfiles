@@ -1,4 +1,3 @@
--- lua_source {{{
 local vimx = require("artemis")
 
 ---Parse the skkeleton AZIK table definition into an ordered roman table.
@@ -53,9 +52,21 @@ local function build_roman_table(path)
   return romanTable
 end
 
-local kanatable = vim.pack.get({ "skkeleton-azik-kanatable" }, { info = false })[1]
-local romanTable = build_roman_table(kanatable.path .. "/autoload/skkeleton/azik.vim")
-if romanTable ~= nil then
-  vimx.fn.kensaku.set_roman_table(romanTable)
-end
--- }}}
+---@type omochice.pack.Spec
+return {
+  src = "https://github.com/lambdalisue/vim-kensaku",
+  data = {
+    -- NOTE: loaded on CursorHold as well as FuncUndefined because the denops side caches
+    -- the Migemo instance without guarding concurrent initialization, so a
+    -- set_roman_table notification racing the first query request can lose the table
+    -- for the whole session. Loading at idle lets initialization finish first.
+    event = { "CursorHold", "FuncUndefined kensaku#*" },
+    after = function()
+      local kanatable = vim.pack.get({ "skkeleton-azik-kanatable" }, { info = false })[1]
+      local romanTable = build_roman_table(kanatable.path .. "/autoload/skkeleton/azik.vim")
+      if romanTable ~= nil then
+        vimx.fn.kensaku.set_roman_table(romanTable)
+      end
+    end,
+  },
+}
