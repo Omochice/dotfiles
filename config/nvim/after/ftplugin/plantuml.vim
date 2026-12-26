@@ -1,0 +1,2 @@
+inoreabbrev <buffer> ;; ->
+inoreabbrev <buffer> :: -->
