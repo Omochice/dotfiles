@@ -44,6 +44,7 @@ function M.setup()
   vim.cmd.filetype("plugin", "indent", "off")
   vim.cmd.filetype("off")
   require("omochice.pack.help").setup()
+  require("omochice.pack.sync").setup()
   vim.pack.add({
     "https://github.com/BirdeeHub/lze",
     -- The specs themselves are written with it.
