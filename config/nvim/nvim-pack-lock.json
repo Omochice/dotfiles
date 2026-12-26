@@ -269,6 +269,66 @@
       "rev": "87b181cdf2041bf996d74eb392307bd1b631cdbf",
       "src": "https://github.com/sainnhe/sonokai"
     },
+    "tataku-collector-buffer": {
+      "rev": "52d59ecb24ea0b74c7c2da377eed2e7fd5f15d9e",
+      "src": "https://github.com/Omochice/tataku-collector-buffer"
+    },
+    "tataku-collector-current_line": {
+      "rev": "421ba2ee9f629500b59d8f168cd17df61f1c6909",
+      "src": "https://github.com/Omochice/tataku-collector-current_line"
+    },
+    "tataku-emitter-buffer": {
+      "rev": "c8a969981f5d5fa1a4a0de7be521918f5fc60ad2",
+      "src": "https://github.com/Omochice/tataku-emitter-buffer"
+    },
+    "tataku-emitter-echo": {
+      "rev": "253ddf0ef7f0086dbc40b83b7e99c845806f7964",
+      "src": "https://github.com/Omochice/tataku-emitter-echo"
+    },
+    "tataku-emitter-nvim_floatwin": {
+      "rev": "55918373f2a819601cd0854c2885b4c5e92d932d",
+      "src": "https://github.com/Omochice/tataku-emitter-nvim_floatwin"
+    },
+    "tataku-emitter-window": {
+      "rev": "1ee6f025fbc278e6e9a1fedf96147342d7d9385a",
+      "src": "https://github.com/Omochice/tataku-emitter-window"
+    },
+    "tataku-processor-bedrock": {
+      "rev": "751ba77f01c960cea9dcbb68c121dfccacd0d621",
+      "src": "https://github.com/Omochice/tataku-processor-bedrock"
+    },
+    "tataku-processor-eta": {
+      "rev": "3b939a42748ee8b4a6cf3ffdf26cb3246fbee994",
+      "src": "https://github.com/Omochice/tataku-processor-eta"
+    },
+    "tataku-processor-google_translate": {
+      "rev": "4ae9aaf29eec6fb6455946e07b078618b928056f",
+      "src": "https://github.com/Omochice/tataku-processor-google_translate"
+    },
+    "tataku-processor-intl_segmenter": {
+      "rev": "e6143fa3c5edf8fca592bb754760b582d9b338e0",
+      "src": "https://github.com/Omochice/tataku-processor-intl_segmenter"
+    },
+    "tataku-processor-markdown_section": {
+      "rev": "542a7dd4a366ef66222f28c580f4d855b259578a",
+      "src": "https://github.com/Omochice/tataku-processor-markdown_section"
+    },
+    "tataku-processor-ollama": {
+      "rev": "a6e8e34cf8e9fe86048c890648b9f55eea16feac",
+      "src": "https://github.com/Omochice/tataku-processor-ollama"
+    },
+    "tataku-processor-padding": {
+      "rev": "6b66f0f25bac0210957422b71c1970d58002c753",
+      "src": "https://github.com/Omochice/tataku-processor-padding"
+    },
+    "tataku-processor-split_by_displaywidth": {
+      "rev": "367c2b97ac6fd1a671aa01047e97ee93ed00697d",
+      "src": "https://github.com/Omochice/tataku-processor-split_by_displaywidth"
+    },
+    "tataku.vim": {
+      "rev": "0f96aa527724036f52b04d76df401ada0dd35ae8",
+      "src": "https://github.com/Omochice/tataku.vim"
+    },
     "treesitter-cyclomatic-complexity": {
       "rev": "b77991513446bcca1c8630eae312e5e1b1a6f3cf",
       "src": "https://github.com/Omochice/treesitter-cyclomatic-complexity"
