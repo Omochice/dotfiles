@@ -39,6 +39,7 @@ end
 
 --- Install the plugins in `omochice.pack.plugin` with vim.pack and let lze decide when to load them.
 function M.setup()
+  require("omochice.pack.help").setup()
   vim.pack.add({
     "https://github.com/BirdeeHub/lze",
     -- The specs themselves are written with it.
