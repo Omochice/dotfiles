@@ -6,12 +6,6 @@ command! DenopsRestart call denops#server#restart() " NOTE: not work?
 on_event = "CursorHold"
 
 [[plugins]]
-repo = "https://github.com/lambdalisue/nvim-aibo"
-on_cmd = "Aibo"
-hooks_file = "$VIMRC_RC_DIR/hooks/aibo.lua"
-depends = ["denops.vim"]
-
-[[plugins]]
 repo = "https://github.com/lambdalisue/vim-kensaku"
 depends = ["denops.vim"]
 hooks_file = "$VIMRC_RC_DIR/hooks/kensaku.lua"

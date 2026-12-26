@@ -12,6 +12,10 @@
       "rev": "73a70489adb82edbc617d42ce600e5b9ce717036",
       "src": "https://github.com/BirdeeHub/lze"
     },
+    "nvim-aibo": {
+      "rev": "2446927caa2356d92dc5697d8f97a643fa504d0c",
+      "src": "https://github.com/lambdalisue/nvim-aibo"
+    },
     "skkeleton": {
       "rev": "b2f300fe35883a2c723cc791708dd29375ed77db",
       "src": "https://github.com/vim-skk/skkeleton"
