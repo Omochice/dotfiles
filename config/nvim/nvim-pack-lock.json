@@ -281,6 +281,10 @@
       "rev": "ad7f79f77491b0af17d40d12a1a178d350d7d628",
       "src": "https://github.com/tani/vim-artemis"
     },
+    "vim-asterisk": {
+      "rev": "77e97061d6691637a034258cc415d98670698459",
+      "src": "https://github.com/haya14busa/vim-asterisk"
+    },
     "vim-findroot": {
       "rev": "3b21a022efa10c476024cf51be06b459a9cff4a4",
       "src": "https://github.com/mattn/vim-findroot"
@@ -313,9 +317,65 @@
       "rev": "3a28b3f061a8b6de751175cc3f91f072d4bfc811",
       "src": "https://github.com/lambdalisue/vim-nerdfont"
     },
+    "vim-operator-partedit": {
+      "rev": "e645b588d0ab20f60546d12d89a4fdb788eb0e6c",
+      "src": "https://github.com/Omochice/vim-operator-partedit"
+    },
+    "vim-operator-replace": {
+      "rev": "c82c0646bce5c06a449c2e3c29271966bd1a4d05",
+      "src": "https://github.com/yuki-yano/vim-operator-replace"
+    },
+    "vim-operator-user": {
+      "rev": "c3dfd41c1ed516b4b901c97562e644de62c367aa",
+      "src": "https://github.com/kana/vim-operator-user"
+    },
+    "vim-partedit": {
+      "rev": "a4ed06ff7759343d205b4a5be08a5bb49ee878c3",
+      "src": "https://github.com/thinca/vim-partedit"
+    },
+    "vim-repeat": {
+      "rev": "6dd787884b4df5c9193073325775b22c3a800225",
+      "src": "https://github.com/kana/vim-repeat"
+    },
+    "vim-sandwich": {
+      "rev": "74cf93d58ccc567d8e2310a69860f1b93af19403",
+      "src": "https://github.com/machakann/vim-sandwich"
+    },
     "vim-seethrough": {
       "rev": "9d1b3714a94420f669f733bcc82241c039f0b69a",
       "src": "https://github.com/lambdalisue/vim-seethrough"
+    },
+    "vim-textobj-bettertag": {
+      "rev": "bf51ada711ecaa330b16acb6515a6f9c61947b83",
+      "src": "https://github.com/Omochice/vim-textobj-bettertag"
+    },
+    "vim-textobj-between": {
+      "rev": "fa7723c08b1f2d55e1a30ba720d2fd4db27cb1e8",
+      "src": "https://github.com/thinca/vim-textobj-between"
+    },
+    "vim-textobj-codeblock": {
+      "rev": "b3aeb17382e654db93e9b1f4c720ad943498f9ca",
+      "src": "https://github.com/Omochice/vim-textobj-codeblock"
+    },
+    "vim-textobj-entire": {
+      "rev": "64a856c9dff3425ed8a863b9ec0a21dbaee6fb3a",
+      "src": "https://github.com/kana/vim-textobj-entire"
+    },
+    "vim-textobj-fold": {
+      "rev": "78bfa22163133b0ca6cda63b5b5015ed4409b2ee",
+      "src": "https://github.com/kana/vim-textobj-fold"
+    },
+    "vim-textobj-indent": {
+      "rev": "deb76867c302f933c8f21753806cbf2d8461b548",
+      "src": "https://github.com/kana/vim-textobj-indent"
+    },
+    "vim-textobj-line": {
+      "rev": "2ea468d38702bfb7f9cacc5cdd787bb406ba7aec",
+      "src": "https://github.com/kana/vim-textobj-line"
+    },
+    "vim-textobj-user": {
+      "rev": "41a675ddbeefd6a93664a4dc52f302fe3086a933",
+      "src": "https://github.com/kana/vim-textobj-user"
     },
     "vim-vsnip": {
       "rev": "9bcfabea653abdcdac584283b5097c3f8760abaa",

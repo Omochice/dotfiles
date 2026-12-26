@@ -1,102 +1,7 @@
 [[plugins]]
-repo = "https://github.com/kana/vim-textobj-user"
-
-[[plugins]]
-repo = "https://github.com/kana/vim-textobj-entire"
-depends = "vim-textobj-user"
-lua_add = """
-local vimx = require("artemis")
-vimx.keymap.set({ "x", "o" }, "ae", "<Plug>(textobj-entire-a)")
-vimx.keymap.set({ "x", "o" }, "ie", "<Plug>(textobj-entire-i)")
-"""
-on_map = { x = "<Plug>", o = "<Plug>" }
-
-[[plugins]]
-repo = "https://github.com/kana/vim-textobj-line"
-depends = "vim-textobj-user"
-lua_add = """
-local vimx = require("artemis")
-vimx.keymap.set({ "x", "o" }, "al", "<Plug>(textobj-line-a)")
-vimx.keymap.set({ "x", "o" }, "il", "<Plug>(textobj-line-i)")
-"""
-on_map = { x = "<Plug>", o = "<Plug>" }
-
-[[plugins]]
-repo = "https://github.com/thinca/vim-textobj-between"
-depends = ["vim-textobj-user"]
-lua_add = """
-local vimx = require("artemis")
-vimx.keymap.set({ "x", "o" }, "af", "<Plug>(textobj-between-a)")
-vimx.keymap.set({ "x", "o" }, "if", "<Plug>(textobj-between-i)")
-"""
-on_map = { x = "<Plug>", o = "<Plug>" }
-
-[[plugins]]
-repo = "https://github.com/kana/vim-textobj-fold"
-lua_add = """
-local vimx = require("artemis")
-vimx.keymap.set({ "x", "o" }, "az", "<Plug>(textobj-fold-a)")
-vimx.keymap.set({ "x", "o" }, "iz", "<Plug>(textobj-fold-i)")
-"""
-depends = ["vim-textobj-user"]
-on_map = { x = "<Plug>", o = "<Plug>" }
-
-[[plugins]]
-repo = "https://github.com/Omochice/vim-textobj-codeblock"
-depends = ["vim-textobj-user"]
-lua_add = '''
-local vimx = require("artemis")
-vimx.g.textobj_codeblock_fence = { toml = [["""]] }
-vimx.keymap.set({ "x", "o" }, "ac", "<Plug>(textobj-codeblock-a)")
-vimx.keymap.set({ "x", "o" }, "ic", "<Plug>(textobj-codeblock-i)")
-'''
-on_map = { x = "<Plug>", o = "<Plug>" }
-
-[[plugins]]
-repo = "https://github.com/Omochice/vim-textobj-bettertag"
-lua_add = """
-require("artemis").keymap.set({ "x", "o" }, "it", "<Plug>(textobj-bettertag-i)")
-"""
-on_map = { x = "<Plug>", o = "<Plug>" }
-depends = ["vim-textobj-user"]
-
-[[plugins]]
-repo = "https://github.com/kana/vim-textobj-indent"
-depends = ["vim-textobj-user"]
-lua_add = """
-local vimx = require("artemis")
-vimx.keymap.set({ "x", "o" }, "ai", "<Plug>(textobj-indent-a)")
-vimx.keymap.set({ "x", "o" }, "ii", "<Plug>(textobj-indent-i)")
-"""
-on_map = { x = "<Plug>", o = "<Plug>" }
-
-[[plugins]]
-repo = "https://github.com/kana/vim-operator-user"
-
-[[plugins]]
-repo = "https://github.com/kana/vim-repeat"
-
-[[plugins]]
 repo = "https://github.com/hrsh7th/vim-searchx"
 hooks_file = "$VIMRC_RC_DIR/hooks/searchx.lua"
 on_func = "searchx"
-
-[[plugins]]
-repo = "https://github.com/haya14busa/vim-asterisk"
-hook_add = """
-nnoremap * <Plug>(asterisk-z*)
-xnoremap * <Plug>(asterisk-z*)
-"""
-on_map = { n = "<Plug>" }
-
-[[plugins]]
-repo = "https://github.com/machakann/vim-sandwich"
-hooks_file = "$VIMRC_RC_DIR/hooks/sandwich.lua"
-depends = "vim-textobj-user"
-[plugins.on_map]
-n = "<Plug>"
-x = ["<Plug>", "<Plug>(textobj-sandwich"]
-o = "<Plug>(textobj-sandwich"
 
 [[plugins]]
 repo = "https://github.com/markonm/traces.vim"
@@ -202,15 +107,6 @@ const g:suda_smart_edit = v:true
 on_event = "BufRead"
 
 [[plugins]]
-repo = "https://github.com/yuki-yano/vim-operator-replace"
-depends = "vim-operator-user"
-on_map = { n = "<Plug>", x = "<Plug>" }
-hook_add = """
-nnoremap R <Plug>(operator-replace)
-xnoremap R <Plug>(operator-replace)
-"""
-
-[[plugins]]
 repo = "https://github.com/machakann/vim-vimhelplint"
 on_cmd = ["VimhelpLint"]
 [plugins.ftplugin]
@@ -288,27 +184,6 @@ augroup END
 [[plugins]]
 repo = "https://github.com/vim-jp/vital.vim"
 on_cmd = ["Vitalize"]
-
-[[plugins]]
-repo = "https://github.com/thinca/vim-partedit"
-hook_add = """
-const g:partedit#opener = 'vsplit'
-"""
-on_func = ["partedit#start"]
-
-[[plugins]]
-repo = "https://github.com/Omochice/vim-operator-partedit"
-depends = ["vim-operator-user", "vim-partedit"]
-hook_add = """
-nnoremap qe <Plug>(operator-partedit-start)
-xnoremap qe <Plug>(operator-partedit-start)
-"""
-on_map = { x = "<Plug>", n = "<Plug>" }
-[plugins.ftplugin]
-markdown = """
-nnoremap <buffer> qe <Plug>(operator-partedit-codeblock)
-xnoremap <buffer> qe <Plug>(operator-partedit-codeblock)
-"""
 
 [[plugins]]
 # TODO: when merge PR, change repo to original one
