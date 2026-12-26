@@ -3,6 +3,9 @@ repo = "https://github.com/Shougo/dpp.vim"
 
 [[plugins]]
 repo = "https://github.com/vim-denops/denops.vim"
+hook_add = """
+command! DenopsRestart call denops#server#restart() " NOTE: not work?
+"""
 
 [[plugins]]
 repo = "https://github.com/tani/vim-artemis"

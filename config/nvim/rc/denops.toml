@@ -1,6 +1,0 @@
-[[plugins]]
-repo = "https://github.com/vim-denops/denops.vim"
-hook_add = """
-command! DenopsRestart call denops#server#restart() " NOTE: not work?
-"""
-on_event = "CursorHold"

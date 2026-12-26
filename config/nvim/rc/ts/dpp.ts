@@ -121,7 +121,6 @@ const tomlFiles = [
   { path: "~/.config/nvim/rc/non-lazy.toml", lazy: false },
   { path: "~/.config/nvim/rc/colorscheme.toml", lazy: false },
   { path: "~/.config/nvim/rc/lazy.toml", lazy: true },
-  { path: "~/.config/nvim/rc/denops.toml", lazy: true },
   { path: "~/.config/nvim/rc/ddc.toml", lazy: true },
   { path: "~/.config/nvim/rc/ddu.toml", lazy: true },
   { path: "~/.config/nvim/rc/tataku.toml", lazy: true },
