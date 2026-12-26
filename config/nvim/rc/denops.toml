@@ -6,26 +6,6 @@ command! DenopsRestart call denops#server#restart() " NOTE: not work?
 on_event = "CursorHold"
 
 [[plugins]]
-repo = "https://github.com/gamoutatsumi/dps-ghosttext.vim"
-lua_add = """
-local vimx = require("artemis")
-vimx.g["dps_ghosttext#ftmap"] = {
-  ["biz.quest.signate.jp"] = "python",
-  ["play.golang.org"] = "go",
-  ["cloudlatex"] = "tex",
-  ["redmine"] = "markdown",
-}
--- redmine.~~.~~ とかだとうまくいかないので要調査
-
-vimx.create_command("GhostTextStart", function()
-  vimx.cmd("tabedit")
-  vimx.cmd("GhostStart")
-end, {})
-"""
-depends = "denops.vim"
-on_cmd = "GhostStart"
-
-[[plugins]]
 repo = "https://github.com/4513ECHO/denops-gitter.vim"
 hook_add = """
 let g:gitter#token = $GITTER_TOKEN

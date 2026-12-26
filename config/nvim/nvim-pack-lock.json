@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "dps-ghosttext.vim": {
+      "rev": "1818e7433bd2e2223d6d5093cb533e9e4dc128bc",
+      "src": "https://github.com/gamoutatsumi/dps-ghosttext.vim"
+    },
     "lze": {
       "rev": "73a70489adb82edbc617d42ce600e5b9ce717036",
       "src": "https://github.com/BirdeeHub/lze"
