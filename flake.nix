@@ -226,7 +226,7 @@
           actions =
             pkgs.runCommand "check-actions"
               {
-                buildInputs = with pkgs; [
+                nativeBuildInputs = with pkgs; [
                   actionlint
                   nur.ghalint
                   zizmor
@@ -246,7 +246,7 @@
           renovate =
             pkgs.runCommand "validate-renovate-config"
               {
-                buildInputs = with pkgs; [
+                nativeBuildInputs = with pkgs; [
                   renovate
                 ];
                 src = self;
