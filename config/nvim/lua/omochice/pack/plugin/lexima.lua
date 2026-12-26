@@ -1,13 +1,3 @@
--- lua_add {{{
-local vimx = require("artemis")
-vimx.g.lexima_map_escape = ""
-vimx.g.lexima_enable_endwise_rules = true
-vimx.g.lexima_enable_newline_rules = true
-vimx.g.lexima_disable_on_nofile = false
-vimx.g.lexima_ctrlh_as_backspace = true
--- }}}
-
--- lua_source {{{
 local vimx = require("artemis")
 
 local ft = {
@@ -194,15 +184,32 @@ local rules = {
   { filetype = ft.vue, char = "<", at = [[define\(Emits\|Props\)\%#]], input = "<", input_after = ">" },
 }
 
-for _, rule in ipairs(rules) do
-  vimx.fn.lexima.add_rule(rule)
-end
+---@type omochice.pack.Spec
+return {
+  src = "https://github.com/cohama/lexima.vim",
+  data = {
+    -- vim-vsnip maps <Tab> on top of the mappings that lexima.vim defines.
+    dep_of = "vim-vsnip",
+    event = { "InsertEnter", "FuncUndefined lexima#*" },
+    beforeAll = function()
+      vimx.g.lexima_map_escape = ""
+      vimx.g.lexima_enable_endwise_rules = true
+      vimx.g.lexima_enable_newline_rules = true
+      vimx.g.lexima_disable_on_nofile = false
+      vimx.g.lexima_ctrlh_as_backspace = true
+    end,
+    after = function()
+      for _, rule in ipairs(rules) do
+        vimx.fn.lexima.add_rule(rule)
+      end
 
-vimx.keymap.set("i", "<C-CR>", "", {
-  expr = true,
-  replace_keycodes = false,
-  callback = function()
-    return vimx.fn.lexima.expand("<CR>", "i")
-  end,
-})
--- }}}
+      vimx.keymap.set("i", "<C-CR>", "", {
+        expr = true,
+        replace_keycodes = false,
+        callback = function()
+          return vimx.fn.lexima.expand("<CR>", "i")
+        end,
+      })
+    end,
+  },
+}

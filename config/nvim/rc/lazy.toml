@@ -90,26 +90,6 @@ xnoremap * <Plug>(asterisk-z*)
 on_map = { n = "<Plug>" }
 
 [[plugins]]
-repo = "https://github.com/hrsh7th/vim-vsnip"
-hooks_file = "$VIMRC_RC_DIR/hooks/vsnip.lua"
-on_map = { x = "<Plug>", i = "<Plug>" }
-depends = ["lexima.vim"]                      # Need this for control order to sourcing
-on_event = "InsertEnter"
-
-[[plugins]]
-repo = "https://github.com/cohama/lexima.vim"
-hooks_file = "$VIMRC_RC_DIR/hooks/lexima.lua"
-on_event = "InsertEnter"
-
-# Below not work
-# [[multiple_plugins]]
-# plugins = ["vim-vsnip", "lexima"]
-# hook_source = """
-# " imap <silent><expr> <Tab> vsnip#jumpable(+1) ? '<Plug>(vsnip-jump-next)' : lexima#expand('<LT>Tab>', 'i')
-# " xmap <silent><expr> <Tab> vsnip#jumpable(+1) ? '<Plug>(vsnip-jump-next)' : lexima#expand('<LT>Tab>', 'i')
-# """
-
-[[plugins]]
 repo = "https://github.com/neovim/nvim-lspconfig"
 on_lua = "lspconfig"
 hooks_file = "$VIMRC_RC_DIR/hooks/lspconfig.lua"
@@ -240,15 +220,6 @@ hook_add = """
 const g:suda_smart_edit = v:true
 """
 on_event = "BufRead"
-
-[[plugins]]
-repo = "https://github.com/Shougo/context_filetype.vim"
-lua_source = """
-local vimx = require("artemis")
-vimx.g["context_filetype#ignore_patterns"] = {
-  toml = [[^\\s*#\\s*]],
-}
-"""
 
 [[plugins]]
 repo = "https://github.com/nvim-treesitter/nvim-treesitter"
@@ -507,32 +478,6 @@ on_event = ["BufRead", "BufNewFile"]
 repo = "https://github.com/shellRaining/hlchunk.nvim"
 hooks_file = "$VIMRC_RC_DIR/hooks/hlchunk.lua"
 on_event = ["BufRead", "BufNewFile"]
-
-[[plugins]]
-repo = "https://github.com/zbirenbaum/copilot.lua"
-lua_source = """
-require("copilot").setup({
-  panel = {
-    enabled = false,
-  },
-  should_attach = function(bufnr, bufname)
-    if vim.startswith(bufname, "aiboprompt://") then
-      return true
-    end
-    return vim.bo[bufnr].buflisted and vim.bo[bufnr].buftype == ""
-  end,
-  filetypes = {
-    ["markdown.claude"] = true,
-  },
-  suggestion = {
-    auto_trigger = true,
-    keymap = {
-      accept = "<C-i>",
-    },
-  },
-})
-"""
-if = "!exists('$COPILOT_DISABLE')"
 
 [[plugins]]
 repo = "https://github.com/Shougo/cmdline.vim"
