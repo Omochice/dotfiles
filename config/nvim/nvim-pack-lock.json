@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "denops-gitter.vim": {
+      "rev": "b34794d2e4934b831e29069dbe7358686d0fb716",
+      "src": "https://github.com/4513ECHO/denops-gitter.vim"
+    },
     "dps-ghosttext.vim": {
       "rev": "1818e7433bd2e2223d6d5093cb533e9e4dc128bc",
       "src": "https://github.com/gamoutatsumi/dps-ghosttext.vim"

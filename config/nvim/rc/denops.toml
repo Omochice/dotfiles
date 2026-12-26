@@ -6,15 +6,6 @@ command! DenopsRestart call denops#server#restart() " NOTE: not work?
 on_event = "CursorHold"
 
 [[plugins]]
-repo = "https://github.com/4513ECHO/denops-gitter.vim"
-hook_add = """
-let g:gitter#token = $GITTER_TOKEN
-command! ReadingVimrcGitter tabnew gitter://room/vim-jp/reading-vimrc
-"""
-depends = ["denops.vim"]
-on_path = "gitter://*"
-
-[[plugins]]
 repo = "https://github.com/lambdalisue/nvim-aibo"
 on_cmd = "Aibo"
 hooks_file = "$VIMRC_RC_DIR/hooks/aibo.lua"
