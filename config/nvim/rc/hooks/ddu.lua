@@ -238,4 +238,9 @@ vimx.create_autocmd("LspAttach", {
 -- lua_source {{{
 local vimx = require("artemis")
 vimx.fn.ddu.custom.load_config(vimx.fn.expand("$VIMRC_RC_DIR/ts/ddu.ts"))
+vimx.fn.ddu.custom.action("kind", "git_commit", "fixup", function(args)
+  local commit = args.items[1].action
+  vimx.cmd(string.format("Gin ++worktree=%s commit --fixup=%s", vimx.fn.fnameescape(commit.cwd), commit.hash))
+  return 0
+end)
 -- }}}

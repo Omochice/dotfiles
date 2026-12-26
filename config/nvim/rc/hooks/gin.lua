@@ -141,6 +141,35 @@ vimx.keymap.set("n", "q", function()
   vimx.cmd("silent! bprevious")
 end, { buffer = true, nowait = true })
 vimx.keymap.set("n", "A", "<Cmd>Gin commit --amend --no-edit --allow-empty<CR>", { buffer = true, nowait = true })
+
+--- Run git and return its output lines, or an empty list when it fails.
+--- @param worktree string path to worktree where git runs
+--- @param args string[] arguments for git
+--- @return string[]
+local function git_lines(worktree, args)
+  local output = vimx.fn.systemlist(vim.list_extend({ "git", "-C", worktree }, args))
+  return vim.v.shell_error == 0 and output or {}
+end
+
+vimx.keymap.set("n", "F", function()
+  local worktree = vimx.fn.gin.util.worktree()
+  if #git_lines(worktree, { "diff", "--cached", "--name-only" }) == 0 then
+    vim.notify("Nothing is staged", vim.log.levels.WARN)
+    return
+  end
+  local branch_commits = "origin/HEAD..HEAD"
+  local has_branch_commits = #git_lines(worktree, { "rev-list", "--max-count=1", branch_commits }) > 0
+  vimx.fn.ddu.start({
+    ui = "ff",
+    sources = {
+      {
+        name = "git_log",
+        options = { path = worktree, defaultAction = "fixup" },
+        params = { startingCommits = { has_branch_commits and branch_commits or "--max-count=50" } },
+      },
+    },
+  })
+end, { buffer = true, nowait = true })
 vimx.keymap.set("n", "D", function()
   if vimx.fn.line(".") == 1 then
     return

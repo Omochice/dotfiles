@@ -74,6 +74,10 @@ repo = "https://github.com/kuuote/ddu-source-git_diff"
 on_source = "ddu.vim"
 
 [[plugins]]
+repo = "https://github.com/kyoh86/ddu-source-git_log"
+on_source = "ddu.vim"
+
+[[plugins]]
 repo = "https://github.com/matsui54/ddu-source-help"
 on_source = "ddu.vim"
 
