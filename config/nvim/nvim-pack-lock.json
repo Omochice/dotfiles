@@ -224,6 +224,27 @@
       "rev": "455808fd0fae06e6d70fadfd61432275db8f34ce",
       "src": "https://github.com/SmiteshP/nvim-navic"
     },
+    "nvim-tree-docs": {
+      "rev": "52d1f72185b58bfe3767240e6dc085f3ee8d7c47",
+      "src": "https://github.com/Omochice/nvim-tree-docs"
+    },
+    "nvim-treesitter": {
+      "rev": "feafc7bc77acdd9b9cb27b1c9a5f511940957130",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "nvim-treesitter-context": {
+      "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
+    },
+    "nvim-treesitter-textobjects": {
+      "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
+      "version": "'main'"
+    },
+    "nvim_context_vt": {
+      "rev": "74c5ec8786426c5458e1a9f6b8b2fd6977ba01ab",
+      "src": "https://github.com/andersevenrud/nvim_context_vt"
+    },
     "pum.vim": {
       "rev": "e6ed23026e4839a2f3fd0122cad97f4f32c627f9",
       "src": "https://github.com/Shougo/pum.vim"
@@ -247,6 +268,10 @@
     "sonokai": {
       "rev": "87b181cdf2041bf996d74eb392307bd1b631cdbf",
       "src": "https://github.com/sainnhe/sonokai"
+    },
+    "treesitter-cyclomatic-complexity": {
+      "rev": "b77991513446bcca1c8630eae312e5e1b1a6f3cf",
+      "src": "https://github.com/Omochice/treesitter-cyclomatic-complexity"
     },
     "uwu.vim": {
       "rev": "7900e45c24b59ad8b0a0e1b1204f260d6909bc56",
