@@ -1,25 +1,4 @@
 [[plugins]]
-repo = "https://github.com/hrsh7th/vim-searchx"
-hooks_file = "$VIMRC_RC_DIR/hooks/searchx.lua"
-on_func = "searchx"
-
-[[plugins]]
-repo = "https://github.com/markonm/traces.vim"
-on_event = "CmdlineEnter"
-
-[[plugins]]
-repo = "https://github.com/stevearc/aerial.nvim"
-on_cmd = [
-  "AerialToggle",
-  "AerialOpen",
-  "AerialOpenAll",
-  "AerialNavToggle",
-  "AerialNavOpen",
-]
-on_lua = "aerial"
-hooks_file = "$VIMRC_RC_DIR/hooks/aerial.lua"
-
-[[plugins]]
 repo = "https://github.com/simeji/winresizer"
 hook_add = """
 function s:number_of_non_float() abort
@@ -63,41 +42,6 @@ on_cmd = ["StripWhitespace", "StripWhitespaceOnChangedLines"]
 [[plugins]]
 repo = "https://github.com/mattn/vim-maketable"
 on_cmd = "MakeTable"
-
-[[plugins]]
-repo = "https://github.com/tyru/open-browser.vim"
-hook_add = """
-nnoremap gx <Plug>(openbrowser-open)
-"""
-on_map = { n = "<Plug>(openbrowser" }
-
-[[plugins]]
-repo = "https://github.com/pechorin/any-jump.vim"
-hook_add = """
-const g:any_jump_disable_default_keybindings = v:true
-"""
-on_cmd = ["AnyJump", "AnyJumpVisual", "AnyJumpBack", "AnyJumpLastResults"]
-
-[[plugins]]
-repo = "https://github.com/y0za/vim-reading-vimrc"
-on_cmd = [
-  "ReadingVimrcNext",
-  "ReadingVimrcList",
-  "ReadingVimrcLoad",
-  "ReadingVimrcCopy",
-]
-hook_source = """
-function! s:reading_copy(line1, line2) abort
-  " NOTE: 4 is ['next', {owner}, {repo}, {branch}]
-  const l:file = expand('%')->substitute('readingvimrc://\\([^/]\\{1,\\}/\\)\\{4\\}', '', '')
-  const l:line = a:line1 == a:line2
-        \\ ? printf('L%d', a:line1)
-        \\ : printf('L%d+%d', a:line1, a:line2 - a:line1)
-  call setreg(v:register, input('', printf('%s#%s ', l:file, l:line)))
-endfunction
-
-command! -range ReadingVimrcCopy call <SID>reading_copy(<line1>, <line2>)
-"""
 
 [[plugins]]
 repo = "https://github.com/lambdalisue/vim-suda"
@@ -176,21 +120,9 @@ repo = "https://github.com/vim-jp/vital.vim"
 on_cmd = ["Vitalize"]
 
 [[plugins]]
-repo = "https://github.com/tweekmonster/helpful.vim"
-on_cmd = "HelpfulVersion"
-
-[[plugins]]
 repo = "https://github.com/tyru/capture.vim"
 hooks_file = "$VIMRC_RC_DIR/hooks/capture.lua"
 on_cmd = "Capture"
-
-[[plugins]]
-repo = "https://github.com/thinca/vim-qfreplace"
-on_cmd = "Qfreplace"
-[plugins.ftplugin]
-qf = """
-nnoremap <buffer><nowait> i <Cmd>Qfreplace<CR>
-"""
 
 [[plugins]]
 repo = "https://github.com/rcarriga/nvim-notify"
@@ -215,26 +147,6 @@ on_func = "cmdline"
 repo = "https://github.com/folke/zen-mode.nvim"
 on_lua = "zen-mode"
 on_cmd = "ZenMode"
-
-[[plugins]]
-repo = "https://github.com/kevinhwang91/nvim-bqf"
-hooks_file = "$VIMRC_RC_DIR/hooks/bqf.lua"
-on_ft = "qf"
-
-[[plugins]]
-repo = "https://github.com/Bakudankun/BackAndForward.vim"
-hook_add = """
-let g:backandforward_config = #{
-  \\   define_commands: v:false,
-  \\   auto_map: v:false,
-  \\ }
-nnoremap <Plug>(my-backandforward-pre) <Nop>
-nnoremap g<C-o> <Plug>(backandforward-back)<Plug>(my-backandforward-pre)
-nnoremap g<C-i> <Plug>(backandforward-forward)<Plug>(my-backandforward-pre)
-nnoremap <Plug>(my-backandforward-pre)<C-o> <Plug>(backandforward-back)<Plug>(my-backandforward-pre)
-nnoremap <Plug>(my-backandforward-pre)<C-i> <Plug>(backandforward-forward)<Plug>(my-backandforward-pre)
-"""
-on_map = { n = "<Plug>(backandforward" }
 
 [[plugins]]
 repo = "https://github.com/arto-app/arto.vim"
