@@ -118,7 +118,6 @@ const inlineVimrcs = [
 
 const tomlFiles = [
   { path: "~/.config/nvim/rc/dpp.toml", lazy: false },
-  { path: "~/.config/nvim/rc/lazy.toml", lazy: true },
 ] as const satisfies Toml[];
 
 export class Config extends BaseConfig {

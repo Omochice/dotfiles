@@ -16,13 +16,29 @@
       "rev": "f95674d9a4251ac02f452d5f1861e4422f4652c7",
       "src": "https://github.com/pechorin/any-jump.vim"
     },
+    "arto.vim": {
+      "rev": "5a00f0e977a035f8b098e0c4142e968a64f8efd2",
+      "src": "https://github.com/arto-app/arto.vim"
+    },
     "ayu-vim": {
       "rev": "01faacb4cb76e8cf72ad9858c581d80876260ab3",
       "src": "https://github.com/ayu-theme/ayu-vim"
     },
+    "capture.vim": {
+      "rev": "857ee11cfe1193948d3d45dcb8d511fded8533fb",
+      "src": "https://github.com/tyru/capture.vim"
+    },
     "catppuccin": {
       "rev": "5c988d5acb4759e020eef04b036f6eab8fbb3e3a",
       "src": "https://github.com/catppuccin/vim"
+    },
+    "ccc.nvim": {
+      "rev": "9d1a256e006decc574789dfc7d628ca11644d4c2",
+      "src": "https://github.com/uga-rosa/ccc.nvim"
+    },
+    "cmdline.vim": {
+      "rev": "9fe32093692a3cfe39d9e6b02c0a822582b97abb",
+      "src": "https://github.com/Shougo/cmdline.vim"
     },
     "context_filetype.vim": {
       "rev": "ffb1ec4b2b3b34d77dd1a1b3610f2533eb69506c",
@@ -216,6 +232,10 @@
       "rev": "555649fc60a3df9c05bbd5e57b8a57e9f7d70306",
       "src": "https://github.com/tweekmonster/helpful.vim"
     },
+    "hlchunk.nvim": {
+      "rev": "4ddc056e4ca45f1c7dc6aa21935df710b263b1aa",
+      "src": "https://github.com/shellRaining/hlchunk.nvim"
+    },
     "hover.nvim": {
       "rev": "e73c00da3a9c87a21d2a8ddf7ab4a39824bd5d56",
       "src": "https://github.com/lewis6991/hover.nvim"
@@ -263,6 +283,10 @@
     "nvim-navic": {
       "rev": "455808fd0fae06e6d70fadfd61432275db8f34ce",
       "src": "https://github.com/SmiteshP/nvim-navic"
+    },
+    "nvim-notify": {
+      "rev": "8701bece920b38ea289b457f902e2ad184131a5d",
+      "src": "https://github.com/rcarriga/nvim-notify"
     },
     "nvim-tree-docs": {
       "rev": "52d1f72185b58bfe3767240e6dc085f3ee8d7c47",
@@ -385,6 +409,10 @@
       "rev": "b77991513446bcca1c8630eae312e5e1b1a6f3cf",
       "src": "https://github.com/Omochice/treesitter-cyclomatic-complexity"
     },
+    "typst-preview.nvim": {
+      "rev": "b231e0e318378782b210ab57aaf7d81d3b0eea12",
+      "src": "https://github.com/chomosuke/typst-preview.nvim"
+    },
     "uwu.vim": {
       "rev": "7900e45c24b59ad8b0a0e1b1204f260d6909bc56",
       "src": "https://github.com/Mangeshrex/uwu.vim"
@@ -397,9 +425,21 @@
       "rev": "77e97061d6691637a034258cc415d98670698459",
       "src": "https://github.com/haya14busa/vim-asterisk"
     },
+    "vim-better-whitespace": {
+      "rev": "de99b55a6fe8c96a69f9376f16b1d5d627a56e81",
+      "src": "https://github.com/ntpeters/vim-better-whitespace"
+    },
+    "vim-filetype-formatter": {
+      "rev": "d40740afbe31d4b599d957585f3a80656bc0ed72",
+      "src": "https://github.com/pappasam/vim-filetype-formatter"
+    },
     "vim-findroot": {
       "rev": "3b21a022efa10c476024cf51be06b459a9cff4a4",
       "src": "https://github.com/mattn/vim-findroot"
+    },
+    "vim-floaterm": {
+      "rev": "a5eceb4b74284853c9ca6845e83cd81b7c441d06",
+      "src": "https://github.com/voldikss/vim-floaterm"
     },
     "vim-gin": {
       "rev": "24cce091cfa32c013bc53cf4ff8f721d6690cf24",
@@ -420,6 +460,10 @@
     "vim-kensaku": {
       "rev": "67727c8cc81f45b3c3abc600ecfef6fba620eb88",
       "src": "https://github.com/lambdalisue/vim-kensaku"
+    },
+    "vim-maketable": {
+      "rev": "d72e73f333c64110524197ec637897bd1464830f",
+      "src": "https://github.com/mattn/vim-maketable"
     },
     "vim-mr": {
       "rev": "2602c0bea2066afbc6cc5cc27ea99f2f51c66893",
@@ -449,6 +493,14 @@
       "rev": "707a895f9f86eeed106f64da0bd9fa07b3cd9cee",
       "src": "https://github.com/thinca/vim-qfreplace"
     },
+    "vim-quickrun": {
+      "rev": "77b4d6ea9972a206f02c736882c2398c36d2983c",
+      "src": "https://github.com/thinca/vim-quickrun"
+    },
+    "vim-quickrun-neovim-job": {
+      "rev": "955c8b2f923f9355d4cda1395c2853dc763e4c4d",
+      "src": "https://github.com/lambdalisue/vim-quickrun-neovim-job"
+    },
     "vim-reading-vimrc": {
       "rev": "00d17b0dd8392c84cbe39d3e9ae7b9b2fd9e4f4b",
       "src": "https://github.com/y0za/vim-reading-vimrc"
@@ -472,6 +524,10 @@
     "vim-sonictemplate": {
       "rev": "050450414ca69885df7c26936821d74678ff4904",
       "src": "https://github.com/mattn/vim-sonictemplate"
+    },
+    "vim-suda": {
+      "rev": "c492741b4679b3cdd4d9e34138209784e061d916",
+      "src": "https://github.com/lambdalisue/vim-suda"
     },
     "vim-textobj-bettertag": {
       "rev": "bf51ada711ecaa330b16acb6515a6f9c61947b83",
@@ -505,6 +561,10 @@
       "rev": "41a675ddbeefd6a93664a4dc52f302fe3086a933",
       "src": "https://github.com/kana/vim-textobj-user"
     },
+    "vim-vimhelplint": {
+      "rev": "db8ac6f35c5b2495608f6dc75274fcefdcb0b142",
+      "src": "https://github.com/machakann/vim-vimhelplint"
+    },
     "vim-vsnip": {
       "rev": "9bcfabea653abdcdac584283b5097c3f8760abaa",
       "src": "https://github.com/hrsh7th/vim-vsnip"
@@ -513,9 +573,21 @@
       "rev": "ce6b8e31b06ece5d372e54829a70fd53500af6a0",
       "src": "https://github.com/vim-jp/vimdoc-ja"
     },
+    "vital.vim": {
+      "rev": "0b0127e497ef7c9474c7f1575884fe5c2cab7e9f",
+      "src": "https://github.com/vim-jp/vital.vim"
+    },
+    "winresizer": {
+      "rev": "299076f7f79e2e2f7706b2dfacbb3c074ce53257",
+      "src": "https://github.com/simeji/winresizer"
+    },
     "yank-remote-url.vim": {
       "rev": "6b6d604ae7bf974d0733340f4d4338491dacab0d",
       "src": "https://github.com/Omochice/yank-remote-url.vim"
+    },
+    "zen-mode.nvim": {
+      "rev": "8564ce6d29ec7554eb9df578efa882d33b3c23a7",
+      "src": "https://github.com/folke/zen-mode.nvim"
     }
   }
 }
