@@ -39,13 +39,18 @@ end
 
 --- Install the plugins in `omochice.pack.plugin` with vim.pack and let lze decide when to load them.
 function M.setup()
+  -- Turned back on below, because ftdetect/ is read only from what is on 'runtimepath' at that time,
+  -- and ftplugin/ of a plugin loaded on FileType is found only by an autocmd that runs after the load.
+  vim.cmd.filetype("plugin", "indent", "off")
+  vim.cmd.filetype("off")
   require("omochice.pack.help").setup()
   vim.pack.add({
     "https://github.com/BirdeeHub/lze",
     -- The specs themselves are written with it.
     "https://github.com/tani/vim-artemis",
   }, { confirm = false })
-  require("lze").register_handlers(require("omochice.pack.ftplugin").handler)
+  local ftplugin = require("omochice.pack.ftplugin")
+  require("lze").register_handlers(ftplugin.handler)
 
   local plugins = {}
   vim.pack.add(read_specs(), {
@@ -56,6 +61,9 @@ function M.setup()
   })
   -- lze resolves `dep_of` only among plugins it already knows, so they have to be passed together.
   require("lze").load(plugins)
+
+  vim.cmd.filetype("plugin", "indent", "on")
+  ftplugin.enable()
 end
 
 return M

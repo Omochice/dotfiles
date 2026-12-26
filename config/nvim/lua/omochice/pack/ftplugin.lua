@@ -15,7 +15,9 @@ M.handler = {
   end,
 }
 
---- Run the registered hooks on FileType, after every autocmd defined so far.
+--- Run the registered hooks on FileType.
+---
+--- Call this after `:filetype plugin on`, otherwise the default ftplugins run later and override the hooks.
 function M.enable()
   vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("omochice.pack.ftplugin", { clear = true }),
