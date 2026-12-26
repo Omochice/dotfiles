@@ -115,16 +115,6 @@ nnoremap <silent><buffer><Space>d <Cmd>VimhelpLint!<CR>
 """
 
 [[plugins]]
-repo = "https://github.com/mattn/vim-sonictemplate"
-on_cmd = ["Template"]
-hook_add = """
-const g:sonictemplate_vim_template_dir = $'{g:config_dir}/templates'
-const g:sonictemplate_key = ''
-const g:sonictemplate_intelligent_key = ''
-const g:sonictemplate_postfix_key = ''
-"""
-
-[[plugins]]
 repo = "https://github.com/pappasam/vim-filetype-formatter"
 lua_add = """
 local vimx = require('artemis')
@@ -186,35 +176,6 @@ repo = "https://github.com/vim-jp/vital.vim"
 on_cmd = ["Vitalize"]
 
 [[plugins]]
-# TODO: when merge PR, change repo to original one
-# repo = "https://github.com/mattn/emmet-vim"
-repo = "https://github.com/Dosx001/emmet-vim"
-hooks_file = "$VIMRC_RC_DIR/hooks/emmet.lua"
-on_map = { i = "<Plug>" }
-
-[[plugins]]
-# repo = "~/Toy/toy-postfix.vim"
-repo = "https://github.com/Omochice/toy-postfix.vim"
-hooks_file = "$VIMRC_RC_DIR/hooks/toy-postfix.lua"
-on_func = ["toy_postfix#expandable", "toy_postfix#expand"]
-
-[[multiple_hooks]]
-plugins = ["vim-vsnip", "emmet-vim", "toy-postfix.vim"]
-hook_add = """
-function! s:expand_snippets() abort
-  silent! doautocmd <nomodeline> User vimrc.close_pum
-  if toy_postfix#expandable()
-    return "\\<Cmd>call toy_postfix#expand()\\<CR>"
-  elseif vsnip#expandable()
-    return "\\<Plug>(vsnip-expand)"
-  else
-    return "\\<Plug>(emmet-expand-abbr-with-cmd)"
-  endif
-endfunction
-inoremap <expr><C-x><C-j> "\\<C-g>u" .. <SID>expand_snippets()
-"""
-
-[[plugins]]
 repo = "https://github.com/tweekmonster/helpful.vim"
 on_cmd = "HelpfulVersion"
 
@@ -254,11 +215,6 @@ on_func = "cmdline"
 repo = "https://github.com/folke/zen-mode.nvim"
 on_lua = "zen-mode"
 on_cmd = "ZenMode"
-
-[[plugins]]
-repo = "https://github.com/monaqa/dial.nvim"
-hooks_file = "$VIMRC_RC_DIR/hooks/dial.lua"
-on_lua = "dial"
 
 [[plugins]]
 repo = "https://github.com/kevinhwang91/nvim-bqf"
