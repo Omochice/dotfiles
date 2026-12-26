@@ -35,5 +35,26 @@
         "{'currentValue': $split($.'$schema', '/')[-2]}",
       ],
     },
+    {
+      customType: "jsonata",
+      datasourceTemplate: "git-refs",
+      versioningTemplate: "exact",
+      fileFormat: "json",
+      managerFilePatterns: [
+        "config/nvim/nvim-pack-lock.json",
+      ],
+      matchStrings: [
+        // git-refs follows the default branch only when currentValue is absent.
+        "$each(plugins, function($v, $k) { $merge([{ 'depName': $k, 'packageName': $v.src, 'currentDigest': $v.rev }, $v.version ? { 'currentValue': $replace($v.version, \"'\", '') } : {}]) })",
+      ],
+    },
+  ],
+  packageRules: [
+    {
+      groupName: "neovim plugins",
+      matchFileNames: [
+        "config/nvim/nvim-pack-lock.json",
+      ],
+    },
   ],
 }
