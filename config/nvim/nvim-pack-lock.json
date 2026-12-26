@@ -172,6 +172,10 @@
       "rev": "f56884f3eed5af6c13cc414a092ce05ca9ad2612",
       "src": "https://github.com/matsui54/denops-signature_help"
     },
+    "diffview-plus.nvim": {
+      "rev": "1b6da475fb7dc37f3182b2f9491de0d2c49dcfc1",
+      "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
+    },
     "dmacro.vim": {
       "rev": "25ab1df31d216c4ff7554c262f92b5c0c6b743f0",
       "src": "https://github.com/tani/dmacro.vim"
@@ -179,6 +183,14 @@
     "dps-ghosttext.vim": {
       "rev": "1818e7433bd2e2223d6d5093cb533e9e4dc128bc",
       "src": "https://github.com/gamoutatsumi/dps-ghosttext.vim"
+    },
+    "fyler.nvim": {
+      "rev": "87f817cba80970bea5f75c6af119b8ecd748d4f2",
+      "src": "https://github.com/A7Lavinraj/fyler.nvim"
+    },
+    "gitsigns.nvim": {
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "hover.nvim": {
       "rev": "e73c00da3a9c87a21d2a8ddf7ab4a39824bd5d56",
@@ -444,6 +456,10 @@
     "vimdoc-ja": {
       "rev": "ce6b8e31b06ece5d372e54829a70fd53500af6a0",
       "src": "https://github.com/vim-jp/vimdoc-ja"
+    },
+    "yank-remote-url.vim": {
+      "rev": "6b6d604ae7bf974d0733340f4d4338491dacab0d",
+      "src": "https://github.com/Omochice/yank-remote-url.vim"
     }
   }
 }

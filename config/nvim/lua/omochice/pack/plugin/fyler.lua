@@ -1,13 +1,4 @@
--- lua_add {{{
 local vimx = require("artemis")
-vimx.keymap.set("n", "<Plug>(vimrc-fyler)", "<Nop>")
-vimx.keymap.set("n", ";", "<Plug>(vimrc-fyler)")
-vimx.keymap.set("n", "<Plug>(vimrc-fyler);", function()
-  require("fyler").toggle({ kind = "floating" })
-end)
--- }}}
-
--- lua_source {{{
 
 ---@param finder fyler.Finder
 ---@return fyler.FSEntry|nil
@@ -148,47 +139,6 @@ local function collapse_all(finder)
   finder:refresh()
 end
 
-require("fyler").setup({
-  integrations = {
-    icon = "vim_nerdfont",
-  },
-  kind = "floating",
-  kind_presets = {
-    floating = {
-      height = "80%",
-      width = "80%",
-      row = "center",
-      col = "center",
-    },
-  },
-  mappings = {
-    n = {
-      ["<CR>"] = { action = "select" },
-      ["<C-t>"] = { action = "select", args = { tabedit = true } },
-      ["#"] = { action = collapse_all },
-      zo = { action = open_node },
-      zO = { action = open_tree },
-      zc = { action = close_node },
-      zC = { action = close_tree },
-      zR = { action = expand_all },
-      zM = { action = collapse_all },
-      za = { action = toggle_tree },
-      ["<Tab>"] = { action = toggle_tree },
-      -- [[disable defaults]]
-      q = { disabled = true },
-      ["-"] = { disabled = true },
-      ["="] = { disabled = true },
-      ["."] = { disabled = true },
-    },
-  },
-  ui = {
-    hidden_items = {
-      switches = {},
-      patterns = { "/node_modules$" },
-    },
-  },
-})
-
 -- The upstream rewrite dropped the size column, so re-add it through
 -- the extension hook using the same format as the old builtin
 ---@param bytes integer|nil
@@ -213,41 +163,94 @@ local function format_size(bytes)
   return ("%6s"):format(formatted)
 end
 
-require("fyler.extensions").register({
-  name = "size_column",
-  hooks = {
-    ---@param inst fyler.Finder
-    ---@param visible { path: string, type: string }[]
-    ---@param hl_ns integer
-    ---@param lines string[]
-    finder_refresh_post = function(inst, visible, hl_ns, lines)
-      local col = 0
-      for _, line in ipairs(lines) do
-        col = math.max(col, vim.fn.strdisplaywidth(line))
-      end
-      col = col + 1
-      for i, item in ipairs(visible) do
-        local size
-        if item.type ~= "directory" then
-          local stat = vim.uv.fs_stat(item.path)
-          size = stat and stat.size
-        end
-        pcall(vim.api.nvim_buf_set_extmark, inst.buf_id, hl_ns, i - 1, 0, {
-          virt_text = { { format_size(size), "Comment" } },
-          virt_text_win_col = col,
-          hl_mode = "combine",
-        })
-      end
+---@type omochice.pack.Spec
+return {
+  src = "https://github.com/A7Lavinraj/fyler.nvim",
+  data = {
+    cmd = "Fyler",
+    on_require = "fyler",
+    beforeAll = function()
+      vimx.keymap.set("n", "<Plug>(vimrc-fyler)", "<Nop>")
+      vimx.keymap.set("n", ";", "<Plug>(vimrc-fyler)")
+      vimx.keymap.set("n", "<Plug>(vimrc-fyler);", function()
+        require("fyler").toggle({ kind = "floating" })
+      end)
     end,
-  },
-})
+    after = function()
+      require("fyler").setup({
+        integrations = {
+          icon = "vim_nerdfont",
+        },
+        kind = "floating",
+        kind_presets = {
+          floating = {
+            height = "80%",
+            width = "80%",
+            row = "center",
+            col = "center",
+          },
+        },
+        mappings = {
+          n = {
+            ["<CR>"] = { action = "select" },
+            ["<C-t>"] = { action = "select", args = { tabedit = true } },
+            ["#"] = { action = collapse_all },
+            zo = { action = open_node },
+            zO = { action = open_tree },
+            zc = { action = close_node },
+            zC = { action = close_tree },
+            zR = { action = expand_all },
+            zM = { action = collapse_all },
+            za = { action = toggle_tree },
+            ["<Tab>"] = { action = toggle_tree },
+            -- [[disable defaults]]
+            q = { disabled = true },
+            ["-"] = { disabled = true },
+            ["="] = { disabled = true },
+            ["."] = { disabled = true },
+          },
+        },
+        ui = {
+          hidden_items = {
+            switches = {},
+            patterns = { "/node_modules$" },
+          },
+        },
+      })
 
-vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("vimrc.fyler.finder", { clear = true }),
-  -- dpp splits ftplugin keys on "_"
-  pattern = "fyler_finder",
-  callback = function()
-    require("artemis").fn.glyph_palette.apply()
-  end,
-})
--- }}}
+      require("fyler.extensions").register({
+        name = "size_column",
+        hooks = {
+          ---@param inst fyler.Finder
+          ---@param visible { path: string, type: string }[]
+          ---@param hl_ns integer
+          ---@param lines string[]
+          finder_refresh_post = function(inst, visible, hl_ns, lines)
+            local col = 0
+            for _, line in ipairs(lines) do
+              col = math.max(col, vim.fn.strdisplaywidth(line))
+            end
+            col = col + 1
+            for i, item in ipairs(visible) do
+              local size
+              if item.type ~= "directory" then
+                local stat = vim.uv.fs_stat(item.path)
+                size = stat and stat.size
+              end
+              pcall(vim.api.nvim_buf_set_extmark, inst.buf_id, hl_ns, i - 1, 0, {
+                virt_text = { { format_size(size), "Comment" } },
+                virt_text_win_col = col,
+                hl_mode = "combine",
+              })
+            end
+          end,
+        },
+      })
+    end,
+    ftplugin = {
+      fyler_finder = function()
+        vim.fn["glyph_palette#apply"]()
+      end,
+    },
+  },
+}

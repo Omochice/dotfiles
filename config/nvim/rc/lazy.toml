@@ -215,18 +215,6 @@ inoremap <expr><C-x><C-j> "\\<C-g>u" .. <SID>expand_snippets()
 """
 
 [[plugins]]
-repo = "https://github.com/Omochice/yank-remote-url.vim"
-# repo = "~/Toy/yank-remote-url.vim"
-hook_add = """
-const g:yank_remote_url#enable_cache = v:true
-const g:yank_remote_url#use_direct_hash = v:true
-const g:yank_remote_url#remote_name = 'origin'
-const g:yank_remote_url#_debug = v:false
-nnoremap <Space>gy <Cmd>YankRemoteURL<CR>
-"""
-on_cmd = "YankRemoteURL"
-
-[[plugins]]
 repo = "https://github.com/tweekmonster/helpful.vim"
 on_cmd = "HelpfulVersion"
 
@@ -234,22 +222,6 @@ on_cmd = "HelpfulVersion"
 repo = "https://github.com/tyru/capture.vim"
 hooks_file = "$VIMRC_RC_DIR/hooks/capture.lua"
 on_cmd = "Capture"
-
-[[plugins]]
-repo = "https://github.com/lewis6991/gitsigns.nvim"
-hooks_file = "$VIMRC_RC_DIR/hooks/gitsigns.lua"
-on_event = ["BufRead", "BufNewFile"]
-
-[[plugins]]
-repo = "https://github.com/dlyongemallo/diffview-plus.nvim"
-hooks_file = "$VIMRC_RC_DIR/hooks/diffview.lua"
-on_cmd = [
-  "DiffviewOpen",
-  "DiffviewFileHistory",
-  "DiffviewDiffDirs",
-  "DiffviewDiffFiles",
-  "DiffviewMergeFiles",
-]
 
 [[plugins]]
 repo = "https://github.com/thinca/vim-qfreplace"
@@ -307,13 +279,6 @@ nnoremap <Plug>(my-backandforward-pre)<C-o> <Plug>(backandforward-back)<Plug>(my
 nnoremap <Plug>(my-backandforward-pre)<C-i> <Plug>(backandforward-forward)<Plug>(my-backandforward-pre)
 """
 on_map = { n = "<Plug>(backandforward" }
-
-[[plugins]]
-repo = "https://github.com/A7Lavinraj/fyler.nvim"
-on_lua = "fyler"
-on_cmd = "Fyler"
-hooks_file = "$VIMRC_RC_DIR/hooks/fyler.lua"
-depends = ["vim-nerdfont", "vim-glyph-palette"]
 
 [[plugins]]
 repo = "https://github.com/arto-app/arto.vim"
