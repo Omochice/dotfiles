@@ -199,7 +199,7 @@ return {
       ftplugin = {
         chat = function()
           vim.keymap.set("n", "<C-g><C-g>", function()
-            vim.fn["tataku#call_oneshot"](vim.b.tataku_chat_recipe)
+            vimx.fn.tataku.call_oneshot(vim.b.tataku_chat_recipe)
           end, { buffer = true })
         end,
       },

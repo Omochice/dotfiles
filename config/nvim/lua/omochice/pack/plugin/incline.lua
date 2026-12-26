@@ -1,3 +1,5 @@
+local vimx = require("artemis")
+
 ---@type omochice.pack.Spec[]
 return {
   {
@@ -13,7 +15,7 @@ return {
       after = function()
         -- NOTE: This configuration is based on https://github.com/izumin5210/dotfiles/blob/15a954676994c3710926d4c9bbf1f635f3a145f4/config/.config/nvim/lua/utils/colors.lua
         local palette = vim
-          .iter(vim.fn["sonokai#get_palette"](vim.g.sonokai_style, vim.empty_dict()))
+          .iter(vimx.fn.sonokai.get_palette(vim.g.sonokai_style, vim.empty_dict()))
           :fold({}, function(acc, key, value)
             acc[key] = value[1]
             return acc
@@ -51,6 +53,7 @@ return {
             return "[NO FILES]"
           end,
           [".git/COMMIT_EDITMSG"] = function()
+            -- vimx.fn.gitbranch.name is a string, because vim-artemis keeps the function name in that field.
             return vim.fn["gitbranch#name"]()
           end,
         }
@@ -58,7 +61,7 @@ return {
         --- @param bufnr integer
         local function get_fileinfo(bufnr)
           local filename = vim.fn.bufname(bufnr)
-          local icon = filename == "" and "" or vim.fn["nerdfont#find"](filename)
+          local icon = filename == "" and "" or vimx.fn.nerdfont.find(filename)
           local convert = well_known_files[filename]
           if convert == nil then
             return filename, icon
@@ -118,7 +121,7 @@ return {
       end,
       ftplugin = {
         incline = function()
-          vim.fn["glyph_palette#apply"]()
+          vimx.fn.glyph_palette.apply()
         end,
       },
     },

@@ -92,7 +92,7 @@ return {
         }
       end,
       after = function()
-        vim.fn["signature_help#enable"]()
+        vimx.fn.signature_help.enable()
       end,
     },
   },

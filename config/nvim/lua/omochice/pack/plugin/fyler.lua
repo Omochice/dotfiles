@@ -249,7 +249,7 @@ return {
     end,
     ftplugin = {
       fyler_finder = function()
-        vim.fn["glyph_palette#apply"]()
+        vimx.fn.glyph_palette.apply()
       end,
     },
   },

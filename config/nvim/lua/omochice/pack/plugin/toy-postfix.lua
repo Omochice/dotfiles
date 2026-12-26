@@ -4,9 +4,9 @@ local vimx = require("artemis")
 ---@return string
 local function expand_snippets()
   vim.cmd("silent! doautocmd <nomodeline> User vimrc.close_pum")
-  if vim.fn["toy_postfix#expandable"]() ~= 0 then
+  if vimx.fn.toy_postfix.expandable() ~= 0 then
     return "<Cmd>call toy_postfix#expand()<CR>"
-  elseif vim.fn["vsnip#expandable"]() ~= 0 then
+  elseif vimx.fn.vsnip.expandable() ~= 0 then
     return "<Plug>(vsnip-expand)"
   end
   return "<Plug>(emmet-expand-abbr-with-cmd)"

@@ -283,19 +283,19 @@ return {
           local function map_action(lhs, ...)
             local args = { ... }
             vim.keymap.set("n", lhs, function()
-              vim.fn["ddu#ui#do_action"](unpack(args))
+              vimx.fn.ddu.ui.do_action(unpack(args))
             end, { buffer = true, nowait = true })
           end
 
           vim.keymap.set("n", "<CR>", function()
             if vim.tbl_get(vim.b, "ddu_ui_item", "isTree") then
-              vim.fn["ddu#ui#do_action"]("expandItem", { mode = "toggle" })
+              vimx.fn.ddu.ui.do_action("expandItem", { mode = "toggle" })
             else
-              vim.fn["ddu#ui#do_action"]("itemAction")
+              vimx.fn.ddu.ui.do_action("itemAction")
             end
           end, { buffer = true, nowait = true })
           vim.keymap.set("n", "Q", function()
-            vim.fn["ddu#ui#multi_actions"]({
+            vimx.fn.ddu.ui.multi_actions({
               { "clearSelectAllItems" },
               { "toggleAllItems" },
               { "itemAction", { name = "quickfix" } },
