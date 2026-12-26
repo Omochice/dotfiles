@@ -4,6 +4,18 @@
       "rev": "73a70489adb82edbc617d42ce600e5b9ce717036",
       "src": "https://github.com/BirdeeHub/lze"
     },
+    "skkeleton": {
+      "rev": "b2f300fe35883a2c723cc791708dd29375ed77db",
+      "src": "https://github.com/vim-skk/skkeleton"
+    },
+    "skkeleton-azik-kanatable": {
+      "rev": "e73e49b147163d204b41aff9a65d34e2c5a75190",
+      "src": "https://github.com/kei-s16/skkeleton-azik-kanatable"
+    },
+    "skkeleton_indicator.nvim": {
+      "rev": "e8bba265ec363ab59db0dc59c1d12c070dc7c809",
+      "src": "https://github.com/delphinus/skkeleton_indicator.nvim"
+    },
     "vim-gin": {
       "rev": "24cce091cfa32c013bc53cf4ff8f721d6690cf24",
       "src": "https://github.com/lambdalisue/vim-gin"

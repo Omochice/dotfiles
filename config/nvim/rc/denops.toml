@@ -35,23 +35,6 @@ depends = ["denops.vim"]
 on_path = "gitter://*"
 
 [[plugins]]
-repo = "https://github.com/vim-skk/skkeleton"
-hooks_file = "$VIMRC_RC_DIR/hooks/skkeleton.lua"
-on_event = ["InsertEnter", "CmdlineEnter"]
-depends = ["denops.vim"]
-
-[[plugins]]
-repo = "https://github.com/kei-s16/skkeleton-azik-kanatable"
-on_source = "skkeleton"
-
-[[plugins]]
-repo = "https://github.com/delphinus/skkeleton_indicator.nvim"
-on_source = "skkeleton"
-lua_source = """
-require("skkeleton_indicator").setup({ alwaysShown = false })
-"""
-
-[[plugins]]
 repo = "https://github.com/lambdalisue/nvim-aibo"
 on_cmd = "Aibo"
 hooks_file = "$VIMRC_RC_DIR/hooks/aibo.lua"
