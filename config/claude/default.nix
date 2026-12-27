@@ -165,16 +165,16 @@ let
     name = "fa-cc";
     # fish, claude and nix are left out so that the ones the user runs are used.
     runtimeInputs = [
+      pkgs.deno
       pkgs.git
-      pkgs.jq
       pkgs.nur.ghq
       pkgs.zmx
     ];
     text = ''
-      preserved_env="${toString preservedEnv}"
-      template="${config.my.dotfilesDir}"
-    ''
-    + builtins.readFile ./fa-cc.sh;
+      exec deno run --quiet --no-config \
+        --allow-env --allow-read --allow-write="''${CLAUDE_CONFIG_DIR:-$HOME}" --allow-run=ghq,git,nix,zmx \
+        ${./fa-cc.ts} "${config.my.dotfilesDir}" "${toString preservedEnv}" "$@"
+    '';
   };
   preservedEnv = [
     "CLAUDE_CONFIG_DIR"
