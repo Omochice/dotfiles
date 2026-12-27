@@ -15,10 +15,11 @@ local function get_winid_by_filetype(filetype)
   return nil
 end
 
---- Show given diff lines in the shared gin-diff window as a scratch buffer.
---- @param worktree string path to worktree that has the diffs
+--- Show the diff of an untracked file in the shared gin-diff window as a scratch buffer.
+--- @param worktree string path to worktree that has the file
+--- @param filename string path of the file relative to the worktree
 --- @param lines string[] the diff text to display
-local function show_scratch_diff(worktree, lines)
+local function show_scratch_diff(worktree, filename, lines)
   local status_winid = vimx.fn.win_getid()
   local winnr = get_winid_by_filetype("gin-diff")
   if winnr == nil then
@@ -33,14 +34,12 @@ local function show_scratch_diff(worktree, lines)
   vimx.fn.setline(1, lines)
   vimx.bo.modifiable = false
   vimx.cmd("file " .. vimx.fn.fnameescape("gindiff://" .. worktree))
-  for _, target in ipairs({ "old", "new", "smart" }) do
-    vimx.keymap.set(
-      "n",
-      string.format("<Plug>(gin-diffjump-%s)", target),
-      string.format("<Cmd>call denops#request('gin', 'diff:diffjump:%s', [])<CR>", target),
-      { buffer = true }
-    )
-  end
+  -- The jump actions of gin work only in the buffers gin opened by itself.
+  vimx.keymap.set("n", "<CR>", function()
+    local hunk = vimx.fn.search("^@@", "bnW")
+    local lnum = hunk == 0 and 1 or math.max(vimx.fn.line(".") - hunk, 1)
+    vimx.cmd(string.format("edit +%d %s", lnum, vimx.fn.fnameescape(vim.fs.joinpath(worktree, filename))))
+  end, { buffer = true })
   vimx.bo.filetype = "gin-diff"
   pcall(vim.treesitter.start, vimx.fn.bufnr(), "diff")
   vimx.fn.win_gotoid(status_winid)
@@ -74,10 +73,12 @@ return {
       "GinLog",
       "GinPatch",
       "GinReflog",
+      "GinShow",
       "GinStash",
       "GinStatus",
       "GinTag",
       "GinTcd",
+      "GinWorktree",
       -- keep-sorted end
     },
     beforeAll = function()
@@ -86,7 +87,7 @@ return {
       vimx.keymap.set("n", prefix .. "<C-b>", "<Cmd>GinBranch<CR>")
       vimx.keymap.set("n", prefix .. "<C-l>", "<Cmd>GinLog<CR>")
       vimx.create_autocmd("BufWinLeave", {
-        pattern = "ginstatus://*",
+        pattern = "gin://*;view=status*",
         group = vimx.create_augroup("vimrc.gin", {
           clear = true,
         }),
@@ -101,9 +102,6 @@ return {
           end
         end,
       })
-    end,
-    before = function()
-      vimx.g.gin_proxy_apply_without_confirm = true
     end,
     ftplugin = {
       ["gin-diff"] = function()
@@ -120,7 +118,7 @@ return {
         vimx.keymap.set("n", "cc", "<Cmd>Gin commit<CR>", { buffer = true })
         vimx.keymap.set("n", "P", "<Cmd>Gin push<CR>", { buffer = true })
         vimx.keymap.set("n", "<CR>", "<Plug>(gin-action-patch)", { buffer = true })
-        vimx.keymap.set("n", "e", "<Plug>(gin-action-edit)zv", { buffer = true })
+        vimx.keymap.set("n", "e", "<Plug>(gin-action-file)zv", { buffer = true })
 
         vimx.keymap.set("n", "p", function()
           if vimx.bo.filetype ~= "gin-status" then
@@ -154,7 +152,7 @@ return {
               "/dev/null",
               filename,
             })
-            show_scratch_diff(worktree, diff)
+            show_scratch_diff(worktree, filename, diff)
             return
           end
           local is_staged = string.match(diff_type, "^M") ~= nil
@@ -162,7 +160,7 @@ return {
           local winid = get_winid_by_filetype("gin-diff")
           if winid == nil then
             local current_winid = vimx.fn.win_getid()
-            local cmd = string.format([[GinDiff HEAD %s ++opener=botright\ vsplit -- %s]], staged, filename)
+            local cmd = string.format([[GinDiff ++opener=botright\ vsplit HEAD %s -- %s]], staged, filename)
             vimx.cmd(cmd)
             vimx.fn.win_gotoid(current_winid)
             return
@@ -214,7 +212,7 @@ return {
         end, { buffer = true, nowait = true })
       end,
       ["gin-branch"] = function()
-        vimx.keymap.set("n", "c", "<Plug>(gin-action-new)", { buffer = true, nowait = true })
+        vimx.keymap.set("n", "c", "<Plug>(gin-action-branch:new)", { buffer = true, nowait = true })
       end,
     },
   },

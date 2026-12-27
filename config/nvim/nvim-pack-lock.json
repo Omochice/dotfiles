@@ -446,7 +446,7 @@
       "src": "https://github.com/voldikss/vim-floaterm"
     },
     "vim-gin": {
-      "rev": "24cce091cfa32c013bc53cf4ff8f721d6690cf24",
+      "rev": "1b906da8b967d87ef052a81170c75a3ba577dd38",
       "src": "https://github.com/lambdalisue/vim-gin"
     },
     "vim-gitbranch": {
