@@ -161,6 +161,25 @@ let
     '';
   };
 
+  faCc = pkgs.writeShellApplication {
+    name = "fa-cc";
+    # fish and claude are left out so that the session runs the ones the user runs.
+    runtimeInputs = [
+      pkgs.git
+      pkgs.jq
+      pkgs.nur.ghq
+      pkgs.zmx
+    ];
+    text = ''
+      preserved_env="${toString preservedEnv}"
+    ''
+    + builtins.readFile ./fa-cc.sh;
+  };
+  preservedEnv = [
+    "CLAUDE_CONFIG_DIR"
+  ]
+  ++ builtins.attrNames config.programs.claude-code.settings.env;
+
   stripAcknowledgement =
     content:
     let
@@ -339,6 +358,7 @@ in
   };
   home.packages = [
     pkgs.adrs
+    faCc
     pkgs.git-surgeon
     localOmm
   ];
