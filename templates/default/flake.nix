@@ -120,9 +120,10 @@
               }
               ''
                 cd $src
-                actionlint .github/**/*.{yaml,yml}
+                shopt -s nullglob
+                actionlint .github/workflows/*.{yaml,yml}
                 ghalint run
-                zizmor .github/workflows .github/actions
+                zizmor .
                 touch $out
               '';
           formatting = treefmt.config.build.check self;
