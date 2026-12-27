@@ -1,1 +1,1 @@
-../../../../templates/default/renovate.json5
+{{_define_:body:join(readfile(resolve(g:config_dir) . "/../../templates/default/renovate.json5"), "\n")}}{{_var_:body}}

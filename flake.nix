@@ -109,6 +109,10 @@
               "_sources/**"
               # It will update by colima when `colima start`
               "config/colima/**.yaml"
+              # They hold a sonictemplate expression instead of the language of their extension
+              "config/nvim/templates/json/base-claude.json"
+              "config/nvim/templates/json5/base-renovate.json5"
+              "config/nvim/templates/nix/base-flake.nix"
             ];
             settings.formatter.rumdl-format.options = [
               "--config"

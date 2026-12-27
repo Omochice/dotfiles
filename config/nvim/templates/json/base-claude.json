@@ -1,1 +1,1 @@
-../../../../templates/default/.claude/settings.json
+{{_define_:body:join(readfile(resolve(g:config_dir) . "/../../templates/default/.claude/settings.json"), "\n")}}{{_var_:body}}
