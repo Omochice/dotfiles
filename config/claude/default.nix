@@ -314,6 +314,7 @@ in
       commit = "${plugins.tani.src}/commit/";
       copilot-review = builtins.readFile ./skills/copilot-review.md;
       create-pr = builtins.readFile ./skills/create-pr.md;
+      fa-cc = builtins.readFile ./skills/fa-cc.md;
       gh-stack = "${pkgs.gh-stack.src}/skills/gh-stack/";
       git-surgeon = "${pkgs.git-surgeon.src}/skills/git-surgeon/";
       grilling = builtins.readFile ./skills/grilling.md |> stripAcknowledgement;
