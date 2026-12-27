@@ -9,7 +9,7 @@
 | {
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
-      permissionDecision: "deny",
+      permissionDecision: (.decision // "deny"),
       permissionDecisionReason: .message
     }
   }

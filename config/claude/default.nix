@@ -45,11 +45,14 @@ let
   gitCommand =
     sub:
     "\\bgit(?:\\s+(?:-[Cc]\\s+${gitArg}|--(?:git-dir|work-tree|namespace)\\s+${gitArg}|-(?!(?:[Cc]|-git-dir|-work-tree|-namespace)(?:\\s|$))\\S+))*\\s+${sub}";
+  # Stopping at a separator keeps the flags of a following command from being read as flags of this one.
+  shellWords = "(?:\\\\\\n|[<>]&|&>|\"[^\"]*\"|'[^']*'|[^;|&\\n\"'])*";
+  # Only the first matching rule is reported, so a rule that asks comes after every rule that denies.
   guardRules = (pkgs.formats.json { }).generate "guard-rules.json" [
     {
       matcher = "Bash";
-      regex = gitCommand "push(?![\\w-])";
-      message = "Use of 'git push' is prohibited. Ask the user to execute it.";
+      regex = gitCommand "push(?![\\w-])${shellWords}\\s[\"']?(?:--(?:for|m|de|pru)|-[A-Za-z]*[fd]|\\+\\S|:\\S)";
+      message = "Use of 'git push' that forces, mirrors, deletes or prunes is prohibited because it destroys commits or refs on the remote. Ask the user to execute it.";
     }
     {
       matcher = "Bash";
@@ -125,6 +128,12 @@ let
       matcher = "Read|Write|Edit";
       regex = "\\.ssh";
       message = "Do not read credential config file. If failed to access some endpoints, ask user to resolve it.";
+    }
+    {
+      matcher = "Bash";
+      regex = gitCommand "push(?![\\w-])";
+      decision = "ask";
+      message = "'git push' publishes commits to the remote.";
     }
   ];
   guardHook = pkgs.writeShellApplication {
