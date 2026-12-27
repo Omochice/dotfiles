@@ -163,7 +163,7 @@ let
 
   faCc = pkgs.writeShellApplication {
     name = "fa-cc";
-    # fish and claude are left out so that the session runs the ones the user runs.
+    # fish, claude and nix are left out so that the ones the user runs are used.
     runtimeInputs = [
       pkgs.git
       pkgs.jq
@@ -172,6 +172,7 @@ let
     ];
     text = ''
       preserved_env="${toString preservedEnv}"
+      template="${config.my.dotfilesDir}"
     ''
     + builtins.readFile ./fa-cc.sh;
   };

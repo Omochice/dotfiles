@@ -15,6 +15,7 @@ fa-cc --new <owner>/<repo>  # create the repository on this Mac first
 ```
 
 `--new` creates nothing on GitHub, and is used only when the user asked for a new repository.
+It fills the repository with the flake template of the dotfiles and commits nothing.
 
 The first word of the output is the outcome, and the second is the session name to report to the user.
 

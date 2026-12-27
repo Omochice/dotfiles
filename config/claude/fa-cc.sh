@@ -67,6 +67,7 @@ if [[ -n $new ]]; then
   [[ ${#found[@]} -eq 0 && ! -e $root/github.com/$repo ]] || die "$repo already exists"
   GHQ_ROOT=$root ghq create "$repo" >/dev/null
   path=$(git -C "$root/github.com/$repo" rev-parse --show-toplevel)
+  log=$(cd "$path" && nix flake init -t "$template" </dev/null 2>&1) || die "$path was created, but expanding the template of $template failed: $log"
   trust "$path"
 else
   [[ ${#found[@]} -eq 1 ]] || die "expected exactly one $repo in $root, found ${#found[@]}"
