@@ -122,7 +122,7 @@ return {
         vimx.keymap.set("n", "<CR>", "<Plug>(gin-action-patch)", { buffer = true })
         vimx.keymap.set("n", "e", "<Plug>(gin-action-edit)zv", { buffer = true })
 
-        vimx.keymap.set("n", "d", function()
+        vimx.keymap.set("n", "p", function()
           if vimx.bo.filetype ~= "gin-status" then
             return
           end
