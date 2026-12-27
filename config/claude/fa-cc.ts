@@ -7,70 +7,79 @@
  * PRESERVED_ENV lists, separated by spaces, the CLAUDE* variables that the session keeps.
  */
 
-// Only node: modules are used so that the script can move to another runtime.
-import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  renameSync,
-  rmdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
-import process from "node:process";
-import { setTimeout as sleep } from "node:timers/promises";
-
-function run(
+async function run(
   command: string,
   args: string[],
-  options: { cwd?: string; env?: Record<string, string | undefined> } = {},
-): string {
-  return execFileSync(command, args, {
+  options: Pick<Deno.CommandOptions, "cwd" | "env" | "clearEnv"> = {},
+): Promise<string> {
+  const { success, stdout, stderr } = await new Deno.Command(command, {
     ...options,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-  });
+    args,
+    stdin: "null",
+  }).output();
+  const decoder = new TextDecoder();
+  if (!success) {
+    throw new Error(
+      `${command} ${args.join(" ")} failed: ${decoder.decode(stderr).trim()}`,
+    );
+  }
+  return decoder.decode(stdout);
 }
 
 function lines(text: string): string[] {
   return text.split("\n").filter((line) => line !== "");
 }
 
-async function trust(path: string): Promise<void> {
-  const directory = process.env.CLAUDE_CONFIG_DIR || process.env.HOME;
-  const config = `${directory}/.claude.json`;
-  // Claude Code holds this same lock directory while it rewrites the file, so neither side drops the other's change.
-  const lock = `${config}.lock`;
-  const temporary = `${config}.tmp.fa-cc.${process.pid}`;
+function sleep(milliseconds: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+async function exists(path: string): Promise<boolean> {
+  try {
+    await Deno.lstat(path);
+    return true;
+  } catch (error) {
+    if (error instanceof Deno.errors.NotFound) {
+      return false;
+    }
+    throw error;
+  }
+}
+
+async function lock(path: string): Promise<void> {
   for (let tries = 1;; tries++) {
     try {
-      mkdirSync(lock);
-      break;
+      return await Deno.mkdir(path);
     } catch (error) {
       if (tries === 50) {
-        throw new Error(`${path} is left untrusted: ${error}`);
+        throw error;
       }
       await sleep(200);
     }
   }
+}
+
+async function trust(path: string): Promise<void> {
+  const directory = Deno.env.get("CLAUDE_CONFIG_DIR") || Deno.env.get("HOME");
+  const config = `${directory}/.claude.json`;
+  // Claude Code holds this same lock directory while it rewrites the file, so neither side drops the other's change.
+  const lockDirectory = `${config}.lock`;
+  await lock(lockDirectory);
   try {
-    const content = JSON.parse(readFileSync(config, "utf8"));
+    const content = JSON.parse(await Deno.readTextFile(config));
     content.projects ??= {};
     content.projects[path] = {
       ...content.projects[path],
       hasTrustDialogAccepted: true,
     };
+    const temporary = `${config}.tmp.fa-cc.${Deno.pid}`;
     // The file holds credentials, and the default mode would let others read the replacement.
-    const mode = statSync(config).mode & 0o777;
-    writeFileSync(temporary, JSON.stringify(content, null, 2), { mode });
-    renameSync(temporary, config);
-  } catch (error) {
-    throw new Error(`${path} is left untrusted: ${error}`);
+    await Deno.writeTextFile(temporary, JSON.stringify(content, null, 2), {
+      mode: 0o600,
+    });
+    await Deno.rename(temporary, config);
   } finally {
-    rmSync(temporary, { force: true });
-    rmdirSync(lock);
+    await Deno.remove(lockDirectory);
   }
 }
 
@@ -79,43 +88,42 @@ async function create(
   root: string,
   template: string,
 ): Promise<string> {
-  run("ghq", ["create", repo], { env: { ...process.env, GHQ_ROOT: root } });
+  await run("ghq", ["create", repo], { env: { GHQ_ROOT: root } });
   const directory = `${root}/github.com/${repo}`;
-  const path = run("git", ["-C", directory, "rev-parse", "--show-toplevel"])
-    .trim();
+  const path =
+    (await run("git", ["-C", directory, "rev-parse", "--show-toplevel"]))
+      .trim();
   try {
-    run("nix", ["flake", "init", "-t", template], { cwd: path });
+    await run("nix", ["flake", "init", "-t", template], { cwd: path });
+    await trust(path);
   } catch (error) {
-    throw new Error(
-      `${path} was created, but expanding the template of ${template} failed: ${error}`,
-    );
+    throw new Error(`${path} was created but is left untrusted: ${error}`);
   }
-  await trust(path);
   return path;
 }
 
-function dropParentSessionEnv(preserved: string[]): void {
-  if (process.env.CLAUDECODE) {
-    // Claude Code disables the editor in the shells it spawns, which would stay in effect in the fish left behind.
-    delete process.env.GIT_EDITOR;
-    delete process.env.AI_AGENT;
-    delete process.env.COREPACK_ENABLE_AUTO_PIN;
-  }
-  // Passing a reduced env to the child is not enough, because Deno merges it into its own environment.
-  for (const name of Object.keys(process.env)) {
-    if (name.startsWith("CLAUDE") && !preserved.includes(name)) {
-      delete process.env[name];
-    }
-  }
+function sessionEnv(preserved: string[]): Record<string, string> {
+  const env = Deno.env.toObject();
   // zmx switches the current client instead of creating a session while this is set.
-  delete process.env.ZMX_SESSION;
+  delete env.ZMX_SESSION;
+  if (env.CLAUDECODE) {
+    // Claude Code disables the editor in the shells it spawns, which would stay in effect in the fish left behind.
+    delete env.GIT_EDITOR;
+    delete env.AI_AGENT;
+    delete env.COREPACK_ENABLE_AUTO_PIN;
+  }
+  return Object.fromEntries(
+    Object.entries(env).filter(([name]) =>
+      !name.startsWith("CLAUDE") || preserved.includes(name)
+    ),
+  );
 }
 
 async function waitUntilReady(name: string, path: string): Promise<number> {
   let screen = "";
   for (let i = 0; i < 30; i++) {
     await sleep(1000);
-    screen = run("zmx", ["history", name, "--screen"]);
+    screen = await run("zmx", ["history", name, "--screen"]);
     if (/Quick safety check|I trust this folder/.test(screen)) {
       console.log(`untrusted: ${name} waits for the trust prompt of ${path}`);
       return 1;
@@ -130,7 +138,7 @@ async function waitUntilReady(name: string, path: string): Promise<number> {
 }
 
 async function main(): Promise<number> {
-  const [template, preserved, ...args] = process.argv.slice(2);
+  const [template, preserved, ...args] = Deno.args;
   const isNew = args[0] === "--new";
   const [repo = "", ...rest] = isNew ? args.slice(1) : args;
   if (
@@ -142,19 +150,21 @@ async function main(): Promise<number> {
   }
   const name = `${repo.replace("/", "-")}-cc`;
   // The other ghq root holds the plugin manager's clones, where the same repository can exist a second time.
-  const root = `${process.env.HOME}/ghq`;
+  const root = `${Deno.env.get("HOME")}/ghq`;
 
-  if (lines(run("zmx", ["list", "--short"])).includes(name)) {
+  if (lines(await run("zmx", ["list", "--short"])).includes(name)) {
     console.log(`exists: ${name}`);
     return 0;
   }
 
   const found = lines(
-    run("ghq", ["list", "--full-path", "--exact", repo], {
-      env: { ...process.env, GHQ_ROOT: root },
+    await run("ghq", ["list", "--full-path", "--exact", repo], {
+      env: { GHQ_ROOT: root },
     }),
   );
-  if (isNew && (found.length > 0 || existsSync(`${root}/github.com/${repo}`))) {
+  if (
+    isNew && (found.length > 0 || await exists(`${root}/github.com/${repo}`))
+  ) {
     throw new Error(`${repo} already exists`);
   }
   if (!isNew && found.length !== 1) {
@@ -164,16 +174,19 @@ async function main(): Promise<number> {
   }
   const path = isNew ? await create(repo, root, template) : found[0];
 
-  dropParentSessionEnv(preserved.split(" "));
   // Running claude directly would end the zmx session together with it.
   const command = `claude --name ${name} --remote-control ${name}`;
-  run("zmx", ["attach", name, "fish", "-C", command], { cwd: path });
+  await run("zmx", ["attach", name, "fish", "-C", command], {
+    cwd: path,
+    clearEnv: true,
+    env: sessionEnv(preserved.split(" ")),
+  });
   return await waitUntilReady(name, path);
 }
 
 try {
-  process.exitCode = await main();
+  Deno.exitCode = await main();
 } catch (error) {
   console.error(`fa-cc: ${error instanceof Error ? error.message : error}`);
-  process.exitCode = 1;
+  Deno.exitCode = 1;
 }
