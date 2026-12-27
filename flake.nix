@@ -74,7 +74,13 @@
       mcp-servers-nix,
       ...
     }@inputs:
-    flake-utils.lib.eachDefaultSystem (
+    {
+      templates.default = {
+        path = ./templates/default;
+        description = "Flake with formatting, linting and Renovate, plus Claude Code settings";
+      };
+    }
+    // flake-utils.lib.eachDefaultSystem (
       system:
       let
         pkgs = import nixpkgs {

@@ -20,6 +20,7 @@
       "/^(workflow-templates|\\.(?:github|gitea|forgejo)/workflows)/[^/]+\\.ya?ml$/",
       "/(^|/)action\\.ya?ml$/",
       "config/nvim/templates/yaml/base-github*",
+      "/^templates/[^/]+/\\.github/workflows/[^/]+\\.ya?ml$/",
     ],
   },
   customManagers: [
