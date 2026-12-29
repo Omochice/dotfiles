@@ -357,7 +357,7 @@
     },
     "tree-sitter-moonbit": {
         "cargoLock": null,
-        "date": "2026-12-21",
+        "date": "2026-12-23",
         "extract": null,
         "name": "tree-sitter-moonbit",
         "passthru": null,
@@ -369,12 +369,12 @@
             "name": null,
             "owner": "moonbitlang",
             "repo": "tree-sitter-moonbit",
-            "rev": "98afc8aa436f1dba3eb7f8bcd8a77322a5af7d33",
-            "sha256": "sha256-S/LH81f+fcVzWmk0BWL+DVZHt6E26odZsbdBp5HMHN0=",
+            "rev": "6cf40c415f7627c118c5f3735175d00aa2fb59aa",
+            "sha256": "sha256-e/+1qwYBJqms23Vt8VDQKRT3iHbaCueMqMa+LpTQ2uo=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "98afc8aa436f1dba3eb7f8bcd8a77322a5af7d33"
+        "version": "6cf40c415f7627c118c5f3735175d00aa2fb59aa"
     },
     "yazi-theme-catppuccin": {
         "cargoLock": null,
