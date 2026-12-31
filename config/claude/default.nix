@@ -260,6 +260,7 @@ in
         "git switch *"
         "git worktree *"
         "git-wt *"
+        "gh pr *"
       ];
       sandbox.filesystem.allowWrite = [
         "~/.cache/nix"
