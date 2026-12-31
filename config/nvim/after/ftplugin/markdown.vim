@@ -11,3 +11,4 @@ nnoremap <buffer>- <Cmd>call omochice#listitem#toggle_listitem('-')<CR>
 inoreabbrev <buffer> ;; ->
 
 let b:undo_ftplugin ..= '|delcommand -buffer SplitSentences|nunmap <buffer> gs|xunmap <buffer> gs'
+      \ .. '|nunmap <buffer> <C-x>|nunmap <buffer> -|iunabbrev <buffer> ;;'
