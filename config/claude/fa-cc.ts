@@ -207,7 +207,12 @@ async function main(): Promise<number> {
   const path = isNew ? await create(repo, root, template) : found[0];
 
   // Running claude directly would end the felis session together with it.
-  const command = `claude --name ${name} --remote-control ${name}`;
+  // fish has no job control while it runs -C, so Ctrl-Z could not hand the terminal back to it.
+  const command = [
+    "status job-control full",
+    `claude --name ${name} --remote-control ${name}`,
+    "status job-control interactive",
+  ].join("; ");
   const id = (await run("felis", [
     "sessions",
     "spawn",
