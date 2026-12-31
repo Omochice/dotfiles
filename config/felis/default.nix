@@ -41,6 +41,15 @@ let
     ];
     text = builtins.readFile ./open-session.sh;
   };
+  open-repository = pkgs.writeShellApplication {
+    name = "felis-open-repository";
+    runtimeInputs = [
+      felis
+      open-session
+      pkgs.jq
+    ];
+    text = builtins.readFile ./open-repository.sh;
+  };
   attach-session = pkgs.writeShellApplication {
     name = "felis-attach-session";
     runtimeInputs = [
@@ -63,6 +72,7 @@ in
 
   home.packages = [
     attach-session
+    open-repository
     pkgs.felis-tui
   ];
 

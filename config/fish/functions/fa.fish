@@ -1,4 +1,11 @@
-function fa --description="open a zmx session in a ghq repository"
+function fa --description="open a terminal session in a ghq repository"
+    # felis is installed only on darwin.
+    if type -q felis-open-repository
+        set --local p (__ghq-pick $argv[1])
+        or return 1
+        felis-open-repository $p
+        return
+    end
     if ! type zmx 2>&1 >/dev/null
         echo "zmx is not included into PATH"
         return 1
