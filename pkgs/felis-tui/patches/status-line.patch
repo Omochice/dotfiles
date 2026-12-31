@@ -1,0 +1,318 @@
+diff --git a/README.md b/README.md
+index 631857f..98ea367 100644
+--- a/README.md
++++ b/README.md
+@@ -110,6 +110,7 @@ action set — there is no scripting, by design (see
+ ```toml
+ prefix = "C-a"          # the multiplexer prefix chord
+ layout = "even-horizontal"  # startup preset (see below)
++status_line = true      # false gives its row to the panes (see below)
+ 
+ [keys]                  # key -> action (overlays defaults)
+ h   = "split-horizontal"
+@@ -138,6 +139,9 @@ the column), `swap-layout`, `grow-width`, `shrink-width`, `toggle-fit`,
+ `close`, `detach`, `literal-prefix`, `scroll-mode`. Key chords are a single character
+ with an optional `C-` (Ctrl) or `M-` (Alt) prefix.
+ 
++With `status_line = false` the line still covers the last row while
++scroll mode, a search or a notice has something to show.
++
+ Layout presets (for `layout` and what `swap-layout` cycles through):
+ `even-horizontal`, `even-vertical`, `main-vertical`, `tiled`.
+ 
+diff --git a/src/compositor.rs b/src/compositor.rs
+index ce67817..ba998cb 100644
+--- a/src/compositor.rs
++++ b/src/compositor.rs
+@@ -3,7 +3,8 @@
+ //! Each cell maps to one host column (a wide glyph's lead cell prints a
+ //! 2-column glyph and the following `Spacer` cell prints nothing, so the
+ //! count stays aligned). Panes plus separators cover the whole usable
+-//! area and the status line covers the last row, so overwriting the
++//! area and the status line covers the last row (or, without a row of its
++//! own, briefly the panes' last row), so overwriting the
+ //! changed units needs no screen clear — and thus does not flicker.
+ 
+ use std::collections::HashMap;
+@@ -26,10 +27,28 @@ use crate::search;
+ pub(crate) struct Status<'a> {
+     pub(crate) focus: PaneId,
+     pub(crate) scrolling: bool,
++    /// The line has a host row of its own. Otherwise it covers the panes'
++    /// last row, and only while it has a mode or a note to show.
++    pub(crate) reserved: bool,
+     /// Replaces the key hints, e.g. the search prompt.
+     pub(crate) note: Option<&'a str>,
+ }
+ 
++impl Status<'_> {
++    const fn shown(&self) -> bool {
++        self.reserved || self.scrolling || self.note.is_some()
++    }
++}
++
++/// Host rows the panes may use.
++pub(crate) const fn usable_rows(rows: u16, status_line: bool) -> u16 {
++    if status_line {
++        rows.saturating_sub(STATUS_ROWS)
++    } else {
++        rows
++    }
++}
++
+ /// One self-contained piece of a frame: it moves the host cursor itself
+ /// and leaves the pen at default, so any subset of units composes into a
+ /// valid frame in any order.
+@@ -43,7 +62,8 @@ enum Unit {
+ }
+ 
+ /// What the host shows, as the bytes of the units the last frame painted.
+-/// Units never overlap except a pane's OSC 66 overlay over its own rows,
++/// Units never overlap except a pane's OSC 66 overlay over its own rows
++/// and a status line without a row of its own,
+ /// so a unit whose bytes match the last frame's is still on screen.
+ #[derive(Default)]
+ pub(crate) struct Compositor {
+@@ -81,10 +101,40 @@ impl Compositor {
+             // In scroll mode the visible columns may not reach the right
+             // edge; blank the uncovered tail so columns scrolled away
+             // leave nothing behind.
+-            (Unit::Tail, blank_tail(panes, seps, cols, rows)),
+-            (Unit::Status, paint_status(panes, status, cols, rows)),
++            (
++                Unit::Tail,
++                blank_tail(panes, seps, cols, usable_rows(rows, status.reserved)),
++            ),
++            (
++                Unit::Status,
++                if status.shown() {
++                    paint_status(panes, status, cols, rows)
++                } else {
++                    String::new()
++                },
++            ),
+         ];
+-        self.diff(painted, chrome)
++        if status.reserved {
++            self.diff(painted, chrome)
++        } else {
++            self.diff_under_status(painted, chrome)
++        }
++    }
++
++    /// [`Self::diff`] for a status line drawn over the panes.
++    fn diff_under_status(&mut self, panes: Vec<PaneUnits>, chrome: [(Unit, String); 3]) -> String {
++        let status = chrome[2].1.clone();
++        // The row under it has unchanged bytes, so only a full repaint
++        // brings it back once the line goes.
++        if status.is_empty() && self.last.get(&Unit::Status).is_some_and(|s| !s.is_empty()) {
++            self.invalidate();
++        }
++        let mut out = self.diff(panes, chrome);
++        // Whatever was repainted may have been under the line.
++        if !out.is_empty() && !out.ends_with(&status) {
++            out.push_str(&status);
++        }
++        out
+     }
+ 
+     fn diff(&mut self, panes: Vec<PaneUnits>, chrome: [(Unit, String); 3]) -> String {
+@@ -299,7 +349,7 @@ fn osc66_meta(s: Sizing) -> String {
+ 
+ /// Blank the usable cells to the right of the painted columns, so a
+ /// narrower scroll frame does not leave the previous frame's tail behind.
+-fn blank_tail(panes: &[Pane], seps: &[Sep], cols: u16, rows: u16) -> String {
++fn blank_tail(panes: &[Pane], seps: &[Sep], cols: u16, usable: u16) -> String {
+     let mut buf = String::new();
+     let covered = panes
+         .iter()
+@@ -313,7 +363,6 @@ fn blank_tail(panes: &[Pane], seps: &[Sep], cols: u16, rows: u16) -> String {
+     if covered >= cols {
+         return buf;
+     }
+-    let usable = rows.saturating_sub(STATUS_ROWS);
+     let pad: String = " ".repeat((cols - covered) as usize);
+     buf.push_str("\x1b[0m");
+     for row in 0..usable {
+@@ -452,6 +501,24 @@ mod tests {
+         assert_eq!(c.diff(pane(&["a", "B"], ""), chrome("S")), "B");
+     }
+ 
++    #[test]
++    fn a_status_line_over_the_panes_stays_on_top_of_a_repainted_row() {
++        let mut c = Compositor::default();
++        c.diff_under_status(pane(&["a", "b"], ""), chrome("S"));
++        assert_eq!(
++            c.diff_under_status(pane(&["a", "B"], ""), chrome("S")),
++            "BS"
++        );
++        assert_eq!(c.diff_under_status(pane(&["a", "B"], ""), chrome("S")), "");
++    }
++
++    #[test]
++    fn the_row_under_the_status_line_comes_back_when_it_goes() {
++        let mut c = Compositor::default();
++        c.diff_under_status(pane(&["a", "b"], ""), chrome("S"));
++        assert_eq!(c.diff_under_status(pane(&["a", "b"], ""), chrome("")), "ab");
++    }
++
+     #[test]
+     fn osc66_meta_emits_only_non_default_keys() {
+         // Each row pairs a resolved `Sizing` with the colon-string the
+diff --git a/src/config.rs b/src/config.rs
+index 52cc2ed..8ec5b06 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -133,6 +133,7 @@ struct Raw {
+     prefix: Option<String>,
+     /// Startup layout preset, by kebab-case name (see [`parse_preset`]).
+     layout: Option<String>,
++    status_line: Option<bool>,
+     keys: BTreeMap<String, Action>,
+     theme: Theme,
+ }
+@@ -142,6 +143,8 @@ pub(crate) struct Config {
+     pub(crate) prefix: KeySpec,
+     pub(crate) binds: Vec<(KeySpec, Action)>,
+     pub(crate) startup_preset: Preset,
++    /// Whether the status line keeps a host row of its own.
++    pub(crate) status_line: bool,
+     pub(crate) theme: Theme,
+ }
+ 
+@@ -201,6 +204,7 @@ impl Config {
+             prefix,
+             binds,
+             startup_preset,
++            status_line: raw.status_line.unwrap_or(true),
+             theme: raw.theme,
+         })
+     }
+@@ -306,6 +310,13 @@ mod tests {
+         assert!(Config::from_raw(toml::from_str("layout = \"nope\"\n").unwrap()).is_err());
+     }
+ 
++    #[test]
++    fn the_status_line_is_on_unless_turned_off() {
++        assert!(Config::defaults().status_line);
++        let cfg = Config::from_raw(toml::from_str("status_line = false\n").unwrap()).unwrap();
++        assert!(!cfg.status_line);
++    }
++
+     #[test]
+     fn file_keys_overlay_defaults_without_dropping_them() {
+         let raw: Raw = toml::from_str("[keys]\nq = \"detach\"\nh = \"focus-next\"\n").unwrap();
+diff --git a/src/layout.rs b/src/layout.rs
+index ce5db39..df2bb37 100644
+--- a/src/layout.rs
++++ b/src/layout.rs
+@@ -20,7 +20,7 @@
+ 
+ use std::ops::Range;
+ 
+-/// Host rows reserved at the bottom for the status line.
++/// Host rows the status line takes at the bottom.
+ pub(crate) const STATUS_ROWS: u16 = 1;
+ 
+ /// Width step (host cells) for one grow/shrink resize.
+@@ -30,7 +30,7 @@ const RESIZE_STEP: u16 = 4;
+ /// session id.
+ pub(crate) type PaneId = u64;
+ 
+-/// A pane's inner area in host coordinates (0-based, status row excluded).
++/// A pane's inner area in host coordinates (0-based).
+ #[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+ pub(crate) struct Rect {
+     pub(crate) x: u16,
+@@ -266,16 +266,15 @@ impl Layout {
+         self.auto_fit = true;
+     }
+ 
+-    /// Resolve the layout for a host of `cols`x`rows`, adjusting the scroll
++    /// Resolve the layout for an area of `cols`x`usable_h`, adjusting the scroll
+     /// position to keep the focused column visible. Returns each pane's
+     /// rect and the separator segments; unvisible columns yield no rect.
+     pub(crate) fn resolve(
+         &mut self,
+         focus: PaneId,
+         cols: u16,
+-        rows: u16,
++        usable_h: u16,
+     ) -> (Vec<(PaneId, Rect)>, Vec<Sep>) {
+-        let usable_h = rows.saturating_sub(STATUS_ROWS);
+         let mut rects = Vec::new();
+         let mut seps = Vec::new();
+         if self.columns.is_empty() || cols == 0 || usable_h == 0 {
+@@ -514,7 +513,7 @@ mod tests {
+     #[test]
+     fn even_vertical_stacks_in_one_full_width_column() {
+         let mut l = Layout::from_preset(Preset::EvenVertical, &[1, 2]);
+-        let (rects, seps) = l.resolve(1, 80, 24);
++        let (rects, seps) = l.resolve(1, 80, 24 - STATUS_ROWS);
+         assert_eq!(rect_of(&rects, 1).w, 80);
+         assert_eq!(rect_of(&rects, 2).w, 80);
+         assert_eq!(rect_of(&rects, 1).y, 0);
+@@ -526,7 +525,7 @@ mod tests {
+     #[test]
+     fn main_vertical_gives_the_first_pane_the_left_half() {
+         let mut l = Layout::from_preset(Preset::MainVertical, &[1, 2, 3]);
+-        let (rects, _) = l.resolve(1, 80, 24);
++        let (rects, _) = l.resolve(1, 80, 24 - STATUS_ROWS);
+         let r1 = rect_of(&rects, 1);
+         assert_eq!(r1.x, 0);
+         assert!((39..=40).contains(&r1.w), "~half of 80, got {}", r1.w);
+@@ -538,7 +537,7 @@ mod tests {
+     #[test]
+     fn tiled_lays_four_panes_in_a_two_by_two_grid() {
+         let mut l = Layout::from_preset(Preset::Tiled, &[1, 2, 3, 4]);
+-        let (rects, _) = l.resolve(1, 80, 24);
++        let (rects, _) = l.resolve(1, 80, 24 - STATUS_ROWS);
+         // Two columns, two rows: two distinct xs and two distinct ys.
+         let xs: std::collections::BTreeSet<u16> = rects.iter().map(|(_, r)| r.x).collect();
+         let ys: std::collections::BTreeSet<u16> = rects.iter().map(|(_, r)| r.y).collect();
+@@ -578,7 +577,7 @@ mod tests {
+         l.resize_focus(1, true, 80);
+         assert!(!l.auto_fit, "first manual resize drops auto-fit");
+         // Column 1 grew past an even half (40) by the resize step.
+-        let (rects, _) = l.resolve(1, 80, 24);
++        let (rects, _) = l.resolve(1, 80, 24 - STATUS_ROWS);
+         assert!(rect_of(&rects, 1).w > 40);
+     }
+ }
+diff --git a/src/layout/proptests.rs b/src/layout/proptests.rs
+index 776ae7c..ffc3f5f 100644
+--- a/src/layout/proptests.rs
++++ b/src/layout/proptests.rs
+@@ -170,7 +170,9 @@ impl StateMachineTest for LayoutTest {
+         }
+         sut.focus = model.focus;
+ 
+-        let (rects, seps) = sut.layout.resolve(model.focus, model.cols, model.rows);
++        let (rects, seps) = sut
++            .layout
++            .resolve(model.focus, model.cols, model.rows - STATUS_ROWS);
+         let usable = model.rows - STATUS_ROWS;
+         if usable == 0 {
+             assert!(rects.is_empty() && seps.is_empty());
+diff --git a/src/main.rs b/src/main.rs
+index ffe378a..f1819b4 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -143,6 +143,7 @@ impl App {
+         let status = Status {
+             focus: self.focus,
+             scrolling: self.scrolling,
++            reserved: self.config.status_line,
+             note: note.as_deref(),
+         };
+         let text = self.compositor.frame(
+@@ -247,7 +248,8 @@ impl App {
+             self.find = Find::Off;
+             self.find_gen += 1;
+         }
+-        let (rects, seps) = self.layout.resolve(self.focus, self.cols, self.rows);
++        let usable = compositor::usable_rows(self.rows, self.config.status_line);
++        let (rects, seps) = self.layout.resolve(self.focus, self.cols, usable);
+         self.seps = seps;
+         let mut visible: Vec<PaneId> = Vec::with_capacity(rects.len());
+         for (handle, rect) in rects {

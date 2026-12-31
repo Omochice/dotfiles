@@ -1,0 +1,187 @@
+diff --git a/README.md b/README.md
+index eb3101e..631857f 100644
+--- a/README.md
++++ b/README.md
+@@ -59,6 +59,7 @@ client-side ("the client owns pixels"). Behaviour and config live in
+ 
+ ```
+ cargo run            # first pane re-attaches a parked session, or spawns a shell
++cargo run -- 1a2b    # first pane attaches the session whose id starts with 1a2b
+ ```
+ 
+ With Nix, `nix run git+https://git.natsukium.com/natsukium/felis-tui`
+diff --git a/src/main.rs b/src/main.rs
+index 90b58ae..ffe378a 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -45,18 +45,18 @@ use std::path::PathBuf;
+ use std::sync::{Arc, Mutex};
+ use std::time::Duration;
+ 
+-use anyhow::{Context, Result};
++use anyhow::{Context, Result, bail};
+ use tokio::sync::Notify;
+ 
+ use color::Caps;
+ use compositor::{Compositor, Status};
+ use config::{Action, Config};
+ use copy::Copying;
+-use felis_client_core::GridPos;
+ use felis_client_core::protocol::{
+     ClipboardSelection, ClipboardWrite, Key, KeyEvent, KeyEventKind, KittyKbdFlags, MouseAction,
+     MouseButton, MouseEvent, NamedKey,
+ };
++use felis_client_core::{AttachIntent, GridPos};
+ use graphics::Graphics;
+ use host::{HostState, Snapshot};
+ use input::Route;
+@@ -788,8 +788,22 @@ impl App {
+ /// last pane's exit, and input still queued for the daemon.
+ const DRAIN: Duration = Duration::from_millis(250);
+ 
++/// The session id or unique prefix to open, if the command line has one.
++fn session_arg(mut args: impl Iterator<Item = String>) -> Result<Option<String>> {
++    let first = args.next();
++    if args.next().is_some()
++        || first
++            .as_ref()
++            .is_some_and(|a| a.is_empty() || a.starts_with('-'))
++    {
++        bail!("usage: felis-tui [SESSION-ID-OR-PREFIX]");
++    }
++    Ok(first)
++}
++
+ #[tokio::main]
+ async fn main() -> Result<()> {
++    let session = session_arg(std::env::args().skip(1))?;
+     // Load config before the UI starts so a malformed file reports cleanly.
+     let config = Config::load().context("loading config")?;
+     // Not the bare platform default: a felis-tui started inside a felis
+@@ -800,9 +814,21 @@ async fn main() -> Result<()> {
+     let notify = Arc::new(Notify::new());
+     let events = Arc::new(Mutex::new(HostEvents::default()));
+ 
+-    // First pane re-attaches an existing session if one is parked, else
++    // First pane attaches the session named on the command line. Without
++    // one it re-attaches an existing session if one is parked, else
+     // spawns a fresh shell.
+-    let first = pane::first_session(&socket).await.unwrap_or(None);
++    let first = match session {
++        Some(prefix) => Some((
++            pane::named_session(&socket, &prefix).await?,
++            AttachIntent::Deliberate,
++        )),
++        // Automatic: the user did not pick this one, so an exited session
++        // must not be handed to them.
++        None => pane::first_session(&socket)
++            .await
++            .unwrap_or(None)
++            .map(|id| (id, AttachIntent::Automatic)),
++    };
+ 
+     let (guard, mut input) = TermGuard::enter().await.context("entering raw mode")?;
+     let (cols, rows) = terminal::size();
+diff --git a/src/pane.rs b/src/pane.rs
+index de529bd..58a5e0b 100644
+--- a/src/pane.rs
++++ b/src/pane.rs
+@@ -8,7 +8,7 @@ use std::path::Path;
+ use std::sync::{Arc, Mutex};
+ use std::time::Duration;
+ 
+-use anyhow::Result;
++use anyhow::{Result, bail};
+ use tokio::sync::Notify;
+ use tokio::task::JoinHandle;
+ 
+@@ -19,10 +19,11 @@ use felis_client_core::protocol::{
+     AttentionSource, ClipboardWrite, GridMsg, InputMsg, KeyEvent, MouseEvent, Notification,
+     OpsToDaemonMsg, RequestedDims, SessionInfo, SpawnArgs, ViewportAnchor,
+ };
++use felis_client_core::session_id::resolve_session_id;
+ use felis_client_core::viewport::step_request;
+ use felis_client_core::{
+     AttachIntent, Carrier, DaemonCommand, Event, ImageShadow, Offer, Outbox, SendError,
+-    ShadowScreen, connect_or_spawn_daemon,
++    ShadowScreen, connect, connect_or_spawn_daemon,
+ };
+ 
+ use crate::copy::Copying;
+@@ -41,10 +42,30 @@ use crate::search::Hit;
+ pub(crate) async fn first_session(socket: &Path) -> Result<Option<u128>> {
+     let mut conn =
+         connect_or_spawn_daemon(socket, Offer::ops(), &DaemonCommand::installed()).await?;
+-    let own = std::env::var("FELIS_SESSION_ID")
++    Ok(first_parked(&conn.list_sessions().await?, own_session()))
++}
++
++/// The session `prefix` names, attached elsewhere or not: the user asked
++/// for it, and the daemon mirrors a session to every client on it.
++///
++/// Never starts a daemon, since a cold one holds no session to name.
++pub(crate) async fn named_session(socket: &Path, prefix: &str) -> Result<u128> {
++    let mut conn = connect(socket, Offer::ops()).await?;
++    named(prefix, &conn.list_sessions().await?, own_session())
++}
++
++fn named(prefix: &str, sessions: &[SessionInfo], own: Option<u128>) -> Result<u128> {
++    let id = resolve_session_id(prefix, sessions)?;
++    if Some(id) == own {
++        bail!("session `{prefix}` is the one felis-tui is running in");
++    }
++    Ok(id)
++}
++
++fn own_session() -> Option<u128> {
++    std::env::var("FELIS_SESSION_ID")
+         .ok()
+-        .and_then(|hex| u128::from_str_radix(&hex, 16).ok());
+-    Ok(first_parked(&conn.list_sessions().await?, own))
++        .and_then(|hex| u128::from_str_radix(&hex, 16).ok())
+ }
+ 
+ /// `own` is the session felis-tui itself runs in: it reads as parked
+@@ -118,7 +139,7 @@ impl Pane {
+     pub(crate) async fn spawn(
+         handle: PaneId,
+         socket: &Path,
+-        session: Option<u128>,
++        session: Option<(u128, AttachIntent)>,
+         notify: Arc<Notify>,
+         events: Arc<Mutex<HostEvents>>,
+     ) -> Result<Self> {
+@@ -129,9 +150,7 @@ impl Pane {
+             connect_or_spawn_daemon(socket, Offer::window(false), &DaemonCommand::installed())
+                 .await?;
+         let info = match session {
+-            // Automatic, not deliberate: the roster row was picked by
+-            // `first_session`, not named by the user.
+-            Some(id) => conn.attach(id, AttachIntent::Automatic).await?,
++            Some((id, intent)) => conn.attach(id, intent).await?,
+             // The base environment travels with the create: the daemon
+             // may have been auto-spawned from a login long past, and its
+             // own environment names the wrong `SSH_AUTH_SOCK`.
+@@ -465,4 +484,22 @@ mod tests {
+         let sessions = [row(1, true), row(2, false)];
+         assert_eq!(first_parked(&sessions, Some(1)), None);
+     }
++
++    #[test]
++    fn a_named_session_is_found_while_attached_elsewhere() {
++        let id = 0xdead_beef_0000_0000_0000_0000_0000_0001;
++        let sessions = [row(2, true), row(id, false)];
++        assert_eq!(named("dead", &sessions, None).unwrap(), id);
++    }
++
++    #[test]
++    fn a_name_matching_nothing_is_an_error() {
++        assert!(named("dead", &[row(2, true)], None).is_err());
++    }
++
++    #[test]
++    fn the_session_felis_tui_runs_in_cannot_be_named() {
++        let id = 0xdead_beef_0000_0000_0000_0000_0000_0001;
++        assert!(named("dead", &[row(id, false)], Some(id)).is_err());
++    }
+ }

@@ -41,6 +41,12 @@ in
     AppleFontSmoothing = 0;
   };
 
+  home.packages = [ pkgs.felis-tui ];
+
+  xdg.configFile."felis-tui/config.toml".source =
+    (pkgs.formats.toml { }).generate "felis-tui-config.toml"
+      { status_line = false; };
+
   programs.felis = {
     enable = true;
     package = felis;
