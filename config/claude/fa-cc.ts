@@ -1,5 +1,5 @@
 /**
- * Start Claude Code in a detached zmx session of another repository.
+ * Start Claude Code in a detached felis session of another repository.
  *
  * Usage: fa-cc.ts TEMPLATE PRESERVED_ENV [--new] OWNER/REPO
  *
@@ -104,8 +104,6 @@ async function create(
 
 function sessionEnv(preserved: string[]): Record<string, string> {
   const env = Deno.env.toObject();
-  // zmx switches the current client instead of creating a session while this is set.
-  delete env.ZMX_SESSION;
   if (env.CLAUDECODE) {
     // Claude Code disables the editor in the shells it spawns, which would stay in effect in the fish left behind.
     delete env.GIT_EDITOR;
@@ -119,21 +117,54 @@ function sessionEnv(preserved: string[]): Record<string, string> {
   );
 }
 
-async function waitUntilReady(name: string, path: string): Promise<number> {
+async function findSession(tag: string): Promise<string | undefined> {
+  let output: string;
+  try {
+    output = await run("felis", [
+      "sessions",
+      "list",
+      "--tag",
+      tag,
+      "--format",
+      "json",
+    ]);
+  } catch (error) {
+    // Listing never starts a daemon, and without one there is no session.
+    if (
+      error instanceof Error && error.message.includes("daemon_unreachable")
+    ) {
+      return undefined;
+    }
+    throw error;
+  }
+  const { sessions }: { sessions: { id: string; exited?: boolean }[] } = JSON
+    .parse(output);
+  return sessions.find((session) => !session.exited)?.id;
+}
+
+async function waitUntilReady(
+  id: string,
+  name: string,
+  path: string,
+): Promise<number> {
   let screen = "";
   for (let i = 0; i < 30; i++) {
     await sleep(1000);
-    screen = await run("zmx", ["history", name, "--screen"]);
+    screen = await run("felis", ["sessions", "capture", id]);
     if (/Quick safety check|I trust this folder/.test(screen)) {
-      console.log(`untrusted: ${name} waits for the trust prompt of ${path}`);
+      console.log(
+        `untrusted: ${name} (${id}) waits for the trust prompt of ${path}`,
+      );
       return 1;
     }
     if (screen.includes("/remote-control is active")) {
-      console.log(`ready: ${name} in ${path}`);
+      console.log(`ready: ${name} (${id}) in ${path}`);
       return 0;
     }
   }
-  console.log(`unknown: ${name} did not become ready in 30 seconds\n${screen}`);
+  console.log(
+    `unknown: ${name} (${id}) did not become ready in 30 seconds\n${screen}`,
+  );
   return 1;
 }
 
@@ -152,8 +183,9 @@ async function main(): Promise<number> {
   // The other ghq root holds the plugin manager's clones, where the same repository can exist a second time.
   const root = `${Deno.env.get("HOME")}/ghq`;
 
-  if (lines(await run("zmx", ["list", "--short"])).includes(name)) {
-    console.log(`exists: ${name}`);
+  const existing = await findSession(name);
+  if (existing !== undefined) {
+    console.log(`exists: ${name} (${existing})`);
     return 0;
   }
 
@@ -174,14 +206,24 @@ async function main(): Promise<number> {
   }
   const path = isNew ? await create(repo, root, template) : found[0];
 
-  // Running claude directly would end the zmx session together with it.
+  // Running claude directly would end the felis session together with it.
   const command = `claude --name ${name} --remote-control ${name}`;
-  await run("zmx", ["attach", name, "fish", "-C", command], {
-    cwd: path,
+  const id = (await run("felis", [
+    "sessions",
+    "spawn",
+    "--cwd",
+    path,
+    "--tag",
+    name,
+    "--",
+    "fish",
+    "-C",
+    command,
+  ], {
     clearEnv: true,
     env: sessionEnv(preserved.split(" ")),
-  });
-  return await waitUntilReady(name, path);
+  })).trim();
+  return await waitUntilReady(id, name, path);
 }
 
 try {

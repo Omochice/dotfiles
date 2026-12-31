@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -168,11 +169,11 @@ let
       pkgs.deno
       pkgs.git
       pkgs.nur.ghq
-      pkgs.zmx
+      inputs.felis.packages.${pkgs.stdenv.hostPlatform.system}.felis
     ];
     text = ''
       exec deno run --quiet --no-config \
-        --allow-env --allow-read --allow-write="''${CLAUDE_CONFIG_DIR:-$HOME}" --allow-run=ghq,git,nix,zmx \
+        --allow-env --allow-read --allow-write="''${CLAUDE_CONFIG_DIR:-$HOME}" --allow-run=felis,ghq,git,nix \
         ${./fa-cc.ts} "${config.my.dotfilesDir}" "${toString preservedEnv}" "$@"
     '';
   };
@@ -315,7 +316,6 @@ in
       commit = "${plugins.tani.src}/commit/";
       copilot-review = builtins.readFile ./skills/copilot-review.md;
       create-pr = builtins.readFile ./skills/create-pr.md;
-      fa-cc = builtins.readFile ./skills/fa-cc.md;
       gh-stack = "${pkgs.gh-stack.src}/skills/gh-stack/";
       git-surgeon = "${pkgs.git-surgeon.src}/skills/git-surgeon/";
       grilling = builtins.readFile ./skills/grilling.md |> stripAcknowledgement;
@@ -330,6 +330,9 @@ in
       take-git = builtins.readFile ./skills/take-git.md |> stripAcknowledgement;
       tdd = builtins.readFile ./skills/tdd.md;
       # keep-sorted end
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      fa-cc = builtins.readFile ./skills/fa-cc.md;
     };
     mcpServers = {
       # keep-sorted start block=yes
@@ -360,8 +363,9 @@ in
   };
   home.packages = [
     pkgs.adrs
-    faCc
     pkgs.git-surgeon
     localOmm
-  ];
+  ]
+  # felis is installed only on darwin.
+  ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin faCc;
 }
