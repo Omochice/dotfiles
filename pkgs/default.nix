@@ -19,5 +19,6 @@ in
     inherit tree-sitter-moonbit;
   };
   ast-grep-omochice = pkgs.callPackage ./ast-grep/default.nix { inherit tree-sitter-moonbit; };
+  felis-tui = pkgs.callPackage ./felis-tui/default.nix { };
   skk-jisyo-l-utf8 = pkgs.callPackage ./skk-jisyo-l-utf8/default.nix { };
 }

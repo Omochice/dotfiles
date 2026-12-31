@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+
+  --tv-bg: #000000;
+  --tv-fg: #ede7f7;
+  --tv-cur: #ede7f7;
+
+  --ansi0: #1e1b2b;
+  --ansi1: #d95c73;
+  --ansi2: #9fd6b7;
+  --ansi3: #f4d66a;
+  --ansi4: #5e9beb;
+  --ansi5: #c27ae8;
+  --ansi6: #77d6e6;
+  --ansi7: #ede7f7;
+  --ansi8: #726a94;
+  --ansi9: #d95c73;
+  --ansi10: #9fd6b7;
+  --ansi11: #f4d66a;
+  --ansi12: #5e9beb;
+  --ansi13: #c27ae8;
+  --ansi14: #77d6e6;
+  --ansi15: #fffdfe;
+}

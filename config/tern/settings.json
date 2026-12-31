@@ -1,0 +1,22 @@
+{
+  "theme": "Dark",
+  "theme_dark": "yuzu",
+  "font_family": "Firge35Nerd Console",
+  "font_size": 20,
+  "opacity": 80,
+  "blur": 0,
+  "cursor": {
+    "blink": false
+  },
+  "option_as_alt": "off",
+  "command_blocks": true,
+  "keybinds": {
+    "¥": "text:\\\\",
+    "f15": "copy_command_output",
+    "f16": "show_running",
+    "f17": "find_pane",
+    "f18": "new_tab",
+    "f19": "next_tab_across_sessions",
+    "f20": "previous_tab_across_sessions"
+  }
+}
