@@ -37,6 +37,7 @@
       "scroll-reverser"
       "shottr"
       "slack"
+      "stencil-tern"
       "utm"
       "visual-studio-code"
       "vivaldi"
