@@ -56,15 +56,15 @@
   };
   claude-skill-lacolaco = {
     pname = "claude-skill-lacolaco";
-    version = "a9a9ca0fcc2d56550b912bf0f34f7285b076d47b";
+    version = "7598c20046eb933582e5ad21d41d7550ff47aab3";
     src = fetchFromGitHub {
       owner = "lacolaco";
       repo = "claude-plugins";
-      rev = "a9a9ca0fcc2d56550b912bf0f34f7285b076d47b";
+      rev = "7598c20046eb933582e5ad21d41d7550ff47aab3";
       fetchSubmodules = false;
-      sha256 = "sha256-AMHGnu8Tv7tE7hfu3FlTRXB7Jas6UopFdkBo9wHXxlE=";
+      sha256 = "sha256-NZn1lbEmFDDy+Fy5Ywb7DlwwD1cJNq+LgTEdorOKtbk=";
     };
-    date = "2026-08-26";
+    date = "2026-12-16";
   };
   claude-skill-mattpocock = {
     pname = "claude-skill-mattpocock";
