@@ -75,6 +75,14 @@
           src = ./.;
           package = pkgs.prek;
           hooks = {
+            actionlint.enable = true;
+            ghalint = {
+              enable = true;
+              package = pkgs.ghalint;
+              entry = "${pkgs.lib.getExe pkgs.ghalint} run";
+              files = "^[.]github/workflows/";
+              pass_filenames = false;
+            };
             gitleaks.enable = true;
             gitleaks-push = {
               enable = true;
@@ -83,10 +91,20 @@
               pass_filenames = false;
               stages = [ "pre-push" ];
             };
+            renovate-config-validator = {
+              enable = true;
+              package = pkgs.renovate;
+              entry = "${pkgs.lib.getExe' pkgs.renovate "renovate-config-validator"} --strict";
+              files = "^renovate[.]json5$";
+            };
             treefmt = {
               enable = true;
               packageOverrides.treefmt = treefmt.config.build.wrapper;
               stages = [ "pre-push" ];
+            };
+            zizmor = {
+              enable = true;
+              files = "^([.]github/(workflows/[^/]+|actions/.+/action)|action)[.]ya?ml$";
             };
           };
         };
@@ -108,39 +126,8 @@
         # keep-sorted start block=yes
         checks = {
           # keep-sorted start
-          actions =
-            pkgs.runCommand "check-actions"
-              {
-                nativeBuildInputs = with pkgs; [
-                  actionlint
-                  ghalint
-                  zizmor
-                ];
-                src = self;
-              }
-              ''
-                cd $src
-                shopt -s nullglob
-                actionlint .github/workflows/*.{yaml,yml}
-                ghalint run
-                zizmor .
-                touch $out
-              '';
           formatting = treefmt.config.build.check self;
           pre-commit = pre-commit-check;
-          renovate =
-            pkgs.runCommand "validate-renovate-config"
-              {
-                nativeBuildInputs = with pkgs; [
-                  renovate
-                ];
-                src = self;
-              }
-              ''
-                cd $src
-                renovate-config-validator --strict renovate.json5
-                touch $out
-              '';
           # keep-sorted end
         };
         devShells = pkgs.lib.pipe devPackages [

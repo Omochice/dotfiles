@@ -37,6 +37,10 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nur-packages = {
       url = "github:Omochice/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -70,6 +74,7 @@
       home-manager,
       treefmt-nix,
       flake-utils,
+      git-hooks,
       nur-packages,
       mcp-servers-nix,
       ...
@@ -160,6 +165,35 @@
             };
           }
         );
+        runHooks =
+          hooks:
+          git-hooks.lib.${system}.run {
+            src = ./.;
+            package = pkgs.prek;
+            inherit hooks;
+          };
+        actions-check = runHooks {
+          actionlint.enable = true;
+          ghalint = {
+            enable = true;
+            package = pkgs.ghalint;
+            entry = "${pkgs.lib.getExe pkgs.ghalint} run";
+            files = "^[.]github/workflows/";
+            pass_filenames = false;
+          };
+          zizmor = {
+            enable = true;
+            files = "^[.]github/(workflows/[^/]+|actions/.+/action)[.]ya?ml$";
+          };
+        };
+        renovate-check = runHooks {
+          renovate-config-validator = {
+            enable = true;
+            package = pkgs.renovate;
+            entry = "${pkgs.lib.getExe' pkgs.renovate "renovate-config-validator"} --strict";
+            files = "^renovate[.]json5$";
+          };
+        };
         runAs =
           name: runtimeInputs: text:
           let
@@ -233,39 +267,9 @@
         };
         checks = {
           # keep-sorted start
-          actions =
-            pkgs.runCommand "check-actions"
-              {
-                nativeBuildInputs = with pkgs; [
-                  actionlint
-                  ghalint
-                  zizmor
-                ];
-                src = self;
-              }
-              ''
-                cd $src
-                # actionlint locates its config from the git repository root, which
-                # this sandboxed source copy does not have, so point at it directly.
-                actionlint -config-file .github/actionlint.yaml .github/**/*.{yaml,yml}
-                ghalint run
-                zizmor .github/workflows .github/actions
-                touch $out
-              '';
+          actions = actions-check;
           formatting = treefmt.config.build.check self;
-          renovate =
-            pkgs.runCommand "validate-renovate-config"
-              {
-                nativeBuildInputs = with pkgs; [
-                  renovate
-                ];
-                src = self;
-              }
-              ''
-                cd $src
-                renovate-config-validator --strict renovate.json5
-                touch $out
-              '';
+          renovate = renovate-check;
           # keep-sorted end
         };
         formatter = treefmt.config.build.wrapper;
