@@ -55,7 +55,7 @@
     |> k.ifApp [ "^com\\.microsoft\\.teams2$" ]
   )
   (
-    k.rule "Felis session chords via function keys" [
+    k.rule "Terminal session chords via function keys" [
       (
         k.map {
           key_code = "c";
@@ -102,7 +102,10 @@
         |> k.to [ { key_code = "f15"; } ]
       )
     ]
-    |> k.ifApp [ "^com\\.natsukium\\.felis$" ]
+    |> k.ifApp [
+      "^com\\.natsukium\\.felis$"
+      "^so\\.stencil\\.tern$"
+    ]
   )
   (
     k.rule "Focus URL bar on chrome same as other browser or os" [
