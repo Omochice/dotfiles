@@ -33,11 +33,19 @@ let
     runtimeInputs = [ felis ];
     text = builtins.readFile ./new-session.sh;
   };
+  open-session = pkgs.writeShellApplication {
+    name = "felis-open-session";
+    runtimeInputs = [
+      felis
+      pkgs.felis-tui
+    ];
+    text = builtins.readFile ./open-session.sh;
+  };
   attach-session = pkgs.writeShellApplication {
     name = "felis-attach-session";
     runtimeInputs = [
       felis
-      pkgs.felis-tui
+      open-session
       pkgs.jq
       pkgs.fzf
       pkgs.perl

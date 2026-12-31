@@ -23,9 +23,4 @@ picked=$(
 ) || exit 0
 
 IFS=$'\t' read -r id _ <<<"$picked"
-# Nesting felis-tui inside a felis window would draw one session within another.
-if [[ -n ${FELIS_SESSION_ID:-} ]]; then
-  felis sessions switch "$id"
-else
-  exec felis-tui "$id"
-fi
+exec felis-open-session "$id"
