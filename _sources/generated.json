@@ -315,7 +315,7 @@
     },
     "neovim": {
         "cargoLock": null,
-        "date": "2026-12-27",
+        "date": "2026-12-30",
         "extract": null,
         "name": "neovim",
         "passthru": null,
@@ -327,12 +327,12 @@
             "name": null,
             "owner": "neovim",
             "repo": "neovim",
-            "rev": "3576075e92a66fc4a17c3ddcf760211d10127455",
-            "sha256": "sha256-Ybc4J6yKmECuyPnungSpFhyqnYyLme+c3NagifcN/q4=",
+            "rev": "ca15f20718d9f4aa4e29590473733680427f7521",
+            "sha256": "sha256-Uzs3nwuxcr+Lpep19uHcATJtgPZGTRy+zxRPZYSgVu0=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "3576075e92a66fc4a17c3ddcf760211d10127455"
+        "version": "ca15f20718d9f4aa4e29590473733680427f7521"
     },
     "nskk": {
         "cargoLock": null,
