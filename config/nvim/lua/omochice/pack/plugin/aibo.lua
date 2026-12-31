@@ -8,7 +8,9 @@ end
 
 ---@type omochice.pack.Spec
 return {
-  src = "https://github.com/lambdalisue/nvim-aibo",
+  -- TODO: return to upstream once lambdalisue/nvim-aibo#60, which stops the prompt flickering, is merged.
+  src = "https://github.com/Omochice/nvim-aibo",
+  version = "fix/skip-repaint-on-fixed-neovim",
   data = {
     cmd = { "Aibo", "AiboSend" },
     beforeAll = function()

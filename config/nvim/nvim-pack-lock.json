@@ -273,8 +273,9 @@
       "src": "https://github.com/elkasztano/nushell-syntax-vim"
     },
     "nvim-aibo": {
-      "rev": "2f286588b045ccea956208854e0954c7cb1ecbd8",
-      "src": "https://github.com/lambdalisue/nvim-aibo"
+      "rev": "da37a8c07ee38e13fccdbad2dfcc86fb2d0028aa",
+      "src": "https://github.com/Omochice/nvim-aibo",
+      "version": "'fix/skip-repaint-on-fixed-neovim'"
     },
     "nvim-bqf": {
       "rev": "fe83fafb9ed0d2144285aa2586a2674ec340aef9",
