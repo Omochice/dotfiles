@@ -1,4 +1,9 @@
-function as --description="fuzzy attach to a zmx session"
+function as --description="fuzzy attach to a terminal session"
+    # felis is installed only on darwin.
+    if type -q felis-attach-session
+        felis-attach-session
+        return
+    end
     if not type zmx >/dev/null 2>&1
         command echo "need zmx"
         return 1

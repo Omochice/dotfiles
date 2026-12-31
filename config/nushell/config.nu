@@ -109,6 +109,11 @@ def --env t [] {
 }
 
 def as [] {
+  # felis is installed only on darwin.
+  if (which felis-attach-session | is-not-empty) {
+    felis-attach-session
+    return
+  }
   let names = (zmx list --short | complete | get stdout | lines | where ($it | str trim | is-not-empty))
   if ($names | is-empty) {
     print "no zmx session"

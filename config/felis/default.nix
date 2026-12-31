@@ -33,6 +33,18 @@ let
     runtimeInputs = [ felis ];
     text = builtins.readFile ./new-session.sh;
   };
+  attach-session = pkgs.writeShellApplication {
+    name = "felis-attach-session";
+    runtimeInputs = [
+      felis
+      pkgs.felis-tui
+      pkgs.jq
+      pkgs.fzf
+      pkgs.perl
+    ];
+    runtimeEnv.SESSION_JQ_LIB = ./jq;
+    text = builtins.readFile ./attach-session.sh;
+  };
 in
 {
   imports = [ inputs.felis.homeManagerModules.felis ];
@@ -41,7 +53,10 @@ in
     AppleFontSmoothing = 0;
   };
 
-  home.packages = [ pkgs.felis-tui ];
+  home.packages = [
+    attach-session
+    pkgs.felis-tui
+  ];
 
   xdg.configFile."felis-tui/config.toml".source =
     (pkgs.formats.toml { }).generate "felis-tui-config.toml"
