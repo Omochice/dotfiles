@@ -9,6 +9,7 @@ mouseEvents = false
 timeFormat = "2006-01-02"
 shortTimeFormat = "15:04:05"
 useHunkModeInDiffView = false
+separateStagedAndUnstagedFiles = false
 
 [update]
 method = "never"
