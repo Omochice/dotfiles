@@ -3,6 +3,7 @@
   "theme_dark": "yuzu",
   "font_family": "Firge35Nerd Console",
   "font_size": 20,
+  "ui_font_size": 13,
   "opacity": 80,
   "blur": 0,
   "cursor": {
