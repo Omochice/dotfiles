@@ -43,7 +43,7 @@
     },
     "claude-skill-ast-grep": {
         "cargoLock": null,
-        "date": "2026-08-21",
+        "date": "2026-12-10",
         "extract": null,
         "name": "claude-skill-ast-grep",
         "passthru": null,
@@ -55,12 +55,12 @@
             "name": null,
             "owner": "ast-grep",
             "repo": "claude-skill",
-            "rev": "6b668aa526afdc623c1a9ed1d6ae920e04a717ad",
-            "sha256": "sha256-esxl6g4U2+0KPkcDAq0HsIYkZaHM3iYy0rqylM83/bk=",
+            "rev": "eeaf83b410a230308f611dccdb8c701c1c667e20",
+            "sha256": "sha256-ShhAUE04pn/Rj1L2B0z31fg6cO7V3vAzrYV8ub90QU4=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "6b668aa526afdc623c1a9ed1d6ae920e04a717ad"
+        "version": "eeaf83b410a230308f611dccdb8c701c1c667e20"
     },
     "claude-skill-claude-plugins-official": {
         "cargoLock": null,
