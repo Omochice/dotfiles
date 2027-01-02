@@ -5,7 +5,7 @@
       "src": "https://github.com/Bakudankun/BackAndForward.vim"
     },
     "SchemaStore.nvim": {
-      "rev": "9653e27aa10ea31111e265f17702a9ccc8db7a0e",
+      "rev": "1b20a98e6d95d2c1f9bb486417e5de1a3ff64296",
       "src": "https://github.com/b0o/SchemaStore.nvim"
     },
     "aerial.nvim": {
@@ -77,7 +77,7 @@
       "src": "https://github.com/matsui54/ddc-source-buffer"
     },
     "ddc-source-cc_command": {
-      "rev": "6756eefb2ed987507271b8ca7218a1ea37014253",
+      "rev": "378de452a6c8b3b704547b6ae7fa0b030afbc511",
       "src": "https://github.com/Omochice/ddc-source-cc_command"
     },
     "ddc-source-copilot": {
@@ -93,7 +93,7 @@
       "src": "https://github.com/Shougo/ddc-source-line"
     },
     "ddc-source-lsp": {
-      "rev": "62bdfd30f190e830430a28f926afe7d9f1dc9846",
+      "rev": "46831d9d1f5ab8d7242546d8a5b574feba71d3cf",
       "src": "https://github.com/Shougo/ddc-source-lsp"
     },
     "ddc-source-rg": {
@@ -209,7 +209,7 @@
       "src": "https://github.com/monaqa/dial.nvim"
     },
     "diffview-plus.nvim": {
-      "rev": "d0b98e69e5bd0e4695db7e14e36582a0b8750956",
+      "rev": "ec5ccbcd274ff0bece26330f25a84e2dc8e8f5c5",
       "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
     },
     "dmacro.vim": {
@@ -225,7 +225,7 @@
       "src": "https://github.com/Dosx001/emmet-vim"
     },
     "fyler.nvim": {
-      "rev": "07b17ca96f3876f57f2920979de7badaf7152ca1",
+      "rev": "c5b9156cf8f049422ddbe84173291d2af9e1dca3",
       "src": "https://github.com/A7Lavinraj/fyler.nvim"
     },
     "gitsigns.nvim": {
@@ -233,7 +233,7 @@
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "helpful.vim": {
-      "rev": "08f92b90e2bd568a5617ed6049c1dbc9af37fa59",
+      "rev": "0ec730c891adbe0a3cb711130aa804b44fa7a3a0",
       "src": "https://github.com/tweekmonster/helpful.vim"
     },
     "hlchunk.nvim": {
@@ -273,7 +273,7 @@
       "src": "https://github.com/elkasztano/nushell-syntax-vim"
     },
     "nvim-aibo": {
-      "rev": "da37a8c07ee38e13fccdbad2dfcc86fb2d0028aa",
+      "rev": "65d0ba86709f8b96778d64e770eda4467f3b38df",
       "src": "https://github.com/Omochice/nvim-aibo",
       "version": "'fix/skip-repaint-on-fixed-neovim'"
     },
@@ -282,7 +282,7 @@
       "src": "https://github.com/kevinhwang91/nvim-bqf"
     },
     "nvim-lspconfig": {
-      "rev": "37967137030908f63fe654affe22d71cd2abf7d1",
+      "rev": "82a7c21e36349252857e12188f991c0316d1fa9e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-navic": {
@@ -294,11 +294,11 @@
       "src": "https://github.com/rcarriga/nvim-notify"
     },
     "nvim-tree-docs": {
-      "rev": "6d31abc4fa665bca13c012b4b85f54301fb27459",
+      "rev": "f46d0226bc010863aa65b7ae326e32a19e148ac2",
       "src": "https://github.com/Omochice/nvim-tree-docs"
     },
     "nvim-treesitter": {
-      "rev": "cd617932b93b88306d0e54dfd74b1b79e94ab17a",
+      "rev": "5f350119167fba19886f44a6361cf3b5379b8682",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-context": {
@@ -327,7 +327,7 @@
       "src": "https://github.com/yasukotelin/shirotelin"
     },
     "skkeleton": {
-      "rev": "b2f300fe35883a2c723cc791708dd29375ed77db",
+      "rev": "9c5525712d7d5b5b5175db3bae3108a180127982",
       "src": "https://github.com/vim-skk/skkeleton"
     },
     "skkeleton-azik-kanatable": {
@@ -343,39 +343,39 @@
       "src": "https://github.com/sainnhe/sonokai"
     },
     "tataku-collector-buffer": {
-      "rev": "0724f0636ecac554be2feef2c5db1db536b4a2fd",
+      "rev": "ebf4f6713952e02d205ddb18a072a4997114a459",
       "src": "https://github.com/Omochice/tataku-collector-buffer"
     },
     "tataku-collector-current_line": {
-      "rev": "10eab11b23254c986f72177f1554fa1df51bcbf2",
+      "rev": "3ec93ec5356d314fb169bf8d199f499c66b9cc30",
       "src": "https://github.com/Omochice/tataku-collector-current_line"
     },
     "tataku-emitter-buffer": {
-      "rev": "cd09628279cf1ececdcf1bbc902c453c3da1367c",
+      "rev": "0e14eecb63c9399eddcbb92ba783d048392a44cb",
       "src": "https://github.com/Omochice/tataku-emitter-buffer"
     },
     "tataku-emitter-echo": {
-      "rev": "1eec0f32a471d977473001a850d18a4bbd2c5b57",
+      "rev": "0509afc3e746abc0f8a92c4100e07cc419fee278",
       "src": "https://github.com/Omochice/tataku-emitter-echo"
     },
     "tataku-emitter-nvim_floatwin": {
-      "rev": "3929ea62264080cddb3279f79f838297e16b63a8",
+      "rev": "260265d959705d6eceb745bacb5382e17188d8a8",
       "src": "https://github.com/Omochice/tataku-emitter-nvim_floatwin"
     },
     "tataku-emitter-window": {
-      "rev": "13b7ce5517c67a62158ff7619e7d48cf032f7b43",
+      "rev": "1e2af4e311c70da5831cc6a14131828542fb2d1b",
       "src": "https://github.com/Omochice/tataku-emitter-window"
     },
     "tataku-processor-bedrock": {
-      "rev": "1c596560562b00b948f264bb87d87b03cc286922",
+      "rev": "ad60974af9e353cbacbaae8ca6d7c83b7fa41090",
       "src": "https://github.com/Omochice/tataku-processor-bedrock"
     },
     "tataku-processor-eta": {
-      "rev": "108be4c6c96bbb62164f9b3b5bf2a84c862ee403",
+      "rev": "a6f06bf97a29b942606e3f0d9dd1b9f736c4bb69",
       "src": "https://github.com/Omochice/tataku-processor-eta"
     },
     "tataku-processor-google_translate": {
-      "rev": "e2d2aabd77fd03edc253cf4112d13c98bb45eb82",
+      "rev": "f3a49269ca257eed24eafbfe6c4e521031a879dc",
       "src": "https://github.com/Omochice/tataku-processor-google_translate"
     },
     "tataku-processor-intl_segmenter": {
@@ -387,15 +387,15 @@
       "src": "https://github.com/Omochice/tataku-processor-markdown_section"
     },
     "tataku-processor-ollama": {
-      "rev": "3a61b5e52f56ce866b1abe30d5f3fa506cc14fff",
+      "rev": "43e51564461558ef42a9dd68f37facd38111ef51",
       "src": "https://github.com/Omochice/tataku-processor-ollama"
     },
     "tataku-processor-padding": {
-      "rev": "9a66c05b5426a81ea885869d237b14ca3a08e2b4",
+      "rev": "8e3d1de959eb68f4dfee358766cae0da659fb2d8",
       "src": "https://github.com/Omochice/tataku-processor-padding"
     },
     "tataku-processor-split_by_displaywidth": {
-      "rev": "808a01578061b522aafc0768a4ce121c9a875fca",
+      "rev": "8af69bd19ba0fb45f9aa8169e6ef736029112585",
       "src": "https://github.com/Omochice/tataku-processor-split_by_displaywidth"
     },
     "tataku.vim": {
@@ -411,7 +411,7 @@
       "src": "https://github.com/markonm/traces.vim"
     },
     "treesitter-cyclomatic-complexity": {
-      "rev": "b77991513446bcca1c8630eae312e5e1b1a6f3cf",
+      "rev": "6ed8a0291d7f5dfcfe70760f3b9990e8f3bc0392",
       "src": "https://github.com/Omochice/treesitter-cyclomatic-complexity"
     },
     "typst-preview.nvim": {
@@ -587,7 +587,7 @@
       "src": "https://github.com/simeji/winresizer"
     },
     "yank-remote-url.vim": {
-      "rev": "89695d0a97f06b0ad96fc6ab5a8ac6361706c115",
+      "rev": "0727e57fb6ac985c115f32cd2e8b0a5b9a329edf",
       "src": "https://github.com/Omochice/yank-remote-url.vim"
     },
     "zen-mode.nvim": {
