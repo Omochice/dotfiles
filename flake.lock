@@ -848,11 +848,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1798663832,
-        "narHash": "sha256-hGUBYrlKDXlQdpY534NU7eoQALdgkyDGXpATSxVQGqQ=",
+        "lastModified": 1798738574,
+        "narHash": "sha256-KyAks4GU7F2POWF8qKhOFAS9FGAQQuNLCcF/i3Yn+Xg=",
         "owner": "vicinaehq",
         "repo": "vicinae",
-        "rev": "fc2b41c84bd646403ba91d04ac80e98d67ce5ad2",
+        "rev": "136e989cb4551bd42b3bd20edcebc4e4d5732ae2",
         "type": "github"
       },
       "original": {
